@@ -2,7 +2,7 @@
 """Sync color cycles directly from a local SciencePlots clone into themes.json.
 
 Usage:
-    python palettes/scienceplots_sync.py --scienceplots "D:\\桌面\\SciencePlots"
+    python palettes/scienceplots_sync.py --scienceplots /path/to/SciencePlots
 """
 
 from __future__ import annotations
@@ -75,8 +75,8 @@ def main() -> None:
     parser.add_argument(
         "--scienceplots",
         type=Path,
-        default=Path(r"D:\桌面\SciencePlots"),
-        help="Path to local SciencePlots git repository",
+        required=True,
+        help="Path to local SciencePlots git repository (https://github.com/garrettj403/SciencePlots)",
     )
     parser.add_argument(
         "--themes",

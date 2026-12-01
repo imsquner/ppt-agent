@@ -5,7 +5,7 @@
 - Bento Grid（便当网格）通过不同尺寸的卡片建立主次视觉层级，卡片间距 `>= 20px`，是 LLM 最容易稳定执行的排版语言。
 - 整页 SVG（`viewBox="0 0 1280 720"`）相比纯生图支持无限无损放大与 Office 2016+/WPS 二次编辑。
 
-## 2. SciencePlots 配色体系事实（已从本地 `D:\桌面\SciencePlots` 实测提取）
+## 2. SciencePlots 配色体系事实（已从本地 `garrettj403/SciencePlots` 实测提取）
 - 仓库来源：`garrettj403/SciencePlots`（commit `b9b1695`, v2.2.1）。
 - 已同步 13 套色轮至 `palettes/themes.json`，包括 Paul Tol 设计的色盲安全方案：
   - `vibrant`: `#EE7733, #0077BB, #33BBEE, #EE3377, #CC3311, #009988, #BBBBBB`（本样例 `tech-dark` 绑定色轮）

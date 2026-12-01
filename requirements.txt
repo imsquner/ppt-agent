@@ -1,0 +1,7 @@
+python-pptx>=0.6.23
+lxml>=5.0.0
+Pillow>=10.0.0
+matplotlib>=3.8.0
+numpy>=1.26.0
+# Optional (Windows only, for real WPS/PowerPoint COM visual verification in verify_pptx_visual.py):
+# pywin32>=306

@@ -1,13 +1,13 @@
 {
   "theme": "tech-dark",
-  "browser": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "browser": "chrome (headless)",
   "scale_factor": 1.5,
   "overall": "PASS",
   "slide_count": 6,
   "asset_count": 2,
   "slides": [
     {
-      "image": "C:\\Users\\高子明\\.gemini\\antigravity\\scratch\\ppt-agent\\examples\\closed_loop_demo\\rendered\\slide_01.png",
+      "image": "examples\\closed_loop_demo\\rendered\\slide_01.png",
       "theme": "tech-dark",
       "mode": "dark",
       "expected_bg": "#0B1020",
@@ -77,7 +77,7 @@
       ]
     },
     {
-      "image": "C:\\Users\\高子明\\.gemini\\antigravity\\scratch\\ppt-agent\\examples\\closed_loop_demo\\rendered\\slide_02.png",
+      "image": "examples\\closed_loop_demo\\rendered\\slide_02.png",
       "theme": "tech-dark",
       "mode": "dark",
       "expected_bg": "#0B1020",
@@ -147,7 +147,7 @@
       ]
     },
     {
-      "image": "C:\\Users\\高子明\\.gemini\\antigravity\\scratch\\ppt-agent\\examples\\closed_loop_demo\\rendered\\slide_03.png",
+      "image": "examples\\closed_loop_demo\\rendered\\slide_03.png",
       "theme": "tech-dark",
       "mode": "dark",
       "expected_bg": "#0B1020",
@@ -217,7 +217,7 @@
       ]
     },
     {
-      "image": "C:\\Users\\高子明\\.gemini\\antigravity\\scratch\\ppt-agent\\examples\\closed_loop_demo\\rendered\\slide_04.png",
+      "image": "examples\\closed_loop_demo\\rendered\\slide_04.png",
       "theme": "tech-dark",
       "mode": "dark",
       "expected_bg": "#0B1020",
@@ -287,7 +287,7 @@
       ]
     },
     {
-      "image": "C:\\Users\\高子明\\.gemini\\antigravity\\scratch\\ppt-agent\\examples\\closed_loop_demo\\rendered\\slide_05.png",
+      "image": "examples\\closed_loop_demo\\rendered\\slide_05.png",
       "theme": "tech-dark",
       "mode": "dark",
       "expected_bg": "#0B1020",
@@ -357,7 +357,7 @@
       ]
     },
     {
-      "image": "C:\\Users\\高子明\\.gemini\\antigravity\\scratch\\ppt-agent\\examples\\closed_loop_demo\\rendered\\slide_06.png",
+      "image": "examples\\closed_loop_demo\\rendered\\slide_06.png",
       "theme": "tech-dark",
       "mode": "dark",
       "expected_bg": "#0B1020",
@@ -429,7 +429,7 @@
   ],
   "assets": [
     {
-      "image": "C:\\Users\\高子明\\.gemini\\antigravity\\scratch\\ppt-agent\\examples\\closed_loop_demo\\assets\\chart_palette_comparison.png",
+      "image": "examples\\closed_loop_demo\\assets\\chart_palette_comparison.png",
       "theme": "tech-dark",
       "mode": "dark",
       "expected_bg": "#131B2E",
@@ -499,7 +499,7 @@
       ]
     },
     {
-      "image": "C:\\Users\\高子明\\.gemini\\antigravity\\scratch\\ppt-agent\\examples\\closed_loop_demo\\assets\\hero_bento_core.png",
+      "image": "examples\\closed_loop_demo\\assets\\hero_bento_core.png",
       "theme": "tech-dark",
       "mode": "dark",
       "expected_bg": "#131B2E",

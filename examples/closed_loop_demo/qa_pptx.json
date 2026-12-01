@@ -1,11 +1,11 @@
 {
-  "pptx": "C:\\Users\\高子明\\.gemini\\antigravity\\scratch\\ppt-agent\\examples\\closed_loop_demo\\demo_deck.pptx",
+  "pptx": "examples\\closed_loop_demo\\demo_deck.pptx",
   "theme": "tech-dark",
   "backend": "PowerPoint COM",
   "overall": "PASS",
   "slides": [
     {
-      "image": "C:\\Users\\高子明\\.gemini\\antigravity\\scratch\\ppt-agent\\examples\\closed_loop_demo\\rendered_pptx\\slide_01.png",
+      "image": "examples\\closed_loop_demo\\rendered_pptx\\slide_01.png",
       "theme": "tech-dark",
       "mode": "dark",
       "expected_bg": "#0B1020",
@@ -75,7 +75,7 @@
       ]
     },
     {
-      "image": "C:\\Users\\高子明\\.gemini\\antigravity\\scratch\\ppt-agent\\examples\\closed_loop_demo\\rendered_pptx\\slide_02.png",
+      "image": "examples\\closed_loop_demo\\rendered_pptx\\slide_02.png",
       "theme": "tech-dark",
       "mode": "dark",
       "expected_bg": "#0B1020",
@@ -145,7 +145,7 @@
       ]
     },
     {
-      "image": "C:\\Users\\高子明\\.gemini\\antigravity\\scratch\\ppt-agent\\examples\\closed_loop_demo\\rendered_pptx\\slide_03.png",
+      "image": "examples\\closed_loop_demo\\rendered_pptx\\slide_03.png",
       "theme": "tech-dark",
       "mode": "dark",
       "expected_bg": "#0B1020",
@@ -215,7 +215,7 @@
       ]
     },
     {
-      "image": "C:\\Users\\高子明\\.gemini\\antigravity\\scratch\\ppt-agent\\examples\\closed_loop_demo\\rendered_pptx\\slide_04.png",
+      "image": "examples\\closed_loop_demo\\rendered_pptx\\slide_04.png",
       "theme": "tech-dark",
       "mode": "dark",
       "expected_bg": "#0B1020",
@@ -285,7 +285,7 @@
       ]
     },
     {
-      "image": "C:\\Users\\高子明\\.gemini\\antigravity\\scratch\\ppt-agent\\examples\\closed_loop_demo\\rendered_pptx\\slide_05.png",
+      "image": "examples\\closed_loop_demo\\rendered_pptx\\slide_05.png",
       "theme": "tech-dark",
       "mode": "dark",
       "expected_bg": "#0B1020",
@@ -355,7 +355,7 @@
       ]
     },
     {
-      "image": "C:\\Users\\高子明\\.gemini\\antigravity\\scratch\\ppt-agent\\examples\\closed_loop_demo\\rendered_pptx\\slide_06.png",
+      "image": "examples\\closed_loop_demo\\rendered_pptx\\slide_06.png",
       "theme": "tech-dark",
       "mode": "dark",
       "expected_bg": "#0B1020",

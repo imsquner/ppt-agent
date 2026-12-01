@@ -36,5 +36,5 @@
 当本地 `SciencePlots` 仓库更新时，可一键刷新 `themes.json` 中的 SciencePlots 色轮：
 
 ```bash
-python palettes/scienceplots_sync.py --scienceplots "D:\桌面\SciencePlots"
+python palettes/scienceplots_sync.py --scienceplots /path/to/SciencePlots
 ```

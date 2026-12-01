@@ -1,9 +1,9 @@
 {
   "schema_version": "1.1.0",
   "sources": {
-    "scienceplots_repo": "https://github.com/garrettj403/SciencePlots (local: D:\\桌面\\SciencePlots)",
-    "nature_originplot": "Embedded Nature & OriginPlot semantic publication palettes",
-    "bento_ppt_agent": "5-stage PPT Agent workflow + Bento Grid 1280x720 SVG/PPTX architecture"
+    "workflow_methodology": "Inspired by Sandun (三顿), https://linux.do/t/topic/1782304 (2026-03-19)",
+    "scienceplots_repo": "https://github.com/garrettj403/SciencePlots (MIT License, Paul Tol color-blind-safe schemes)",
+    "nature_originplot": "Reference semantic publication palettes inspired by originplot (MIT License) & Nature figure discipline"
   },
   "scienceplots_cycles": {
     "bright": {
