@@ -84,6 +84,11 @@ Stage 5: 主题锁色 + 视觉设计 + 闭环质检 ──▶ 05_design_tokens.j
 ```
 在交互式任务中，此处先向用户呈现便利贴清单确认结构后再进入资料检索与设计。
 
+> **答辩 / 竞赛汇报框架规范**：针对课程实践答辩、毕业答辩或学科竞赛汇报，推荐启用 `references/defense-deck-patterns.md` 规范：
+> 1. 封面后采用**清爽目录页**（左色块锚点 + 右 4–5 条编号横条）建立全局框架；
+> 2. 正文页启用**单行顶部章节导航栏**（左简短页名 + 右 4–5 章横向胶囊并高亮当前章，标注 `data-role="nav-item"` 接受跨页一致校验）；
+> 3. 核心论证页遵循**“左痛点/问题 → 右解法/公式/实证 → 底部通栏金句条”**叙事逻辑，完整呈现题目要求、仿真/实验处理过程与最终达成度。
+
 ---
 
 ## Stage 3：逐页资料检索（Fact Grounding）
@@ -121,12 +126,14 @@ Stage 5: 主题锁色 + 视觉设计 + 闭环质检 ──▶ 05_design_tokens.j
    ```
    若和谐度评分 `< 70` 或出现严重偏色（如暗黑主题出现大片纯白底），必须重生成或做背景融合/重新着色，**不得直接贴图**。
 
-### 5.2 生成 PPT 兼容的 1280×720 原生 SVG（v1.1 投影级 + 原生编译规范）
+### 5.2 生成 PPT 兼容的 1280×720 原生 SVG（投影级 + 答辩导航 + 原生编译规范）
 
-严格遵循 `references/bento-grid-guide.md` 与 `references/svg-ppt-compat.md`：
-- **投影可读与 3 秒扫视**：正文固定 **`18–20px`（PPT 13.5–15pt）**、卡片标题 `22px`、主标题 `32px`；每条要点采用“加粗关键词 + ≤16 字短句”，避免大段文档腔；整套页面交替使用**无框开放页、数据主图页、Bento 信息页**，封面与封底严禁套外框盒子。
+严格遵循 `references/bento-grid-guide.md`、`references/defense-deck-patterns.md` 与 `references/svg-ppt-compat.md`：
+- **投影可读与 3 秒扫视**：正文固定 **`18–20px`（PPT 13.5–15pt）**、卡片标题 `20–22px`、页标题 `28–32px`；每条要点采用“加粗关键词 + ≤16 字短句”，避免大段文档腔；交替使用**无框开放页、左痛点右解法页、数据图表+三线表联排页、Bento 信息页**，封面严禁套外框盒子。
 - **画布与红线**：`viewBox="0 0 1280 720"`，卡片间距 `>= 20px`；禁止 `<foreignObject>`、CSS 变量 `var(--*)`、`feGaussianBlur`；所有 `<image>` 必须声明 `xmlns:xlink` + `xlink:href="data:image/png;base64,..."`。
-- **PPTX 原生编辑语义**：连续正文标 `data-flow="paragraph" data-box-w="<卡片内宽>"`（编译后自动合并回流无硬回车）；常规柱状/折线图在 `<image>` 上附 `data-chart-spec="assets/<spec>.json"`（编译后直接生成可双击改数据的原生 SciencePlots 配色 Chart）。
+- **正式 STIX 数学排版（硬约束）**：凡涉及上下分式、状态矩阵、带帽/带点变量（$\hat{\mathbf{x}}, \dot{\mathbf{e}}$）或逆矩阵，**严禁**使用 `1/(0.08s+1)`、ASCII 堆叠方括号矩阵或 `dx_hat/dt` 代码写法；必须通过 `scripts/render_math.py` 导出 300 DPI STIX 透明公式图嵌入。
+- **零元话术与纯净底栏（硬约束）**：幻灯片标题、胶囊与页脚面向观众，**严禁泄露** `可双击改数`、`左右翻转`、`破节奏`、`无框开放`、`提示词`、`实跑结果` 等内部过程术语（对外汇报可加 `--strict-audience` 同时拦截 `SciencePlots`/`Bento Grid`/`原生可编辑`）；核心论证页优先用底部通栏结论金句条收束，禁止页脚堆砌“补充说明”。
+- **PPTX 原生编辑语义**：连续正文标 `data-flow="paragraph" data-box-w="<卡片内宽>"`（编译后自动合并回流无硬回车）；常规柱状/折线图在 `<image>` 上附 `data-chart-spec="assets/<spec>.json"`（编译后直接生成可双击改数据的原生 SciencePlots 配色 Chart）；顶部章节导航文本标 `data-role="nav-item"` 自动校验跨页一致性。
 
 ### 5.3 自动质检闭环（未通过禁止交付）
 
@@ -155,5 +162,6 @@ python scripts/verify_pptx_visual.py --pptx deck.pptx --theme <theme-id> --out-d
 
 - 6 套主题 Design Token 与 SciencePlots 融合规范：[references/design-tokens.md](references/design-tokens.md)
 - Bento Grid 1280×720 坐标食谱与信息密度控制：[references/bento-grid-guide.md](references/bento-grid-guide.md)
+- 答辩与竞赛汇报版式规范（顶栏导航 / 目录 / 底部金句条 / 三线表 / 双轨仿真图）：[references/defense-deck-patterns.md](references/defense-deck-patterns.md)
 - PowerPoint/WPS 兼容 SVG 白名单与中文折行估算：[references/svg-ppt-compat.md](references/svg-ppt-compat.md)
 - 配图/图表严格配色锁定与和谐度审计规范：[references/image-palette-rules.md](references/image-palette-rules.md)

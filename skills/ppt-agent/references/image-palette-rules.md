@@ -9,6 +9,8 @@ PPT 观感廉价的首要元凶是 **“页面一套色、图表一套默认蓝�
 | 资产类型 | 适用场景 | 生产工具 | 配色锁定机制 |
 | :--- | :--- | :--- | :--- |
 | **1. 数据图表（首选）** | 折线图、柱状图、消融对比、雷达、散点、热力图 | `scripts/generate_chart.py`（Matplotlib + SciencePlots 色轮） | 直接读取 `themes.json` 的 `card_bg`、`text_primary`、`text_secondary`、`border`、`chart_cycle`，实现 **100% 精确色值对齐** |
+| **1b. 实跑科研/仿真原图** | 多子图仿真处理（归一化/追踪/频谱）、Simulink 框图、真实检测对比 | 300 DPI 原图直嵌于纯白/浅色卡片（双轨实证） | 浅色主题下通过 `audit-image`（`slot_bg="#FFFFFF"`）校验和谐度 `>= 80`，与同页原生可改数图表形成双轨互补 |
+| **1c. STIX 数学公式与矩阵** | 传递函数上下分式、长方括号矩阵、带帽/带点方程 | `scripts/render_math.py`（Matplotlib STIX MathText） | 透明背景 + 锁死当前主题 `text_primary` / `accent_primary` 色值，彻底消灭 ASCII 伪公式 |
 | **2. 原生矢量图解** | 系统分层架构、数据流管道、状态机、对比矩阵 | 原生 SVG 几何图元 | 直接使用 `05_design_tokens.json` 的 Hex Token |
 | **3. AI 概念插画 / 视觉主图** | 封面视觉、硬件/场景概念、抽象隐喻 | `image-generator` + `palette_engine.py image-brief` | 注入锁定 Hex、背景无缝融色指令与禁色清单 + 事后像素级 $\Delta E$ 色板审计 |
 

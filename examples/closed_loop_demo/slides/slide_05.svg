@@ -1,54 +1,65 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1280 720" width="1280" height="720">
   <rect x="0" y="0" width="1280" height="720" fill="#0B1020"/>
-  <!-- Header (Projection-safe 32px = 24pt Title) -->
-  <rect x="56" y="34" width="6" height="15" rx="3" fill="#33BBEE"/>
-  <text x="72" y="47" font-family="'Consolas', 'Source Code Pro', monospace" font-size="14" font-weight="700" fill="#33BBEE">02 · 原生编译与排版</text>
-  <text x="1224" y="47" text-anchor="end" font-family="'Consolas', 'Source Code Pro', monospace" font-size="14" fill="#6E809E">05 / 06</text>
-  <text x="56" y="94" data-box-w="1168" font-family="'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="32" font-weight="700" fill="#F1F5F9">Bento 坐标规范 × v1.1 原生编译：WPS 丝滑改稿</text>
-  <line x1="56" y1="112" x2="1224" y2="112" stroke="#263554" stroke-width="1"/>
-  <!-- Footer (13px = 9.75pt) -->
-  <line x1="56" y1="680" x2="1224" y2="680" stroke="#263554" stroke-width="1"/>
-  <text x="56" y="702" font-family="'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="13" fill="#6E809E">PPT Agent v1.1 · 五阶段专家流水线 × SciencePlots 锁色</text>
-  <text x="1224" y="702" text-anchor="end" font-family="'Consolas', 'Source Code Pro', monospace" font-size="13" fill="#6E809E">tech-dark · Paul Tol Vibrant</text>
+  <rect x="56" y="24" width="6" height="30" rx="3" fill="#33BBEE"/>
+  <text x="72" y="49" font-family="'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="28" font-weight="700" fill="#F1F5F9">三线总评与原生编译</text>
+  <text x="797" y="44" text-anchor="middle" data-role="nav-item" font-family="'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="15" font-weight="700" fill="#6E809E">痛点破局</text>
+  <text x="921" y="44" text-anchor="middle" data-role="nav-item" font-family="'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="15" font-weight="700" fill="#6E809E">五阶流水线</text>
+  <text x="1045" y="44" text-anchor="middle" data-role="nav-item" font-family="'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="15" font-weight="700" fill="#6E809E">锁色与公式</text>
+  <rect x="1112" y="22" width="114" height="34" rx="17" fill="#33BBEE"/>
+  <text x="1169" y="44" text-anchor="middle" data-role="nav-item" font-family="'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="15" font-weight="700" fill="#0B1020">编译与交付</text>
+  <line x1="56" y1="72" x2="1224" y2="72" stroke="#33BBEE" stroke-width="1.8"/>
 
-  <!-- Left Tall Bento Card: Projection Typography & Spacing -->
-  <rect x="56" y="136" width="440" height="516" rx="18" fill="#131B2E" stroke="#263554" stroke-width="1.2"/>
-  <text x="84" y="176" font-family="'Consolas', 'Source Code Pro', monospace" font-size="14" font-weight="700" fill="#33BBEE">PROJECTION READABILITY</text>
-  <text x="84" y="214" font-family="'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="22" font-weight="700" fill="#F1F5F9">投影级字号与留白底线</text>
+  <!-- Left Card: Native Academic Three-Line Capability Table -->
+  <rect x="56" y="96" width="620" height="536" rx="18" fill="#131B2E" stroke="#263554" stroke-width="1.2"/>
+  <text x="80" y="136" font-family="'Consolas', 'Source Code Pro', monospace" font-size="13" font-weight="700" fill="#33BBEE">CAPABILITY MATRIX</text>
+  <text x="80" y="164" font-family="'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="21" font-weight="700" fill="#F1F5F9">核心工程能力对比（原生可编辑三线表）</text>
 
-  <!-- Mini Bento Blueprint Diagram -->
-  <rect x="84" y="242" width="384" height="186" rx="12" fill="#0B1020" stroke="#263554"/>
-  <rect x="100" y="258" width="136" height="154" rx="8" fill="#152B42" stroke="#33BBEE"/>
-  <text x="168" y="340" text-anchor="middle" font-family="'Consolas', 'Source Code Pro', monospace" font-size="13" font-weight="700" fill="#33BBEE">HERO</text>
-  <rect x="248" y="258" width="204" height="70" rx="8" fill="#1A2540" stroke="#009988"/>
-  <text x="350" y="298" text-anchor="middle" font-family="'Consolas', 'Source Code Pro', monospace" font-size="13" fill="#009988">WIDE CARD</text>
-  <rect x="248" y="340" width="96" height="72" rx="8" fill="#1A2540" stroke="#EE7733"/>
-  <text x="296" y="381" text-anchor="middle" font-family="'Consolas', 'Source Code Pro', monospace" font-size="12" fill="#EE7733">KPI A</text>
-  <rect x="356" y="340" width="96" height="72" rx="8" fill="#1A2540" stroke="#263554"/>
-  <text x="404" y="381" text-anchor="middle" font-family="'Consolas', 'Source Code Pro', monospace" font-size="12" fill="#A8B8D0">KPI B</text>
+  <line x1="80" y1="176" x2="652" y2="176" stroke="#33BBEE" stroke-width="2.2"/>
+  <rect x="80" y="178" width="572" height="42" fill="#193A52"/>
+  <text x="94" y="205" font-family="'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="15" font-weight="700" fill="#33BBEE">评估维度</text>
+  <text x="286" y="205" text-anchor="middle" font-family="'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="15" font-weight="700" fill="#A8B8D0">单步 AI</text>
+  <text x="420" y="205" text-anchor="middle" font-family="'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="15" font-weight="700" fill="#A8B8D0">传统模板</text>
+  <text x="572" y="205" text-anchor="middle" font-family="'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="15" font-weight="700" fill="#33BBEE">PPT Agent</text>
+  <line x1="80" y1="220" x2="652" y2="220" stroke="#33BBEE" stroke-width="1.2"/>
+  <text x="94" y="257" font-family="'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="16" font-weight="700" fill="#F1F5F9">顶栏章节导航</text>
+  <text x="286" y="257" text-anchor="middle" font-family="'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="15" fill="#6E809E">无</text>
+  <text x="420" y="257" text-anchor="middle" font-family="'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="15" fill="#A8B8D0">手动易错</text>
+  <text x="572" y="257" text-anchor="middle" font-family="'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="15" font-weight="700" fill="#33BBEE">跨页一致胶囊</text>  <rect x="80" y="280" width="572" height="58" fill="#1A2540"/>  <text x="94" y="315" font-family="'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="16" font-weight="700" fill="#F1F5F9">数学公式排版</text>
+  <text x="286" y="315" text-anchor="middle" font-family="'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="15" fill="#6E809E">ASCII 斜杠</text>
+  <text x="420" y="315" text-anchor="middle" font-family="'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="15" fill="#A8B8D0">零散截图</text>
+  <text x="572" y="315" text-anchor="middle" font-family="'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="15" font-weight="700" fill="#33BBEE">STIX 分式矩阵</text>  <text x="94" y="373" font-family="'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="16" font-weight="700" fill="#F1F5F9">实验数据图表</text>
+  <text x="286" y="373" text-anchor="middle" font-family="'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="15" fill="#6E809E">静态图片</text>
+  <text x="420" y="373" text-anchor="middle" font-family="'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="15" fill="#A8B8D0">默认蓝橙</text>
+  <text x="572" y="373" text-anchor="middle" font-family="'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="15" font-weight="700" fill="#33BBEE">原生 + 实跑双轨</text>  <rect x="80" y="396" width="572" height="58" fill="#152B42" stroke="#33BBEE" stroke-width="1.2"/>  <text x="94" y="431" font-family="'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="16" font-weight="700" fill="#F1F5F9">PPTX 改稿体验</text>
+  <text x="286" y="431" text-anchor="middle" font-family="'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="15" fill="#6E809E">死图难改</text>
+  <text x="420" y="431" text-anchor="middle" font-family="'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="15" fill="#A8B8D0">散架文本框</text>
+  <text x="572" y="431" text-anchor="middle" font-family="'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="15" font-weight="700" fill="#33BBEE">框字合一 + 回流</text>  <rect x="80" y="454" width="572" height="58" fill="#152B42" stroke="#33BBEE" stroke-width="1.2"/>  <text x="94" y="489" font-family="'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="16" font-weight="700" fill="#F1F5F9">质量验收门禁</text>
+  <text x="286" y="489" text-anchor="middle" font-family="'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="15" fill="#6E809E">无校验</text>
+  <text x="420" y="489" text-anchor="middle" font-family="'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="15" fill="#A8B8D0">人工肉眼</text>
+  <text x="572" y="489" text-anchor="middle" font-family="'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="15" font-weight="700" fill="#33BBEE">三检 + COM 实渲</text>
+  <line x1="80" y1="512" x2="652" y2="512" stroke="#33BBEE" stroke-width="2.2"/>
+  <text x="80" y="548" font-family="'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="15" fill="#A8B8D0">原生三线表与图表可同页联排，兼顾精确数字核查与视觉趋势。</text>
 
-    <text x="84" y="474" data-box-w="384" font-family="'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="18" fill="#A8B8D0"><tspan font-weight="700" fill="#33BBEE">正文 ≥ 14pt：</tspan>大屏后排一眼清晰</text>
-    <text x="84" y="518" data-box-w="384" font-family="'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="18" fill="#A8B8D0"><tspan font-weight="700" fill="#009988">间距 ≥ 20px：</tspan>拒绝拥挤堆砌呼吸感足</text>
-    <text x="84" y="562" data-box-w="384" font-family="'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="18" fill="#A8B8D0"><tspan font-weight="700" fill="#EE7733">3 秒扫视：</tspan>粗体关键词领衔短句</text>
-    <text x="84" y="606" data-box-w="384" font-family="'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="18" fill="#A8B8D0"><tspan font-weight="700" fill="#F1F5F9">节奏起伏：</tspan>开放页与 Bento 交替</text>
+  <!-- Right Top Card: Native PPTX Compiler -->
+  <rect x="700" y="96" width="524" height="260" rx="18" fill="#131B2E" stroke="#263554" stroke-width="1.2"/>
+  <text x="728" y="136" font-family="'Consolas', 'Source Code Pro', monospace" font-size="13" font-weight="700" fill="#EE7733">NATIVE PPTX COMPILER</text>
+  <text x="728" y="172" font-family="'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="22" font-weight="700" fill="#F1F5F9">WPS / PowerPoint 开箱即改</text>
+    <text x="728" y="224" data-box-w="468" font-family="'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="18" fill="#A8B8D0"><tspan font-weight="700" fill="#33BBEE">框字合一：</tspan>导航胶囊与标签文字合一，拖动不散架</text>
+    <text x="728" y="268" data-box-w="468" font-family="'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="18" fill="#A8B8D0"><tspan font-weight="700" fill="#009988">自动回流：</tspan>连续段落无硬回车，增删字按卡宽重排</text>
+    <text x="728" y="312" data-box-w="468" font-family="'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="18" fill="#A8B8D0"><tspan font-weight="700" fill="#EE7733">东亚锁字：</tspan>强制 Microsoft YaHei，拒绝回退宋体</text>
 
-  <!-- Right Top Wide Card: v1.1 Native Editing Upgrades -->
-  <rect x="520" y="136" width="704" height="246" rx="18" fill="#131B2E" stroke="#263554" stroke-width="1.2"/>
-  <text x="548" y="176" font-family="'Consolas', 'Source Code Pro', monospace" font-size="14" font-weight="700" fill="#EE7733">v1.1 NATIVE PPTX COMPILER</text>
-  <text x="548" y="214" font-family="'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="22" font-weight="700" fill="#F1F5F9">直接编译为 WPS / PowerPoint 原生对象</text>
-    <text x="548" y="266" data-box-w="648" font-family="'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="18" fill="#A8B8D0"><tspan font-weight="700" fill="#33BBEE">框字合一：</tspan>胶囊与标签文字写入形状自身，拖动不散架</text>
-    <text x="548" y="310" data-box-w="648" font-family="'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="18" fill="#A8B8D0"><tspan font-weight="700" fill="#009988">自动回流：</tspan>连续段落消除硬回车，增删字按卡宽重排</text>
-    <text x="548" y="354" data-box-w="648" font-family="'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="18" fill="#A8B8D0"><tspan font-weight="700" fill="#EE7733">东亚锁字：</tspan>强制写入 Microsoft YaHei，拒绝回退宋体</text>
+  <!-- Right Bottom 2 Cards -->
+  <rect x="700" y="380" width="250" height="252" rx="18" fill="#152B42" stroke="#33BBEE" stroke-width="1.2"/>
+  <text x="724" y="420" font-family="'Consolas', 'Source Code Pro', monospace" font-size="13" font-weight="700" fill="#33BBEE">COM REAL VERIFY</text>
+  <text x="724" y="458" font-family="'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="20" font-weight="700" fill="#F1F5F9">真机导图验收</text>
+    <text x="724" y="500" data-flow="paragraph" data-box-w="204" font-family="'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="17" font-weight="400" fill="#A8B8D0"><tspan x="724" dy="0">通过本机 Office / WPS </tspan><tspan x="724" dy="28">COM 导出成品截图复核，</tspan><tspan x="724" dy="28">零渲染盲区。</tspan></text>
 
-  <!-- Right Bottom Left Card -->
-  <rect x="520" y="406" width="340" height="246" rx="18" fill="#152B42" stroke="#33BBEE" stroke-opacity="0.6" stroke-width="1.2"/>
-  <text x="548" y="446" font-family="'Consolas', 'Source Code Pro', monospace" font-size="14" font-weight="700" fill="#33BBEE">WPS REAL VERIFY</text>
-  <text x="548" y="486" font-family="'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="22" font-weight="700" fill="#F1F5F9">成品真机导图验收</text>
-    <text x="548" y="530" data-flow="paragraph" data-box-w="284" font-family="'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="18" font-weight="400" fill="#A8B8D0"><tspan x="548" dy="0">通过 COM 直接导出最终</tspan><tspan x="548" dy="30">.pptx 每页实景截图，彻</tspan><tspan x="548" dy="30">底封死 SVG 兼容盲区。</tspan></text>
+  <rect x="974" y="380" width="250" height="252" rx="18" fill="#131B2E" stroke="#263554" stroke-width="1.2"/>
+  <text x="998" y="420" font-family="'Consolas', 'Source Code Pro', monospace" font-size="13" font-weight="700" fill="#009988">STATIC GATES</text>
+  <text x="998" y="458" font-family="'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="20" font-weight="700" fill="#F1F5F9">新增三道静态门</text>
+    <text x="998" y="500" data-flow="paragraph" data-box-w="204" font-family="'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="17" font-weight="400" fill="#A8B8D0"><tspan x="998" dy="0">自动拦截顶栏导航漂移、</tspan><tspan x="998" dy="28">ASCII 伪公式与过程元</tspan><tspan x="998" dy="28">话术泄露。</tspan></text>
 
-  <!-- Right Bottom Right Card -->
-  <rect x="884" y="406" width="340" height="246" rx="18" fill="#131B2E" stroke="#263554" stroke-width="1.2"/>
-  <text x="912" y="446" font-family="'Consolas', 'Source Code Pro', monospace" font-size="14" font-weight="700" fill="#009988">OFFLINE PREVIEW</text>
-  <text x="912" y="486" font-family="'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="22" font-weight="700" fill="#F1F5F9">单文件离线演播器</text>
-    <text x="912" y="530" data-flow="paragraph" data-box-w="292" font-family="'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="18" font-weight="400" fill="#A8B8D0"><tspan x="912" dy="0">同步交付 preview.html，</tspan><tspan x="912" dy="30">支持全屏路演、网格总览</tspan><tspan x="912" dy="30">与实时色板抽屉核查。</tspan></text>
+  <rect x="0" y="656" width="1280" height="64" fill="#152B42"/>
+  <line x1="0" y1="656" x2="1280" y2="656" stroke="#33BBEE" stroke-width="2.0"/>
+  <text x="640" y="696" text-anchor="middle" font-family="'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="21" font-weight="700" fill="#F1F5F9"><tspan fill="#F1F5F9" font-weight="700">PPT Agent 实现 </tspan><tspan fill="#33BBEE" font-weight="700">顶栏导航一致 · STIX 规范公式 · 三线表联排 · COM 真机验收</tspan><tspan fill="#F1F5F9" font-weight="700"> 全链路自动化</tspan></text>
 </svg>

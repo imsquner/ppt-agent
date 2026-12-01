@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
-"""Static SVG linter for PowerPoint/WPS compatibility, text overflow, and theme color lock.
+"""Static SVG linter for PowerPoint/WPS compatibility, text overflow, theme color lock,
+formal math hygiene, zero meta-leakage, and cross-slide top navigation consistency (v1.2).
 
 Usage:
     python audit_svg.py --slides slides/ --theme tech-dark --out qa_static.json
+    python audit_svg.py --slides slides/ --theme academic-nature --strict-audience --out qa_static.json
 """
 
 from __future__ import annotations
@@ -26,6 +28,43 @@ FORBIDDEN_ATTR_PATTERNS = [
     ("css-var", re.compile(r"var\(\s*--", re.I), "PowerPoint does not support CSS custom properties var(--*)."),
     ("backdrop-filter", re.compile(r"backdrop-filter", re.I), "backdrop-filter is unsupported in PowerPoint SVG import."),
     ("external-image", re.compile(r"^https?://", re.I), "External image URLs break offline portability; embed base64 data URI."),
+]
+
+# Unconditional internal process / layout-commentary leakage terms
+FORBIDDEN_META_PHRASES = [
+    "可双击改数",
+    "左右翻转",
+    "破节奏",
+    "无框开放",
+    "提示词",
+    "实跑结果",
+]
+
+# Additional strict audience terms (enabled with --strict-audience when deck topic is not ppt-agent itself)
+STRICT_AUDIENCE_PHRASES = [
+    "SciencePlots",
+    "Bento Grid",
+    "原生可编辑",
+    "双击改数据",
+]
+
+# Raw ASCII math hacks that must be rendered with scripts/render_math.py instead
+ASCII_MATH_PATTERNS = [
+    (
+        "ascii-fraction",
+        re.compile(r"(?:\b\d+(?:\.\d+)?|\))\s*/\s*(?:\([^)]*[a-zA-Z][^)]*\)|s\b)"),
+        "Use stacked math fraction via scripts/render_math.py instead of ASCII '/'.",
+    ),
+    (
+        "ascii-matrix",
+        re.compile(r"^\s*(?:[A-Z]\s*=\s*)?\[\s*[-+]?\d+(?:\.\d+)?(?:\s+[-+]?\d+(?:\.\d+)?){1,}\s*\]\s*$"),
+        "Use real bracketed matrix via scripts/render_math.py instead of ASCII stacked brackets.",
+    ),
+    (
+        "code-math",
+        re.compile(r"\b(?:dx_hat/dt|x_hat|inv\([A-Za-z_]+\))"),
+        "Use formal mathematical notation (\\dot{\\hat{x}}, A^{-1}) via scripts/render_math.py.",
+    ),
 ]
 
 
@@ -60,12 +99,14 @@ def audit_single_svg(
     svg_path: Path,
     theme: dict[str, Any],
     color_delta_e_limit: float = 20.0,
+    strict_audience: bool = False,
 ) -> dict[str, Any]:
     raw = svg_path.read_text(encoding="utf-8")
     errors: list[str] = []
     warnings: list[str] = []
+    nav_items: list[str] = []
 
-    # 1. Parse XML first so we inspect real SVG structure/attributes (not literal prose inside <text>)
+    # 1. Parse XML first
     try:
         root = ET.fromstring(raw)
     except ET.ParseError as exc:
@@ -74,6 +115,7 @@ def audit_single_svg(
             "status": "FAIL",
             "errors": [f"[xml-parse] Invalid XML: {exc}"],
             "warnings": [],
+            "nav_items": [],
         }
 
     # 2. Check forbidden tags, attributes, and <style> contents
@@ -117,7 +159,6 @@ def audit_single_svg(
     # 4. Palette consistency check (strip base64 image payloads first!)
     stripped = re.sub(r'data:image/[^"\']+', "", raw)
     allowed = build_allowed_palette(theme, include_tints=True)
-    # Also allow pure white/black for crisp icon/contrast micro-strokes
     allowed_plus = allowed + [("white", (255, 255, 255)), ("black", (0, 0, 0))]
     off_palette: dict[str, float] = {}
     for m in HEX_COLOR_RE.finditer(stripped):
@@ -130,7 +171,8 @@ def audit_single_svg(
         details = ", ".join(f"{k}(ΔE={v})" for k, v in sorted(off_palette.items()))
         warnings.append(f"[off-palette] Hex colors outside theme tokens: {details}")
 
-    # 5. Text canvas boundary check
+    # 5. Text boundary, meta-leakage, ASCII-math, and top-nav collection
+    meta_phrases = list(FORBIDDEN_META_PHRASES) + (STRICT_AUDIENCE_PHRASES if strict_audience else [])
     for elem in root.iter():
         tag = elem.tag.split("}")[-1]
         if tag != "text":
@@ -139,6 +181,7 @@ def audit_single_svg(
         y = parse_float(elem.attrib.get("y"), 0.0)
         fs = parse_float(elem.attrib.get("font-size"), 14.0)
         anchor = (elem.attrib.get("text-anchor") or "start").strip()
+        role = (elem.attrib.get("data-role") or "").strip().lower()
 
         lines: list[tuple[str, float, float, float]] = []
         if elem.text and elem.text.strip():
@@ -154,8 +197,22 @@ def audit_single_svg(
                 txt = (child.text or "").strip()
                 if txt:
                     lines.append((txt, cx, cur_y, cfs))
+                if child.tail and child.tail.strip():
+                    lines.append((child.tail.strip(), cx, cur_y, fs))
+
+        if role == "nav-item" and lines:
+            nav_items.append("".join(t for t, _, _, _ in lines).strip())
 
         for txt, lx, ly, lfs in lines:
+            for phrase in meta_phrases:
+                if phrase.lower() in txt.lower():
+                    errors.append(
+                        f"[meta-leak] Internal process/layout phrase '{phrase}' leaked into slide text: '{txt[:36]}'"
+                    )
+            for code, pat, hint in ASCII_MATH_PATTERNS:
+                if pat.search(txt):
+                    errors.append(f"[{code}] '{txt[:36]}' — {hint}")
+
             est_w = estimate_text_width(txt, lfs)
             if anchor == "middle":
                 left, right = lx - est_w / 2.0, lx + est_w / 2.0
@@ -179,13 +236,15 @@ def audit_single_svg(
         "status": status,
         "errors": errors,
         "warnings": warnings,
+        "nav_items": nav_items,
     }
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Static SVG PPT-compat and overflow auditor")
+    parser = argparse.ArgumentParser(description="Static SVG PPT-compat, math, nav-consistency & overflow auditor (v1.2)")
     parser.add_argument("--slides", type=Path, required=True, help="Directory containing slide_*.svg")
     parser.add_argument("--theme", required=True)
+    parser.add_argument("--strict-audience", action="store_true", help="Also block SciencePlots/Bento Grid meta-terms")
     parser.add_argument("--out", type=Path, default=None, help="Optional JSON report path")
     parser.add_argument("--themes", type=Path, default=None)
     args = parser.parse_args()
@@ -196,7 +255,24 @@ def main() -> None:
         print(f"No SVG files found in {args.slides}", file=sys.stderr)
         sys.exit(2)
 
-    results = [audit_single_svg(p, theme) for p in svg_files]
+    results = [audit_single_svg(p, theme, strict_audience=args.strict_audience) for p in svg_files]
+
+    # Cross-slide top navigation consistency check
+    canonical_nav: list[str] | None = None
+    canonical_file = ""
+    for r in results:
+        items = r.get("nav_items") or []
+        if not items:
+            continue
+        if canonical_nav is None:
+            canonical_nav = items
+            canonical_file = r["file"]
+        elif items != canonical_nav:
+            r["errors"].append(
+                f"[nav-consistency] Top nav {items} differs from {canonical_file} {canonical_nav}"
+            )
+            r["status"] = "FAIL"
+
     failed = sum(1 for r in results if r["status"] == "FAIL")
     warned = sum(1 for r in results if r["status"] == "WARN")
     report = {
@@ -204,6 +280,7 @@ def main() -> None:
         "total_slides": len(results),
         "failed": failed,
         "warned": warned,
+        "nav_chapters": canonical_nav or [],
         "overall": "FAIL" if failed else ("WARN" if warned else "PASS"),
         "slides": results,
     }
@@ -218,6 +295,10 @@ def main() -> None:
             print(f"   ERROR: {e}")
         for w in r["warnings"]:
             print(f"   WARN:  {w}")
+    if canonical_nav:
+        print(f"\nTop Nav Consistency: PASS ({' · '.join(canonical_nav)})" if not any(
+            "[nav-consistency]" in e for r in results for e in r["errors"]
+        ) else "\nTop Nav Consistency: FAIL")
 
     print(f"\nStatic SVG Audit Overall: {report['overall']} ({len(results)} slides, {failed} fail, {warned} warn)")
     if failed:

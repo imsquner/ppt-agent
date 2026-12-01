@@ -1,6 +1,11 @@
 #!/usr/bin/env python3
-"""v1.1 Closed-Loop Demo Builder — True Keynote Pacing, Projection-Safe Typography (>=18px body),
-Unified Pills, Reflowable Paragraphs, Inline Bold Keywords, and Native Editable PPTX Charts.
+"""v1.2 Closed-Loop Demo Builder — Showcases ALL v1.2 Upgrades:
+- Single-line top 4-chapter navigation bar (data-role="nav-item" cross-slide verified)
+- Bottom full-width conclusion takeaway banners (zero cluttered footer notes)
+- Left pain-point -> Right solution narrative split
+- Native editable SciencePlots PPTX chart + STIX mathematical formula via render_math.py
+- Native academic three-line capability comparison table
+- Unified pills, reflowable paragraphs, and real PowerPoint/WPS COM visual QA
 """
 
 from __future__ import annotations
@@ -8,6 +13,7 @@ from __future__ import annotations
 import base64
 import json
 import math
+import sys
 from pathlib import Path
 from xml.sax.saxutils import escape
 
@@ -16,19 +22,24 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import Circle, Polygon
 
-
 DEMO_DIR = Path(__file__).resolve().parent
+REPO_ROOT = DEMO_DIR.parent.parent
+sys.path.insert(0, str(REPO_ROOT / "skills" / "ppt-agent" / "scripts"))
+from render_math import render_expr
+
 TOKENS = json.loads((DEMO_DIR / "05_design_tokens.json").read_text(encoding="utf-8"))
 TOK = TOKENS["tokens"]
 TYPO = TOKENS["typography"]
 FONT_SANS = TYPO["font_sans"]
 FONT_MONO = TYPO["font_mono"]
 
+NAV_CHAPTERS = ["痛点破局", "五阶流水线", "锁色与公式", "编译与交付"]
+
 
 def generate_isometric_hero(out_path: Path) -> None:
-    """Seamless #0B1020 full-bleed floating isometric Bento architectural visual (no bounding box)."""
+    """Seamless #0B1020 full-bleed floating isometric Bento architectural visual."""
     fig, ax = plt.subplots(figsize=(6.0, 6.0), dpi=200)
-    bg = TOK["canvas_bg"]  # #0B1020 seamless match with open borderless cover canvas!
+    bg = TOK["canvas_bg"]
     fig.patch.set_facecolor(bg)
     ax.set_facecolor(bg)
     ax.set_xlim(-5.1, 5.1)
@@ -123,17 +134,40 @@ def svg_wrap(body: str) -> str:
     )
 
 
-def header_footer(eyebrow: str, title: str, page_no: int, total: int = 6) -> str:
-    return f"""  <!-- Header (Projection-safe 32px = 24pt Title) -->
-  <rect x="56" y="34" width="6" height="15" rx="3" fill="{TOK['accent_primary']}"/>
-  <text x="72" y="47" font-family="{FONT_MONO}" font-size="14" font-weight="700" fill="{TOK['accent_primary']}">{escape(eyebrow)}</text>
-  <text x="1224" y="47" text-anchor="end" font-family="{FONT_MONO}" font-size="14" fill="{TOK['text_muted']}">{page_no:02d} / {total:02d}</text>
-  <text x="56" y="94" data-box-w="1168" font-family="{FONT_SANS}" font-size="32" font-weight="700" fill="{TOK['text_primary']}">{escape(title)}</text>
-  <line x1="56" y1="112" x2="1224" y2="112" stroke="{TOK['border']}" stroke-width="1"/>
-  <!-- Footer (13px = 9.75pt) -->
-  <line x1="56" y1="680" x2="1224" y2="680" stroke="{TOK['border']}" stroke-width="1"/>
-  <text x="56" y="702" font-family="{FONT_SANS}" font-size="13" fill="{TOK['text_muted']}">PPT Agent v1.1 · 五阶段专家流水线 × SciencePlots 锁色</text>
-  <text x="1224" y="702" text-anchor="end" font-family="{FONT_MONO}" font-size="13" fill="{TOK['text_muted']}">tech-dark · Paul Tol Vibrant</text>"""
+def nav_header(page_title: str, active_idx: int) -> str:
+    """v1.2 Single-line top header: left concise page title + right 4-chapter nav bar."""
+    parts = [
+        f'  <rect x="56" y="24" width="6" height="30" rx="3" fill="{TOK["accent_primary"]}"/>',
+        f'  <text x="72" y="49" font-family="{FONT_SANS}" font-size="28" font-weight="700" fill="{TOK["text_primary"]}">{escape(page_title)}</text>',
+    ]
+    start_x = 740
+    slot_w = 114
+    gap = 10
+    for i, ch in enumerate(NAV_CHAPTERS):
+        cx = start_x + i * (slot_w + gap)
+        if i == active_idx:
+            parts.append(
+                f'  <rect x="{cx}" y="22" width="{slot_w}" height="34" rx="17" fill="{TOK["accent_primary"]}"/>\n'
+                f'  <text x="{cx + slot_w // 2}" y="44" text-anchor="middle" data-role="nav-item" font-family="{FONT_SANS}" font-size="15" font-weight="700" fill="{TOK["canvas_bg"]}">{escape(ch)}</text>'
+            )
+        else:
+            parts.append(
+                f'  <text x="{cx + slot_w // 2}" y="44" text-anchor="middle" data-role="nav-item" font-family="{FONT_SANS}" font-size="15" font-weight="700" fill="{TOK["text_muted"]}">{escape(ch)}</text>'
+            )
+    parts.append(f'  <line x1="56" y1="72" x2="1224" y2="72" stroke="{TOK["accent_primary"]}" stroke-width="1.8"/>')
+    return "\n".join(parts)
+
+
+def takeaway_banner(segments: list[tuple[str, str]]) -> str:
+    """v1.2 Bottom full-width conclusion takeaway banner (dark theme edition)."""
+    spans = "".join(
+        f'<tspan fill="{col}" font-weight="700">{escape(txt)}</tspan>' for txt, col in segments
+    )
+    return (
+        f'  <rect x="0" y="656" width="1280" height="64" fill="{TOK["card_highlight_bg"]}"/>\n'
+        f'  <line x1="0" y1="656" x2="1280" y2="656" stroke="{TOK["accent_primary"]}" stroke-width="2.0"/>\n'
+        f'  <text x="640" y="696" text-anchor="middle" font-family="{FONT_SANS}" font-size="21" font-weight="700" fill="{TOK["text_primary"]}">{spans}</text>'
+    )
 
 
 def paragraph_svg(
@@ -175,7 +209,6 @@ def keyword_line(
 
 
 def pill(x: int, y: int, w: int, h: int, label: str, bg: str, border: str, fg: str, font_size: int = 15) -> str:
-    """Unified pill (rect + immediately following centered text) -> compiled as ONE PPTX shape!"""
     return (
         f'  <rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{h//2}" fill="{bg}" stroke="{border}" stroke-width="1.2"/>\n'
         f'  <text x="{x + w//2}" y="{y + h//2 + 6}" text-anchor="middle" font-family="{FONT_SANS}" font-size="{font_size}" font-weight="700" fill="{fg}">{escape(label)}</text>'
@@ -183,7 +216,7 @@ def pill(x: int, y: int, w: int, h: int, label: str, bg: str, border: str, fg: s
 
 
 def build_slide_01(hero_uri: str) -> str:
-    """SLIDE 01: Open Borderless Keynote Cover (NO outer box frame, floating hero on #0B1020)."""
+    """SLIDE 01: Open Borderless Keynote Cover."""
     body = f"""  <defs>
     <linearGradient id="topAccent" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0%" stop-color="{TOK['accent_primary']}"/>
@@ -191,88 +224,90 @@ def build_slide_01(hero_uri: str) -> str:
       <stop offset="100%" stop-color="{TOK['accent_secondary']}"/>
     </linearGradient>
   </defs>
-  <!-- Top Full-Bleed Accent Bar -->
   <rect x="0" y="0" width="1280" height="6" fill="url(#topAccent)"/>
 
-  <!-- Left Open Typography Stage (Zero claustrophobic card wrapper) -->
-  {pill(64, 112, 268, 38, "PPT-AGENT v1.1 · 闭环白皮书", TOK['accent_soft'], TOK['accent_primary'], TOK['accent_primary'], 15)}
+  {pill(64, 108, 260, 38, "PPT-AGENT · 闭环工程架构", TOK['accent_soft'], TOK['accent_primary'], TOK['accent_primary'], 15)}
 
-  <text x="64" y="232" data-box-w="610" font-family="{FONT_SANS}" font-size="54" font-weight="700" fill="{TOK['text_primary']}">PPT Agent 工程架构</text>
-  <text x="64" y="294" data-box-w="620" font-family="{FONT_SANS}" font-size="25" font-weight="700" fill="{TOK['accent_primary']}">五阶段专家流水线 × SciencePlots 锁色</text>
+  <text x="64" y="228" data-box-w="610" font-family="{FONT_SANS}" font-size="54" font-weight="700" fill="{TOK['text_primary']}">PPT Agent 工程架构</text>
+  <text x="64" y="290" data-box-w="620" font-family="{FONT_SANS}" font-size="25" font-weight="700" fill="{TOK['accent_primary']}">五阶段专家流水线 × SciencePlots 锁色 × 答辩导航</text>
 
-  {paragraph_svg(64, 358, [
-      "告别一键套模板与不可改字的整图盲盒。",
-      "从调研、线框、锁色图表到原生可编辑 PPTX，",
-      "全程脚本门禁把关，WPS 打开直接改字改数据。"
-  ], box_w=590, font_size=19, line_h=33, fill=TOK['text_secondary'], flow="paragraph")}
+  {paragraph_svg(64, 354, [
+      "告别一键套模板、ASCII 伪公式与不可改字的整图盲盒。",
+      "集成顶部章节导航、STIX 规范公式、原生可改图表与",
+      "PowerPoint / WPS 真机 COM 视觉闭环验收。"
+  ], box_w=598, font_size=19, line_h=33, fill=TOK['text_secondary'], flow="paragraph")}
 
-  <!-- Unified Click-to-Move Pill Badges -->
-  {pill(64, 496, 178, 40, "5 阶段门禁解耦", TOK['card_bg'], TOK['border'], TOK['text_primary'], 15)}
-  {pill(258, 496, 206, 40, "13 套科学色轮融合", TOK['card_bg'], TOK['border'], TOK['text_primary'], 15)}
-  {pill(480, 496, 184, 40, "WPS 原生即改", TOK['card_bg'], TOK['border'], TOK['text_primary'], 15)}
+  {pill(64, 492, 178, 40, "顶部导航一致门禁", TOK['card_bg'], TOK['border'], TOK['text_primary'], 15)}
+  {pill(258, 492, 186, 40, "STIX 规范公式引擎", TOK['card_bg'], TOK['border'], TOK['text_primary'], 15)}
+  {pill(460, 492, 200, 40, "WPS / PPT 原生即改", TOK['card_bg'], TOK['border'], TOK['text_primary'], 15)}
 
-  <!-- Subtle Token Bar + Meta -->
-  <rect x="64" y="592" width="44" height="10" rx="3" fill="{TOK['accent_primary']}"/>
-  <rect x="116" y="592" width="44" height="10" rx="3" fill="{TOK['accent_secondary']}"/>
-  <rect x="168" y="592" width="44" height="10" rx="3" fill="{TOK['accent_tertiary']}"/>
-  <rect x="220" y="592" width="44" height="10" rx="3" fill="{TOK['semantic_negative']}"/>
-  <text x="64" y="638" font-family="{FONT_MONO}" font-size="14" fill="{TOK['text_muted']}">SKILL: ~/.agents/skills/ppt-agent  ·  2026</text>
+  <rect x="64" y="590" width="44" height="10" rx="3" fill="{TOK['accent_primary']}"/>
+  <rect x="116" y="590" width="44" height="10" rx="3" fill="{TOK['accent_secondary']}"/>
+  <rect x="168" y="590" width="44" height="10" rx="3" fill="{TOK['accent_tertiary']}"/>
+  <rect x="220" y="590" width="44" height="10" rx="3" fill="{TOK['semantic_negative']}"/>
+  <text x="64" y="636" font-family="{FONT_MONO}" font-size="14" fill="{TOK['text_muted']}">SKILL: ~/.agents/skills/ppt-agent  ·  OPEN SOURCE  ·  2026</text>
 
-  <!-- Right Floating Seamless Visual (blends edge-to-edge into #0B1020) -->
   <image xlink:href="{hero_uri}" href="{hero_uri}" x="716" y="96" width="516" height="516" preserveAspectRatio="xMidYMid meet"/>"""
     return svg_wrap(body)
 
 
 def build_slide_02() -> str:
-    """SLIDE 02: Open Asymmetric Contrast (Before vs After, 3-Second Keyword Scan, >=18px Body)."""
+    """SLIDE 02: Left Pain Point -> Right Solution Split + Top Nav + Bottom Takeaway Banner."""
     old_items = [
-        ("跳过需求：", "直接硬套固定模板，受众目标全缺失"),
-        ("脱离事实：", "全凭模型记忆发挥，数据过时难溯源"),
-        ("撞色贴图：", "图表默认蓝橙、AI 配图生硬白底框"),
-        ("整图难改：", "导出即死图，改两个字要整页重做"),
+        ("跳过框架：", "单步硬套模板，缺全局目录与章节定位"),
+        ("撞色伪公式：", "白底贴图撞色，公式用 ASCII 斜杠凑合"),
+        ("元话术泄露：", "页脚堆砌制作过程注解，干扰评委视线"),
+        ("整图难改：", "导出即死图，改数字与排版要全页重做"),
     ]
     new_items = [
-        ("调研先行：", "联网摸底 + 便利贴大纲，逻辑可调序"),
-        ("线框解耦：", "黑白草稿先锁密度，再上视觉零返工"),
-        ("全链路锁色：", "SciencePlots 色轮 + ΔE 像素级审计"),
-        ("原生可编辑：", "框字合一、段落自动回流、图表改数据"),
+        ("顶栏导航：", "单行章节进度条跨页锁死，随时知晓位置"),
+        ("锁色 + STIX：", "SciencePlots 色轮 + 300 dpi STIX 公式矩阵"),
+        ("纯净底栏：", "核心页通栏金句收束，自动拦截过程元话术"),
+        ("原生可编辑：", "框字合一、段落回流、双击图表改底层数据"),
     ]
 
     l_rows = []
     r_rows = []
     for i, (kw, rest) in enumerate(old_items):
-        ry = 264 + i * 96
+        ry = 248 + i * 92
         l_rows.append(
-            f'  <rect x="76" y="{ry - 18}" width="4" height="44" rx="2" fill="{TOK["accent_secondary"]}" fill-opacity="0.7"/>\n'
-            + keyword_line(96, ry + 11, kw, rest, box_w=490, kw_color=TOK["accent_secondary"], font_size=19)
+            f'  <rect x="80" y="{ry - 18}" width="4" height="44" rx="2" fill="{TOK["accent_secondary"]}"/>\n'
+            + keyword_line(100, ry + 11, kw, rest, box_w=486, kw_color=TOK["accent_secondary"], font_size=18)
         )
     for i, (kw, rest) in enumerate(new_items):
-        ry = 264 + i * 96
+        ry = 248 + i * 92
         r_rows.append(
             f'  <rect x="688" y="{ry - 18}" width="4" height="44" rx="2" fill="{TOK["accent_primary"]}"/>\n'
-            + keyword_line(708, ry + 11, kw, rest, box_w=490, kw_color=TOK["accent_primary"], font_size=19)
+            + keyword_line(708, ry + 11, kw, rest, box_w=486, kw_color=TOK["accent_primary"], font_size=18)
         )
 
-    body = f"""{header_footer("01 · 破局视角", "别把内容、版式、视觉塞进同一步黑盒", 2)}
+    body = f"""{nav_header("痛点与范式破局", active_idx=0)}
 
-  <!-- Left Open Muted Column (No heavy enclosing border) -->
-  {pill(76, 146, 178, 36, "传统一键 AI PPT", "#2B1E21", TOK['accent_secondary'], TOK['accent_secondary'], 15)}
-  <text x="76" y="218" data-box-w="510" font-family="{FONT_SANS}" font-size="22" font-weight="700" fill="{TOK['text_secondary']}">单步盲盒生成，返工成本极高</text>
+  <!-- Left Pain-Point Zone -->
+  <rect x="56" y="96" width="560" height="536" rx="18" fill="{TOK['canvas_bg']}" stroke="{TOK['accent_secondary']}" stroke-width="1.3" stroke-dasharray="7,5"/>
+  {pill(80, 122, 184, 36, "传统一键 AI PPT", "#2B1E21", TOK['accent_secondary'], TOK['accent_secondary'], 15)}
+  <text x="80" y="194" data-box-w="508" font-family="{FONT_SANS}" font-size="22" font-weight="700" fill="{TOK['text_secondary']}">单步黑盒生成，逻辑、视觉与编辑全失控</text>
 {"".join(l_rows)}
 
-  <!-- Right Highlighted Hero Surface (Visual Contrast!) -->
-  <rect x="652" y="132" width="572" height="524" rx="18" fill="{TOK['card_bg']}" stroke="{TOK['accent_primary']}" stroke-width="1.5"/>
-  {pill(688, 158, 206, 36, "PPT Agent 专家范式", TOK['accent_soft'], TOK['accent_primary'], TOK['accent_primary'], 15)}
-  <text x="688" y="226" data-box-w="510" font-family="{FONT_SANS}" font-size="22" font-weight="700" fill="{TOK['text_primary']}">五阶段门禁拆解，低成本拦截错误</text>
-{"".join(r_rows)}"""
+  <!-- Right Solution Hero Surface -->
+  <rect x="652" y="96" width="572" height="536" rx="18" fill="{TOK['card_bg']}" stroke="{TOK['accent_primary']}" stroke-width="1.6"/>
+  {pill(688, 122, 206, 36, "PPT Agent 工程范式", TOK['accent_soft'], TOK['accent_primary'], TOK['accent_primary'], 15)}
+  <text x="688" y="194" data-box-w="510" font-family="{FONT_SANS}" font-size="22" font-weight="700" fill="{TOK['text_primary']}">五阶段门禁拆解，低成本拦截每类质量风险</text>
+{"".join(r_rows)}
+
+{takeaway_banner([
+    ("把内容、版式、锁色与编译彻底解耦，实现 ", TOK["text_primary"]),
+    ("零撞色 · 零伪公式 · 100% 原生可改", TOK["accent_primary"]),
+    (" 的工程闭环", TOK["text_primary"]),
+])}"""
     return svg_wrap(body)
 
 
 def build_slide_03() -> str:
-    """SLIDE 03: Open Horizontal 5-Stage Timeline (no enclosing mega-box!) + 3 Big-Number Pillars."""
+    """SLIDE 03: 5-Stage Deterministic Pipeline + 3 Anchor Pillars + Top Nav + Bottom Banner."""
     stages = [
         ("01", "需求调研", "01_brief.md", TOK["accent_primary"]),
-        ("02", "便利贴大纲", "02_outline", TOK["accent_primary"]),
+        ("02", "金字塔大纲", "02_outline", TOK["accent_primary"]),
         ("03", "逐页检索", "03_research", TOK["accent_tertiary"]),
         ("04", "黑白线框", "04_wireframe", TOK["accent_secondary"]),
         ("05", "锁色交付", "deck.pptx", TOK["accent_primary"]),
@@ -281,58 +316,62 @@ def build_slide_03() -> str:
     sx, nw, gap = 56, 208, 32
     for i, (num, name, art, col) in enumerate(stages):
         nx = sx + i * (nw + gap)
-        ny = 166
+        ny = 122
         nodes.append(
-            f'  <rect x="{nx}" y="{ny}" width="{nw}" height="152" rx="14" fill="{TOK["card_bg"]}" stroke="{col}" stroke-width="1.4"/>\n'
+            f'  <rect x="{nx}" y="{ny}" width="{nw}" height="156" rx="14" fill="{TOK["card_bg"]}" stroke="{col}" stroke-width="1.4"/>\n'
             f'  <text x="{nx + 22}" y="{ny + 38}" font-family="{FONT_MONO}" font-size="14" font-weight="700" fill="{col}">STAGE {num}</text>\n'
-            f'  <text x="{nx + 22}" y="{ny + 78}" font-family="{FONT_SANS}" font-size="22" font-weight="700" fill="{TOK["text_primary"]}">{escape(name)}</text>\n'
-            f'  <rect x="{nx + 22}" y="{ny + 98}" width="{nw - 44}" height="32" rx="8" fill="{TOK["canvas_bg"]}" stroke="{TOK["border"]}"/>\n'
-            f'  <text x="{nx + nw//2}" y="{ny + 119}" text-anchor="middle" font-family="{FONT_MONO}" font-size="13" fill="{TOK["text_secondary"]}">{escape(art)}</text>'
+            f'  <text x="{nx + 22}" y="{ny + 80}" font-family="{FONT_SANS}" font-size="22" font-weight="700" fill="{TOK["text_primary"]}">{escape(name)}</text>\n'
+            f'  <rect x="{nx + 22}" y="{ny + 102}" width="{nw - 44}" height="32" rx="8" fill="{TOK["canvas_bg"]}" stroke="{TOK["border"]}"/>\n'
+            f'  <text x="{nx + nw//2}" y="{ny + 123}" text-anchor="middle" font-family="{FONT_MONO}" font-size="13" fill="{TOK["text_secondary"]}">{escape(art)}</text>'
         )
         if i < len(stages) - 1:
             ax1 = nx + nw + 6
             ax2 = nx + nw + gap - 8
-            ay = ny + 76
+            ay = ny + 78
             nodes.append(
                 f'  <line x1="{ax1}" y1="{ay}" x2="{ax2}" y2="{ay}" stroke="{TOK["accent_primary"]}" stroke-width="2.2"/>\n'
                 f'  <polygon points="{ax2},{ay-6} {ax2+8},{ay} {ax2},{ay+6}" fill="{TOK["accent_primary"]}"/>'
             )
 
     pillars = [
-        ("01", "结构先审后写", [
-            "便利贴大纲 + 黑白线框提前锁定",
-            "每页核心结论与字数密度，零返工。"
+        ("01", "先定框架后写页", [
+            "目录锚点 + 顶部章节导航条统一驱动，",
+            "黑白线框提前锁定密度与字数上限。"
         ], TOK["accent_primary"], 56),
-        ("02", "色板全链路锁死", [
-            "UI、图表、AI 配图共用一份 Token，",
-            "杜绝页间风格漂移与白底贴图。"
+        ("02", "图表公式全锁色", [
+            "SciencePlots 色轮、实跑原图与 STIX 公式",
+            "共用一套 Design Token，彻底零色差。"
         ], TOK["accent_tertiary"], 456),
-        ("03", "真机成品双质检", [
-            "静态红线 + 无头 PNG + WPS 实测",
-            "三重闭环验收，确保所见即所得。"
+        ("03", "三重门禁验真机", [
+            "静态红线 + 无头 PNG + PowerPoint COM ",
+            "实测导图复核，消除跨端兼容盲区。"
         ], TOK["accent_secondary"], 856),
     ]
     pil_svg = []
     for num, head, lines, col, px in pillars:
         pil_svg.append(
-            f'  <line x1="{px}" y1="382" x2="{px + 368}" y2="382" stroke="{col}" stroke-width="3"/>\n'
-            f'  <text x="{px}" y="444" font-family="{FONT_MONO}" font-size="44" font-weight="700" fill="{col}">{num}</text>\n'
-            f'  <text x="{px}" y="494" data-box-w="368" font-family="{FONT_SANS}" font-size="22" font-weight="700" fill="{TOK["text_primary"]}">{escape(head)}</text>\n'
-            + paragraph_svg(px, 536, lines, box_w=368, font_size=18, line_h=31, fill=TOK["text_secondary"], flow="paragraph")
+            f'  <line x1="{px}" y1="340" x2="{px + 368}" y2="340" stroke="{col}" stroke-width="3"/>\n'
+            f'  <text x="{px}" y="406" font-family="{FONT_MONO}" font-size="44" font-weight="700" fill="{col}">{num}</text>\n'
+            f'  <text x="{px}" y="458" data-box-w="368" font-family="{FONT_SANS}" font-size="22" font-weight="700" fill="{TOK["text_primary"]}">{escape(head)}</text>\n'
+            + paragraph_svg(px, 500, lines, box_w=368, font_size=18, line_h=31, fill=TOK["text_secondary"], flow="paragraph")
         )
 
-    body = f"""{header_footer("01 · 架构流水线", "五阶段确定性链路 + 三道硬门禁把关", 3)}
+    body = f"""{nav_header("五阶段确定性链路", active_idx=1)}
 
-  <!-- Top Open Pipeline Row -->
 {"".join(nodes)}
 
-  <!-- Bottom 3 Open Typographic Anchor Pillars (No repetitive box borders!) -->
-{"".join(pil_svg)}"""
+{"".join(pil_svg)}
+
+{takeaway_banner([
+    ("以 ", TOK["text_primary"]),
+    ("5 阶段工程工件 + 3 层自动质检门禁", TOK["accent_primary"]),
+    (" 替代盲盒抽卡，让每页汇报都可追溯、可复现", TOK["text_primary"]),
+])}"""
     return svg_wrap(body)
 
 
-def build_slide_04(chart_uri: str) -> str:
-    """SLIDE 04: Native Editable SciencePlots Chart Hero (Left 62%) + Open Typographic Insights (Right 38%)."""
+def build_slide_04(chart_uri: str, math_uri: str, math_w: int, math_h: int) -> str:
+    """SLIDE 04: Native Editable SciencePlots Chart + STIX Formula Proof + Palette Swatches."""
     swatches = [
         ("#33BBEE", "Cyan"),
         ("#EE7733", "Amber"),
@@ -343,92 +382,137 @@ def build_slide_04(chart_uri: str) -> str:
     ]
     sw_svg = []
     for i, (hx, name) in enumerate(swatches):
-        sx = 832 + i * 66
+        sx = 828 + i * 66
         sw_svg.append(
-            f'  <rect x="{sx}" y="316" width="54" height="36" rx="8" fill="{hx}"/>\n'
-            f'  <text x="{sx + 27}" y="372" text-anchor="middle" font-family="{FONT_MONO}" font-size="11" fill="{TOK["text_secondary"]}">{name}</text>'
+            f'  <rect x="{sx}" y="274" width="54" height="34" rx="8" fill="{hx}"/>\n'
+            f'  <text x="{sx + 27}" y="328" text-anchor="middle" font-family="{FONT_MONO}" font-size="11" fill="{TOK["text_secondary"]}">{name}</text>'
         )
 
-    body = f"""{header_footer("02 · SCIENCEPLOTS 锁色", "色轮直通原生图表，配图必过像素级 ΔE 审计", 4)}
+    # Fit STIX Delta-E formula cleanly into 368x54 slot
+    scale = min(368.0 / math_w, 54.0 / math_h)
+    mw, mh = round(math_w * scale, 1), round(math_h * scale, 1)
+    mx = round(828 + (396 - mw) / 2.0, 1)
+    my = round(374 + (68 - mh) / 2.0, 1)
 
-  <!-- Left 62% Chart Card (Compiles to TRUE NATIVE EDITABLE PPTX CHART!) -->
-  <rect x="56" y="136" width="732" height="516" rx="18" fill="{TOK['card_bg']}" stroke="{TOK['border']}" stroke-width="1.2"/>
-  <text x="84" y="176" font-family="{FONT_SANS}" font-size="20" font-weight="700" fill="{TOK['text_primary']}">四维工程能力对照（WPS 双击图表可直接改数）</text>
-  {pill(626, 152, 138, 32, "原生可改图表", "#113A3B", TOK['accent_tertiary'], TOK['accent_tertiary'], 14)}
-  <image data-chart-spec="assets/chart_spec.json" xlink:href="{chart_uri}" href="{chart_uri}" x="76" y="198" width="692" height="432" preserveAspectRatio="xMidYMid meet"/>
+    body = f"""{nav_header("科学锁色与公式引擎", active_idx=2)}
 
-  <!-- Right 38% Open Typographic Insights (No cramped double boxes!) -->
-  <text x="832" y="182" font-family="{FONT_MONO}" font-size="14" font-weight="700" fill="{TOK['accent_primary']}">COLOR HARMONY SCORE</text>
-  <text x="832" y="252" font-family="{FONT_SANS}" font-size="56" font-weight="700" fill="{TOK['accent_primary']}">100<tspan font-size="24" fill="{TOK['text_muted']}"> / 100</tspan></text>
-  <text x="832" y="290" data-box-w="392" font-family="{FONT_SANS}" font-size="18" fill="{TOK['text_secondary']}">同步 13 套 SciencePlots 色盲友好色轮</text>
+  <!-- Left 60% Native Editable SciencePlots Chart -->
+  <rect x="56" y="96" width="736" height="536" rx="18" fill="{TOK['card_bg']}" stroke="{TOK['border']}" stroke-width="1.2"/>
+  <text x="84" y="136" font-family="{FONT_SANS}" font-size="20" font-weight="700" fill="{TOK['text_primary']}">四维工程能力对照（SciencePlots Paul Tol Vibrant）</text>
+  <image data-chart-spec="assets/chart_spec.json" xlink:href="{chart_uri}" href="{chart_uri}" x="76" y="156" width="696" height="456" preserveAspectRatio="xMidYMid meet"/>
+
+  <!-- Right 40% Harmony KPI + Swatches + STIX Formula Box -->
+  <text x="828" y="134" font-family="{FONT_MONO}" font-size="14" font-weight="700" fill="{TOK['accent_primary']}">COLOR HARMONY AUDIT</text>
+  <text x="828" y="202" font-family="{FONT_SANS}" font-size="54" font-weight="700" fill="{TOK['accent_primary']}">100<tspan font-size="22" fill="{TOK['text_muted']}"> / 100</tspan></text>
+  <text x="828" y="244" data-box-w="396" font-family="{FONT_SANS}" font-size="17" fill="{TOK['text_secondary']}">同步 13 套 SciencePlots 色盲友好色轮</text>
 {"".join(sw_svg)}
 
-  <line x1="832" y1="404" x2="1224" y2="404" stroke="{TOK['border']}" stroke-width="1"/>
-  <text x="832" y="446" font-family="{FONT_SANS}" font-size="21" font-weight="700" fill="{TOK['text_primary']}">三层配图锁色硬约束</text>
-  {keyword_line(832, 492, "图表直连：", "自动匹配卡片底色与色轮", box_w=392, kw_color=TOK['accent_primary'], font_size=18)}
-  {keyword_line(832, 538, "生图合同：", "前置锁定背景 Hex 与禁色", box_w=392, kw_color=TOK['accent_tertiary'], font_size=18)}
-  {keyword_line(832, 584, "像素审计：", "拦截暗底白框与 ΔE 越界", box_w=392, kw_color=TOK['accent_secondary'], font_size=18)}
-  <text x="832" y="636" font-family="{FONT_MONO}" font-size="14" font-weight="700" fill="{TOK['accent_tertiary']}">PASS ≥ 80 · WARN 70-79 · FAIL &lt; 70</text>"""
+  <!-- STIX Formula Card (render_math.py showcase!) -->
+  <rect x="828" y="352" width="396" height="104" rx="12" fill="{TOK['card_bg']}" stroke="{TOK['accent_primary']}" stroke-width="1.2"/>
+  <text x="846" y="376" font-family="{FONT_MONO}" font-size="12" font-weight="700" fill="{TOK['accent_tertiary']}">STIX MATH · CIE LAB HARMONY METRIC</text>
+  <image xlink:href="{math_uri}" href="{math_uri}" x="{mx}" y="{my}" width="{mw}" height="{mh}" preserveAspectRatio="xMidYMid meet"/>
+
+  <text x="828" y="494" font-family="{FONT_SANS}" font-size="20" font-weight="700" fill="{TOK['text_primary']}">三层视觉与公式锁色约束</text>
+  {keyword_line(828, 534, "原生图表：", "自动同步主题底色与科学色轮", box_w=396, kw_color=TOK['accent_primary'], font_size=17)}
+  {keyword_line(828, 572, "STIX 公式：", "上下分式与长括号矩阵零失真", box_w=396, kw_color=TOK['accent_tertiary'], font_size=17)}
+  {keyword_line(828, 610, "像素审计：", "拦截暗底白框与 ΔE 越界贴图", box_w=396, kw_color=TOK['accent_secondary'], font_size=17)}
+
+{takeaway_banner([
+    ("全套图表、配图与 ", TOK["text_primary"]),
+    ("STIX 数学公式", TOK["accent_primary"]),
+    (" 共享单一 Design Token，自动通过 ", TOK["text_primary"]),
+    ("CIE Lab ΔE 像素级和谐度审计", TOK["accent_secondary"]),
+])}"""
     return svg_wrap(body)
 
 
 def build_slide_05() -> str:
-    """SLIDE 05: Classic 1+3 Bento Grid Showcase (shines by contrast with surrounding open slides!)."""
-    body = f"""{header_footer("02 · 原生编译与排版", "Bento 坐标规范 × v1.1 原生编译：WPS 丝滑改稿", 5)}
+    """SLIDE 05: Native Academic Three-Line Comparison Table + v1.2 Compiler & QA Bento."""
+    # Native 3-line table rows on left card (x=80..652, width=572)
+    tx0, tw = 80, 572
+    ty_head = 176
+    t_rows = [
+        ("顶栏章节导航", "无", "手动易错", "跨页一致胶囊", False),
+        ("数学公式排版", "ASCII 斜杠", "零散截图", "STIX 分式矩阵", False),
+        ("实验数据图表", "静态图片", "默认蓝橙", "原生 + 实跑双轨", False),
+        ("PPTX 改稿体验", "死图难改", "散架文本框", "框字合一 + 回流", True),
+        ("质量验收门禁", "无校验", "人工肉眼", "三检 + COM 实渲", True),
+    ]
+    row_svg = []
+    ry = ty_head + 46
+    for idx_r, (dim, v0, v1, v2, hi) in enumerate(t_rows):
+        if hi:
+            row_svg.append(
+                f'  <rect x="{tx0}" y="{ry}" width="{tw}" height="58" fill="{TOK["card_highlight_bg"]}" stroke="{TOK["accent_primary"]}" stroke-width="1.2"/>'
+            )
+        elif idx_r % 2 == 1:
+            row_svg.append(
+                f'  <rect x="{tx0}" y="{ry}" width="{tw}" height="58" fill="{TOK["card_alt_bg"]}"/>'
+            )
+        cy = ry + 35
+        row_svg.append(
+            f'  <text x="{tx0 + 14}" y="{cy}" font-family="{FONT_SANS}" font-size="16" font-weight="700" fill="{TOK["text_primary"]}">{dim}</text>\n'
+            f'  <text x="{tx0 + 206}" y="{cy}" text-anchor="middle" font-family="{FONT_SANS}" font-size="15" fill="{TOK["text_muted"]}">{v0}</text>\n'
+            f'  <text x="{tx0 + 340}" y="{cy}" text-anchor="middle" font-family="{FONT_SANS}" font-size="15" fill="{TOK["text_secondary"]}">{v1}</text>\n'
+            f'  <text x="{tx0 + 492}" y="{cy}" text-anchor="middle" font-family="{FONT_SANS}" font-size="15" font-weight="700" fill="{TOK["accent_primary"]}">{v2}</text>'
+        )
+        ry += 58
 
-  <!-- Left Tall Bento Card: Projection Typography & Spacing -->
-  <rect x="56" y="136" width="440" height="516" rx="18" fill="{TOK['card_bg']}" stroke="{TOK['border']}" stroke-width="1.2"/>
-  <text x="84" y="176" font-family="{FONT_MONO}" font-size="14" font-weight="700" fill="{TOK['accent_primary']}">PROJECTION READABILITY</text>
-  <text x="84" y="214" font-family="{FONT_SANS}" font-size="22" font-weight="700" fill="{TOK['text_primary']}">投影级字号与留白底线</text>
+    body = f"""{nav_header("三线总评与原生编译", active_idx=3)}
 
-  <!-- Mini Bento Blueprint Diagram -->
-  <rect x="84" y="242" width="384" height="186" rx="12" fill="{TOK['canvas_bg']}" stroke="{TOK['border']}"/>
-  <rect x="100" y="258" width="136" height="154" rx="8" fill="{TOK['card_highlight_bg']}" stroke="{TOK['accent_primary']}"/>
-  <text x="168" y="340" text-anchor="middle" font-family="{FONT_MONO}" font-size="13" font-weight="700" fill="{TOK['accent_primary']}">HERO</text>
-  <rect x="248" y="258" width="204" height="70" rx="8" fill="{TOK['card_alt_bg']}" stroke="{TOK['accent_tertiary']}"/>
-  <text x="350" y="298" text-anchor="middle" font-family="{FONT_MONO}" font-size="13" fill="{TOK['accent_tertiary']}">WIDE CARD</text>
-  <rect x="248" y="340" width="96" height="72" rx="8" fill="{TOK['card_alt_bg']}" stroke="{TOK['accent_secondary']}"/>
-  <text x="296" y="381" text-anchor="middle" font-family="{FONT_MONO}" font-size="12" fill="{TOK['accent_secondary']}">KPI A</text>
-  <rect x="356" y="340" width="96" height="72" rx="8" fill="{TOK['card_alt_bg']}" stroke="{TOK['border']}"/>
-  <text x="404" y="381" text-anchor="middle" font-family="{FONT_MONO}" font-size="12" fill="{TOK['text_secondary']}">KPI B</text>
+  <!-- Left Card: Native Academic Three-Line Capability Table -->
+  <rect x="56" y="96" width="620" height="536" rx="18" fill="{TOK['card_bg']}" stroke="{TOK['border']}" stroke-width="1.2"/>
+  <text x="80" y="136" font-family="{FONT_MONO}" font-size="13" font-weight="700" fill="{TOK['accent_primary']}">CAPABILITY MATRIX</text>
+  <text x="80" y="164" font-family="{FONT_SANS}" font-size="21" font-weight="700" fill="{TOK['text_primary']}">核心工程能力对比（原生可编辑三线表）</text>
 
-  {keyword_line(84, 474, "正文 ≥ 14pt：", "大屏后排一眼清晰", box_w=384, kw_color=TOK['accent_primary'], font_size=18)}
-  {keyword_line(84, 518, "间距 ≥ 20px：", "拒绝拥挤堆砌呼吸感足", box_w=384, kw_color=TOK['accent_tertiary'], font_size=18)}
-  {keyword_line(84, 562, "3 秒扫视：", "粗体关键词领衔短句", box_w=384, kw_color=TOK['accent_secondary'], font_size=18)}
-  {keyword_line(84, 606, "节奏起伏：", "开放页与 Bento 交替", box_w=384, kw_color=TOK['text_primary'], font_size=18)}
+  <line x1="{tx0}" y1="{ty_head}" x2="{tx0 + tw}" y2="{ty_head}" stroke="{TOK['accent_primary']}" stroke-width="2.2"/>
+  <rect x="{tx0}" y="{ty_head + 2}" width="{tw}" height="42" fill="{TOK['accent_soft']}"/>
+  <text x="{tx0 + 14}" y="{ty_head + 29}" font-family="{FONT_SANS}" font-size="15" font-weight="700" fill="{TOK['accent_primary']}">评估维度</text>
+  <text x="{tx0 + 206}" y="{ty_head + 29}" text-anchor="middle" font-family="{FONT_SANS}" font-size="15" font-weight="700" fill="{TOK['text_secondary']}">单步 AI</text>
+  <text x="{tx0 + 340}" y="{ty_head + 29}" text-anchor="middle" font-family="{FONT_SANS}" font-size="15" font-weight="700" fill="{TOK['text_secondary']}">传统模板</text>
+  <text x="{tx0 + 492}" y="{ty_head + 29}" text-anchor="middle" font-family="{FONT_SANS}" font-size="15" font-weight="700" fill="{TOK['accent_primary']}">PPT Agent</text>
+  <line x1="{tx0}" y1="{ty_head + 44}" x2="{tx0 + tw}" y2="{ty_head + 44}" stroke="{TOK['accent_primary']}" stroke-width="1.2"/>
+{"".join(row_svg)}
+  <line x1="{tx0}" y1="{ry}" x2="{tx0 + tw}" y2="{ry}" stroke="{TOK['accent_primary']}" stroke-width="2.2"/>
+  <text x="{tx0}" y="{ry + 36}" font-family="{FONT_SANS}" font-size="15" fill="{TOK['text_secondary']}">原生三线表与图表可同页联排，兼顾精确数字核查与视觉趋势。</text>
 
-  <!-- Right Top Wide Card: v1.1 Native Editing Upgrades -->
-  <rect x="520" y="136" width="704" height="246" rx="18" fill="{TOK['card_bg']}" stroke="{TOK['border']}" stroke-width="1.2"/>
-  <text x="548" y="176" font-family="{FONT_MONO}" font-size="14" font-weight="700" fill="{TOK['accent_secondary']}">v1.1 NATIVE PPTX COMPILER</text>
-  <text x="548" y="214" font-family="{FONT_SANS}" font-size="22" font-weight="700" fill="{TOK['text_primary']}">直接编译为 WPS / PowerPoint 原生对象</text>
-  {keyword_line(548, 266, "框字合一：", "胶囊与标签文字写入形状自身，拖动不散架", box_w=648, kw_color=TOK['accent_primary'], font_size=18)}
-  {keyword_line(548, 310, "自动回流：", "连续段落消除硬回车，增删字按卡宽重排", box_w=648, kw_color=TOK['accent_tertiary'], font_size=18)}
-  {keyword_line(548, 354, "东亚锁字：", "强制写入 Microsoft YaHei，拒绝回退宋体", box_w=648, kw_color=TOK['accent_secondary'], font_size=18)}
+  <!-- Right Top Card: Native PPTX Compiler -->
+  <rect x="700" y="96" width="524" height="260" rx="18" fill="{TOK['card_bg']}" stroke="{TOK['border']}" stroke-width="1.2"/>
+  <text x="728" y="136" font-family="{FONT_MONO}" font-size="13" font-weight="700" fill="{TOK['accent_secondary']}">NATIVE PPTX COMPILER</text>
+  <text x="728" y="172" font-family="{FONT_SANS}" font-size="22" font-weight="700" fill="{TOK['text_primary']}">WPS / PowerPoint 开箱即改</text>
+  {keyword_line(728, 224, "框字合一：", "导航胶囊与标签文字合一，拖动不散架", box_w=468, kw_color=TOK['accent_primary'], font_size=18)}
+  {keyword_line(728, 268, "自动回流：", "连续段落无硬回车，增删字按卡宽重排", box_w=468, kw_color=TOK['accent_tertiary'], font_size=18)}
+  {keyword_line(728, 312, "东亚锁字：", "强制 Microsoft YaHei，拒绝回退宋体", box_w=468, kw_color=TOK['accent_secondary'], font_size=18)}
 
-  <!-- Right Bottom Left Card -->
-  <rect x="520" y="406" width="340" height="246" rx="18" fill="{TOK['card_highlight_bg']}" stroke="{TOK['accent_primary']}" stroke-opacity="0.6" stroke-width="1.2"/>
-  <text x="548" y="446" font-family="{FONT_MONO}" font-size="14" font-weight="700" fill="{TOK['accent_primary']}">WPS REAL VERIFY</text>
-  <text x="548" y="486" font-family="{FONT_SANS}" font-size="22" font-weight="700" fill="{TOK['text_primary']}">成品真机导图验收</text>
-  {paragraph_svg(548, 530, [
-      "通过 COM 直接导出最终",
-      ".pptx 每页实景截图，彻",
-      "底封死 SVG 兼容盲区。"
-  ], box_w=284, font_size=18, line_h=30, fill=TOK['text_secondary'], flow="paragraph")}
+  <!-- Right Bottom 2 Cards -->
+  <rect x="700" y="380" width="250" height="252" rx="18" fill="{TOK['card_highlight_bg']}" stroke="{TOK['accent_primary']}" stroke-width="1.2"/>
+  <text x="724" y="420" font-family="{FONT_MONO}" font-size="13" font-weight="700" fill="{TOK['accent_primary']}">COM REAL VERIFY</text>
+  <text x="724" y="458" font-family="{FONT_SANS}" font-size="20" font-weight="700" fill="{TOK['text_primary']}">真机导图验收</text>
+  {paragraph_svg(724, 500, [
+      "通过本机 Office / WPS ",
+      "COM 导出成品截图复核，",
+      "零渲染盲区。"
+  ], box_w=204, font_size=17, line_h=28, fill=TOK['text_secondary'], flow="paragraph")}
 
-  <!-- Right Bottom Right Card -->
-  <rect x="884" y="406" width="340" height="246" rx="18" fill="{TOK['card_bg']}" stroke="{TOK['border']}" stroke-width="1.2"/>
-  <text x="912" y="446" font-family="{FONT_MONO}" font-size="14" font-weight="700" fill="{TOK['accent_tertiary']}">OFFLINE PREVIEW</text>
-  <text x="912" y="486" font-family="{FONT_SANS}" font-size="22" font-weight="700" fill="{TOK['text_primary']}">单文件离线演播器</text>
-  {paragraph_svg(912, 530, [
-      "同步交付 preview.html，",
-      "支持全屏路演、网格总览",
-      "与实时色板抽屉核查。"
-  ], box_w=292, font_size=18, line_h=30, fill=TOK['text_secondary'], flow="paragraph")}"""
+  <rect x="974" y="380" width="250" height="252" rx="18" fill="{TOK['card_bg']}" stroke="{TOK['border']}" stroke-width="1.2"/>
+  <text x="998" y="420" font-family="{FONT_MONO}" font-size="13" font-weight="700" fill="{TOK['accent_tertiary']}">STATIC GATES</text>
+  <text x="998" y="458" font-family="{FONT_SANS}" font-size="20" font-weight="700" fill="{TOK['text_primary']}">新增三道静态门</text>
+  {paragraph_svg(998, 500, [
+      "自动拦截顶栏导航漂移、",
+      "ASCII 伪公式与过程元",
+      "话术泄露。"
+  ], box_w=204, font_size=17, line_h=28, fill=TOK['text_secondary'], flow="paragraph")}
+
+{takeaway_banner([
+    ("PPT Agent 实现 ", TOK["text_primary"]),
+    ("顶栏导航一致 · STIX 规范公式 · 三线表联排 · COM 真机验收", TOK["accent_primary"]),
+    (" 全链路自动化", TOK["text_primary"]),
+])}"""
     return svg_wrap(body)
 
 
 def build_slide_06() -> str:
-    """SLIDE 06: Open High-Impact Keynote Closing (Zero crowded boxes!)."""
+    """SLIDE 06: Open High-Impact Closing."""
     kpis = [
         ("6 套", "投影级预设主题", TOK["accent_primary"], 56),
         ("13 套", "SciencePlots 科学色轮", TOK["accent_tertiary"], 456),
@@ -437,47 +521,61 @@ def build_slide_06() -> str:
     kpi_svg = []
     for big, label, col, kx in kpis:
         kpi_svg.append(
-            f'  <text x="{kx}" y="314" font-family="{FONT_SANS}" font-size="56" font-weight="700" fill="{col}">{escape(big)}</text>\n'
-            f'  <text x="{kx}" y="356" font-family="{FONT_SANS}" font-size="18" fill="{TOK["text_secondary"]}">{escape(label)}</text>'
+            f'  <text x="{kx}" y="274" font-family="{FONT_SANS}" font-size="56" font-weight="700" fill="{col}">{escape(big)}</text>\n'
+            f'  <text x="{kx}" y="316" font-family="{FONT_SANS}" font-size="18" fill="{TOK["text_secondary"]}">{escape(label)}</text>'
         )
 
     steps = [
-        ("01", "一句话启动", "说“帮我做 XXX 的 PPT”，自动走完五阶段。", TOK["accent_primary"], 56),
-        ("02", "一键同步色板", "运行 scienceplots_sync.py 扩展新色轮。", TOK["accent_tertiary"], 456),
-        ("03", "开箱直接微调", "文字、胶囊与图表在 WPS 内皆可即点即改。", TOK["accent_secondary"], 856),
+        ("01", "一键同步技能", "运行 install_skill.py 即刻同步全套规范与自动化脚本。", TOK["accent_primary"], 56),
+        ("02", "选用答辩模式", "自动生成目录锚点、顶栏导航条、STIX 公式与三线表。", TOK["accent_tertiary"], 456),
+        ("03", "开箱直接精修", "文字、胶囊与图表在 PowerPoint / WPS 内即点即改。", TOK["accent_secondary"], 856),
     ]
     st_svg = []
     for num, head, desc, col, sx in steps:
         st_svg.append(
-            f'  <rect x="{sx}" y="476" width="44" height="32" rx="8" fill="{TOK["card_bg"]}" stroke="{col}" stroke-width="1.2"/>\n'
-            f'  <text x="{sx + 22}" y="498" text-anchor="middle" font-family="{FONT_MONO}" font-size="14" font-weight="700" fill="{col}">{num}</text>\n'
-            f'  <text x="{sx + 58}" y="500" font-family="{FONT_SANS}" font-size="22" font-weight="700" fill="{TOK["text_primary"]}">{escape(head)}</text>\n'
-            + paragraph_svg(sx, 544, [desc[:15], desc[15:]], box_w=368, font_size=18, line_h=30, fill=TOK["text_secondary"], flow="paragraph")
+            f'  <rect x="{sx}" y="440" width="44" height="32" rx="8" fill="{TOK["card_bg"]}" stroke="{col}" stroke-width="1.2"/>\n'
+            f'  <text x="{sx + 22}" y="462" text-anchor="middle" font-family="{FONT_MONO}" font-size="14" font-weight="700" fill="{col}">{num}</text>\n'
+            f'  <text x="{sx + 58}" y="464" font-family="{FONT_SANS}" font-size="22" font-weight="700" fill="{TOK["text_primary"]}">{escape(head)}</text>\n'
+            + paragraph_svg(sx, 508, [desc[:16], desc[16:]], box_w=368, font_size=18, line_h=30, fill=TOK["text_secondary"], flow="paragraph")
         )
 
-    body = f"""{header_footer("CLOSING · READY TO PRESENT", "一套仓库，让每次汇报都达到发布会水准", 6)}
+    body = f"""{nav_header("开源闭环与快速启动", active_idx=3)}
 
-  <!-- Big Open Hero Headline + KPI Row -->
-  <text x="56" y="210" data-box-w="1168" font-family="{FONT_SANS}" font-size="36" font-weight="700" fill="{TOK['text_primary']}">逻辑有章法 · 配图不撞色 · 打开即精修</text>
+  <text x="56" y="168" data-box-w="1168" font-family="{FONT_SANS}" font-size="38" font-weight="700" fill="{TOK['text_primary']}">逻辑有框架 · 公式有排面 · 打开即精修</text>
 {"".join(kpi_svg)}
 
-  <!-- Sleek Command Strip -->
-  <rect x="56" y="398" width="1168" height="44" rx="10" fill="{TOK['card_bg']}" stroke="{TOK['border']}"/>
-  <text x="80" y="426" font-family="{FONT_MONO}" font-size="15" fill="{TOK['accent_primary']}">$ python scripts/install_skill.py   &amp;&amp;   python skills/ppt-agent/scripts/palette_engine.py list</text>
+  <rect x="56" y="358" width="1168" height="46" rx="10" fill="{TOK['card_bg']}" stroke="{TOK['border']}"/>
+  <text x="80" y="387" font-family="{FONT_MONO}" font-size="15" fill="{TOK['accent_primary']}">$ python scripts/install_skill.py   &amp;&amp;   python skills/ppt-agent/scripts/palette_engine.py list</text>
 
-  <!-- 3 Clean Open Action Columns -->
-{"".join(st_svg)}"""
+{"".join(st_svg)}
+
+{takeaway_banner([
+    ("github.com/imsquner/ppt-agent", TOK["accent_primary"]),
+    ("  ·  让每一次学术答辩与工程汇报都达到发布会级水准", TOK["text_primary"]),
+])}"""
     return svg_wrap(body)
 
 
 def main() -> None:
     hero_path = DEMO_DIR / "assets" / "hero_bento_core.png"
     chart_path = DEMO_DIR / "assets" / "chart_palette_comparison.png"
+    math_path = DEMO_DIR / "assets" / "math_delta_e.png"
+
     generate_isometric_hero(hero_path)
-    print(f"Generated v1.1 seamless #0B1020 isometric hero -> {hero_path}")
+    print(f"Generated v1.2 seamless #0B1020 isometric hero -> {hero_path}")
+
+    mw, mh = render_expr(
+        r"$\overline{\Delta E} = \sum_{i=1}^{k} w_i \min_{j} \|\mathbf{c}_i - \mathbf{p}_j\|_{\mathrm{Lab}}$",
+        math_path,
+        color=TOK["text_primary"],
+        fontsize=17.5,
+        dpi=300,
+    )
+    print(f"Rendered v1.2 STIX Delta-E formula -> {math_path} ({mw}x{mh}px)")
 
     hero_uri = img_to_data_uri(hero_path)
     chart_uri = img_to_data_uri(chart_path)
+    math_uri = img_to_data_uri(math_path)
 
     slides_dir = DEMO_DIR / "slides"
     slides_dir.mkdir(parents=True, exist_ok=True)
@@ -485,14 +583,14 @@ def main() -> None:
         ("slide_01.svg", build_slide_01(hero_uri)),
         ("slide_02.svg", build_slide_02()),
         ("slide_03.svg", build_slide_03()),
-        ("slide_04.svg", build_slide_04(chart_uri)),
+        ("slide_04.svg", build_slide_04(chart_uri, math_uri, mw, mh)),
         ("slide_05.svg", build_slide_05()),
         ("slide_06.svg", build_slide_06()),
     ]
     for name, content in builders:
         out = slides_dir / name
         out.write_text(content, encoding="utf-8")
-        print(f"Wrote v1.1 {out.name} ({len(content):,} chars)")
+        print(f"Wrote v1.2 {out.name} ({len(content):,} chars)")
 
 
 if __name__ == "__main__":
