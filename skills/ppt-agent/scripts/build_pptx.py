@@ -1,23 +1,24 @@
 #!/usr/bin/env python3
-"""Compile 1280x720 PPT-compatible Bento Grid SVGs into 16:9 .pptx decks.
+"""Compile 1280x720 PPT-compatible Bento Grid SVGs into 16:9 .pptx decks (v1.1).
 
-Two modes:
-  --mode native (DEFAULT — recommended for PowerPoint & WPS):
-      Compiles every SVG element directly into native, immediately click-to-edit
-      PowerPoint/WPS objects:
-        • Canvas <rect>          -> Native Slide Background (not accidentally draggable)
-        • <rect> / <circle>      -> Native Rounded/Rect/Oval Shapes (solid or linear gradient fill + stroke opacity)
-        • <line> / <polygon>     -> Native Straight Connector / Freeform Arrow Shapes
-        • <text> + <tspan>       -> Native Editable TextBoxes (with both Latin + East Asian <a:ea> font locked)
-        • <image data:image/...> -> Native Picture Shapes (exact meet/slice fit + antialiased rounded corners)
-      Zero "Convert to Shape" needed — open in WPS 365 or PowerPoint and edit any text, color, or card immediately!
-
-  --mode svg (optional fallback):
-      Embeds native OOXML <asvg:svgBlip> vector layer + 2x PNG fallback + extracted native Pictures.
+v1.1 Native Pro-Editing Upgrades (--mode native, DEFAULT):
+  1. Unified Pill / Badge Shapes (框字合一):
+     Centered single-line <text> inside a small <rect> (h <= 56px) or marked data-role="pill"
+     is written directly into the shape's own text_frame — dragging moves box + text together!
+  2. Reflowable Paragraphs (无硬回车自动重排):
+     <text data-flow="paragraph" data-box-w="..."> joins SVG <tspan> wraps back into ONE
+     continuous paragraph with word_wrap=True and real card inner width.
+  3. Inline Multi-Run Rich Text (关键词加粗高亮):
+     Supports nested/adjacent inline <tspan> runs on the same visual line (e.g. bold colored
+     keyword + regular short explanation) compiled into native multi-run PPTX paragraphs.
+  4. Native Editable SciencePlots PPTX Charts (双击改数据):
+     <image data-chart-spec="assets/chart_spec.json" ...> compiles into a TRUE native
+     PowerPoint/WPS Chart styled with the active theme's SciencePlots colors & dark/light tokens!
+  5. East Asian Font Lock:
+     Sets BOTH <a:latin> and <a:ea typeface="Microsoft YaHei"/> so WPS never falls back to 宋体.
 
 Usage:
-    python build_pptx.py --slides slides/ --rendered rendered/ --outline 02_outline.json --out deck.pptx
-    python build_pptx.py --slides slides/ --rendered rendered/ --mode svg --out deck_svg.pptx
+    python build_pptx.py --slides slides/ --tokens 05_design_tokens.json --outline 02_outline.json --out deck.pptx
 """
 
 from __future__ import annotations
@@ -36,7 +37,9 @@ from typing import Any
 from lxml import etree
 from PIL import Image, ImageDraw
 from pptx import Presentation
+from pptx.chart.data import CategoryChartData
 from pptx.dml.color import RGBColor
+from pptx.enum.chart import XL_CHART_TYPE, XL_LABEL_POSITION, XL_LEGEND_POSITION
 from pptx.enum.shapes import MSO_CONNECTOR, MSO_SHAPE
 from pptx.enum.text import MSO_ANCHOR, PP_ALIGN
 from pptx.opc.constants import RELATIONSHIP_TYPE as RT
@@ -47,6 +50,7 @@ from pptx.util import Inches, Pt
 NS_SVG = "http://www.w3.org/2000/svg"
 NS_XLINK = "http://www.w3.org/1999/xlink"
 NS_A = "http://schemas.openxmlformats.org/drawingml/2006/main"
+NS_C = "http://schemas.openxmlformats.org/drawingml/2006/chart"
 NS_R = "http://schemas.openxmlformats.org/officeDocument/2006/relationships"
 NS_ASVG = "http://schemas.microsoft.com/office/drawing/2016/SVG/main"
 SVG_EXT_URI = "{96DAC541-7B7A-43D3-8B79-37D633B846F1}"
@@ -58,8 +62,8 @@ SLIDE_W_PX = 1280.0
 SLIDE_H_PX = 720.0
 SLIDE_W_IN = 13.333333
 SLIDE_H_IN = 7.5
-PX_TO_IN = SLIDE_W_IN / SLIDE_W_PX  # 1/96 in per px
-PX_TO_PT = 0.75                     # 72/96 pt per px
+PX_TO_IN = SLIDE_W_IN / SLIDE_W_PX
+PX_TO_PT = 0.75
 
 
 def px_in(v: float) -> Any:
@@ -88,8 +92,11 @@ def parse_hex_rgb(val: str | None) -> RGBColor | None:
     return None
 
 
+def is_bold_weight(val: str | None) -> bool:
+    return (val or "400").strip() in ("bold", "600", "700", "800", "900")
+
+
 def primary_font_name(font_family: str | None) -> tuple[str, str]:
-    """Return (latin_font, east_asian_font) from an SVG font-family stack."""
     if not font_family:
         return "Microsoft YaHei", "Microsoft YaHei"
     parts = [p.strip().strip("'\"") for p in font_family.split(",") if p.strip()]
@@ -141,7 +148,6 @@ def load_speaker_notes(outline_path: Path | None) -> list[str]:
 
 
 def parse_defs(root: etree._Element) -> tuple[dict[str, float], dict[str, dict[str, Any]]]:
-    """Extract clipPath rounded-rect radii and linearGradient stops from <defs>."""
     clips: dict[str, float] = {}
     grads: dict[str, dict[str, Any]] = {}
     for elem in root.iter():
@@ -277,7 +283,6 @@ def apply_linear_gradient(shape: Any, grad_def: dict[str, Any]) -> None:
         etree.SubElement(gs, f"{{{NS_A}}}srgbClr", val=f"{rgb[0]:02X}{rgb[1]:02X}{rgb[2]:02X}")
     ang = int(round(grad_def.get("angle", 0.0) * 60000))
     etree.SubElement(grad_fill, f"{{{NS_A}}}lin", ang=str(ang), scaled="1")
-    # Insert before <a:ln> if present so OOXML schema order is valid
     ln = sp_pr.find(f"{{{NS_A}}}ln")
     if ln is not None:
         sp_pr.insert(list(sp_pr).index(ln), grad_fill)
@@ -331,15 +336,306 @@ def set_run_fonts(run: Any, latin: str, ea: str) -> None:
     etree.SubElement(r_pr, f"{{{NS_A}}}cs", typeface=latin)
 
 
-def build_native_slide_from_svg(slide: Any, svg_path: Path) -> dict[str, int]:
-    """Compile a 1280x720 SVG directly into native editable PowerPoint shapes, textboxes & pictures."""
+def set_chart_txpr_font(parent_elem: etree._Element, rgb: RGBColor, size_pt: float, bold: bool = False) -> None:
+    old = parent_elem.find(f"{{{NS_C}}}txPr")
+    if old is not None:
+        parent_elem.remove(old)
+    tx_pr = etree.Element(f"{{{NS_C}}}txPr")
+    etree.SubElement(tx_pr, f"{{{NS_A}}}bodyPr")
+    etree.SubElement(tx_pr, f"{{{NS_A}}}lstStyle")
+    p = etree.SubElement(tx_pr, f"{{{NS_A}}}p")
+    p_pr = etree.SubElement(p, f"{{{NS_A}}}pPr")
+    def_rpr = etree.SubElement(
+        p_pr,
+        f"{{{NS_A}}}defRPr",
+        sz=str(int(round(size_pt * 100))),
+        b="1" if bold else "0",
+    )
+    sf = etree.SubElement(def_rpr, f"{{{NS_A}}}solidFill")
+    etree.SubElement(sf, f"{{{NS_A}}}srgbClr", val=f"{rgb[0]:02X}{rgb[1]:02X}{rgb[2]:02X}")
+    etree.SubElement(def_rpr, f"{{{NS_A}}}latin", typeface="Microsoft YaHei")
+    etree.SubElement(def_rpr, f"{{{NS_A}}}ea", typeface="Microsoft YaHei")
+    etree.SubElement(p, f"{{{NS_A}}}endParaRPr", lang="zh-CN")
+
+    # Respect ECMA-376 OOXML child ordering so Office/WPS never ignores <c:txPr>
+    after_tags = {
+        f"{{{NS_C}}}dLblPos",
+        f"{{{NS_C}}}showLegendKey",
+        f"{{{NS_C}}}showVal",
+        f"{{{NS_C}}}showCatName",
+        f"{{{NS_C}}}showSerName",
+        f"{{{NS_C}}}showPercent",
+        f"{{{NS_C}}}showBubbleSize",
+        f"{{{NS_C}}}separator",
+        f"{{{NS_C}}}showLeaderLines",
+        f"{{{NS_C}}}crossAx",
+        f"{{{NS_C}}}crosses",
+        f"{{{NS_C}}}auto",
+        f"{{{NS_C}}}lblAlgn",
+        f"{{{NS_C}}}lblOffset",
+        f"{{{NS_C}}}extLst",
+    }
+    insert_idx = len(parent_elem)
+    for i, ch in enumerate(parent_elem):
+        if ch.tag in after_tags:
+            insert_idx = i
+            break
+    parent_elem.insert(insert_idx, tx_pr)
+
+
+def add_native_scienceplots_chart(
+    slide: Any,
+    spec_path: Path,
+    tokens: dict[str, Any] | None,
+    x: float,
+    y: float,
+    w: float,
+    h: float,
+) -> bool:
+    """Insert a true native editable PowerPoint/WPS Chart styled with active SciencePlots theme tokens."""
+    if not spec_path.exists():
+        return False
+    spec = json.loads(spec_path.read_text(encoding="utf-8"))
+    tok = (tokens or {}).get("tokens", {})
+    chart_cycle = (tokens or {}).get("chart_cycle", ["#33BBEE", "#EE7733", "#009988", "#EE3377"])
+
+    txt_pri = parse_hex_rgb(tok.get("text_primary", "#F1F5F9")) or RGBColor(241, 245, 249)
+    txt_sec = parse_hex_rgb(tok.get("text_secondary", "#A8B8D0")) or RGBColor(168, 184, 208)
+    border_c = parse_hex_rgb(tok.get("border", "#263554")) or RGBColor(38, 53, 84)
+
+    ctype = spec.get("type", "grouped_bar")
+    chart_data = CategoryChartData()
+    chart_data.categories = spec.get("categories") or spec.get("x", [])
+
+    series_defs: list[dict[str, Any]] = []
+    if ctype == "barh":
+        series_defs = [{"label": spec.get("ylabel", "数值"), "values": spec["values"]}]
+        xl_type = XL_CHART_TYPE.BAR_CLUSTERED
+    elif ctype == "line":
+        series_defs = spec["series"]
+        xl_type = XL_CHART_TYPE.LINE_MARKERS
+    else:
+        series_defs = spec["series"]
+        xl_type = XL_CHART_TYPE.COLUMN_CLUSTERED
+
+    for s in series_defs:
+        chart_data.add_series(s["label"], s["values"])
+
+    chart_shape = slide.shapes.add_chart(xl_type, px_in(x), px_in(y), px_in(w), px_in(h), chart_data)
+    chart = chart_shape.chart
+
+    # Make chart area & plot area transparent so card background blends seamlessly
+    cs = chart._chartSpace
+    sp_pr = cs.find(f"{{{NS_C}}}spPr")
+    if sp_pr is None:
+        sp_pr = etree.SubElement(cs, f"{{{NS_C}}}spPr")
+    else:
+        for ch in list(sp_pr):
+            sp_pr.remove(ch)
+    etree.SubElement(sp_pr, f"{{{NS_A}}}noFill")
+    ln = etree.SubElement(sp_pr, f"{{{NS_A}}}ln")
+    etree.SubElement(ln, f"{{{NS_A}}}noFill")
+
+    plot_area = cs.find(f"{{{NS_C}}}chart/{{{NS_C}}}plotArea")
+    if plot_area is not None:
+        pa_sp = plot_area.find(f"{{{NS_C}}}spPr")
+        if pa_sp is None:
+            pa_sp = etree.SubElement(plot_area, f"{{{NS_C}}}spPr")
+        else:
+            for ch in list(pa_sp):
+                pa_sp.remove(ch)
+        etree.SubElement(pa_sp, f"{{{NS_A}}}noFill")
+        pa_ln = etree.SubElement(pa_sp, f"{{{NS_A}}}ln")
+        etree.SubElement(pa_ln, f"{{{NS_A}}}noFill")
+
+    # Title (optional — omit inside native chart when spec sets native_show_title: false to avoid double card titles)
+    title_str = spec.get("title", "") if spec.get("native_show_title", False) else ""
+    if title_str:
+        chart.has_title = True
+        tf = chart.chart_title.text_frame
+        tf.clear()
+        p = tf.paragraphs[0]
+        p.alignment = PP_ALIGN.LEFT
+        run = p.add_run()
+        run.text = title_str
+        run.font.size = Pt(13.5)
+        run.font.bold = True
+        run.font.color.rgb = txt_pri
+        set_run_fonts(run, "Microsoft YaHei", "Microsoft YaHei")
+    else:
+        chart.has_title = False
+
+    # Legend
+    if len(series_defs) > 1:
+        chart.has_legend = True
+        chart.legend.position = XL_LEGEND_POSITION.TOP
+        chart.legend.include_in_layout = False
+        set_chart_txpr_font(chart.legend._element, txt_sec, size_pt=10.5, bold=False)
+    else:
+        chart.has_legend = False
+
+    # Plot & series colors
+    plot = chart.plots[0]
+    if hasattr(plot, "gap_width"):
+        plot.gap_width = 95
+    if hasattr(plot, "overlap"):
+        plot.overlap = -14
+
+    for idx_s, (ser, sdef) in enumerate(zip(plot.series, series_defs)):
+        c_hex = sdef.get("color") or chart_cycle[idx_s % len(chart_cycle)]
+        rgb = parse_hex_rgb(c_hex) or RGBColor(51, 187, 238)
+        if ctype == "line":
+            ser.format.line.color.rgb = rgb
+            ser.format.line.width = Pt(2.4)
+        else:
+            ser.format.fill.solid()
+            ser.format.fill.fore_color.rgb = rgb
+            ser.format.line.fill.background()
+
+    if spec.get("annotate", True):
+        plot.has_data_labels = False
+        for ser in plot.series:
+            ser.has_data_labels = True
+            dl = ser.data_labels
+            dl.show_value = True
+            if ctype != "line":
+                dl.position = XL_LABEL_POSITION.OUTSIDE_END
+            dl.font.size = Pt(10.5)
+            dl.font.bold = True
+            dl.font.color.rgb = txt_pri
+            dl.font.name = "Microsoft YaHei"
+            set_chart_txpr_font(dl._element, txt_pri, size_pt=10.5, bold=True)
+
+    # Axes styling
+    cat_axis = chart.category_axis
+    cat_axis.has_major_gridlines = False
+    cat_axis.format.line.color.rgb = border_c
+    cat_axis.format.line.width = Pt(0.9)
+    set_chart_txpr_font(cat_axis._element, txt_sec, size_pt=10.5, bold=False)
+
+    val_axis = chart.value_axis
+    val_axis.has_major_gridlines = True
+    val_axis.format.line.fill.background()
+    if spec.get("ylim"):
+        val_axis.minimum_scale = float(spec["ylim"][0])
+        val_axis.maximum_scale = float(spec["ylim"][1])
+    mg = val_axis.major_gridlines
+    mg.format.line.color.rgb = border_c
+    mg.format.line.width = Pt(0.6)
+    gl_srgb = mg._element.find(f"{{{NS_C}}}spPr/{{{NS_A}}}ln/{{{NS_A}}}solidFill/{{{NS_A}}}srgbClr")
+    set_xml_alpha(gl_srgb, 0.45)
+    set_chart_txpr_font(val_axis._element, txt_sec, size_pt=10.0, bold=False)
+
+    return True
+
+
+def extract_text_lines(elem: etree._Element) -> list[list[dict[str, Any]]]:
+    """Extract logical lines, each containing one or more inline styled runs (supports inline bold/color tspans)."""
+    base_fs = parse_float(elem.attrib.get("font-size"), 14.0)
+    base_bold = is_bold_weight(elem.attrib.get("font-weight"))
+    base_rgb = parse_hex_rgb(elem.attrib.get("fill")) or RGBColor(255, 255, 255)
+    base_latin, base_ea = primary_font_name(elem.attrib.get("font-family"))
+
+    lines: list[list[dict[str, Any]]] = []
+    if elem.text and elem.text.strip():
+        lines.append(
+            [
+                {
+                    "text": elem.text,
+                    "fs": base_fs,
+                    "bold": base_bold,
+                    "rgb": base_rgb,
+                    "latin": base_latin,
+                    "ea": base_ea,
+                    "dy": 0.0,
+                }
+            ]
+        )
+
+    for child in elem:
+        if not (isinstance(child.tag, str) and child.tag.split("}")[-1] == "tspan"):
+            continue
+        ct = child.text or ""
+        if not ct:
+            continue
+        cfs = parse_float(child.attrib.get("font-size"), base_fs)
+        cbold = is_bold_weight(child.attrib.get("font-weight")) if "font-weight" in child.attrib else base_bold
+        crgb = parse_hex_rgb(child.attrib.get("fill")) or base_rgb
+        clatin, cea = primary_font_name(child.attrib.get("font-family")) if "font-family" in child.attrib else (base_latin, base_ea)
+        has_new_line = ("dy" in child.attrib and parse_float(child.attrib.get("dy"), 0.0) != 0.0) or (
+            "x" in child.attrib and len(lines) > 0 and "dy" in child.attrib
+        )
+        run_obj = {
+            "text": ct,
+            "fs": cfs,
+            "bold": cbold,
+            "rgb": crgb,
+            "latin": clatin,
+            "ea": cea,
+            "dy": parse_float(child.attrib.get("dy"), 0.0),
+        }
+        if not lines or has_new_line:
+            lines.append([run_obj])
+        else:
+            lines[-1].append(run_obj)
+        # Handle tail text after an inline <tspan> (e.g., <tspan bold>Key:</tspan> rest of line)
+        if child.tail and child.tail.strip():
+            lines[-1].append(
+                {
+                    "text": child.tail,
+                    "fs": base_fs,
+                    "bold": base_bold,
+                    "rgb": base_rgb,
+                    "latin": base_latin,
+                    "ea": base_ea,
+                    "dy": 0.0,
+                }
+            )
+
+    return lines
+
+
+def detect_pill_pairs(elements: list[etree._Element]) -> dict[int, int]:
+    """Pair small badge/pill <rect> elements with their immediately following centered <text> so
+    box + text compile into ONE unified native PowerPoint shape."""
+    pairs: dict[int, int] = {}
+    for i in range(len(elements) - 1):
+        r_el = elements[i]
+        t_el = elements[i + 1]
+        if not (isinstance(r_el.tag, str) and isinstance(t_el.tag, str)):
+            continue
+        if r_el.tag.split("}")[-1] != "rect" or t_el.tag.split("}")[-1] != "text":
+            continue
+        rw = parse_float(r_el.attrib.get("width"), 0.0)
+        rh = parse_float(r_el.attrib.get("height"), 0.0)
+        rx = parse_float(r_el.attrib.get("x"), 0.0)
+        ry = parse_float(r_el.attrib.get("y"), 0.0)
+        if rh <= 0 or rh > 58 or rw < 24 or rw > 520:
+            continue
+        anchor = (t_el.attrib.get("text-anchor") or "start").strip()
+        if anchor != "middle":
+            continue
+        tx = parse_float(t_el.attrib.get("x"), -999.0)
+        ty = parse_float(t_el.attrib.get("y"), -999.0)
+        if abs(tx - (rx + rw / 2.0)) <= 4.0 and (ry <= ty <= ry + rh + 4.0):
+            pairs[i] = i + 1
+    return pairs
+
+
+def build_native_slide_from_svg(
+    slide: Any,
+    svg_path: Path,
+    tokens: dict[str, Any] | None = None,
+) -> dict[str, int]:
     root = etree.fromstring(svg_path.read_bytes())
     clips, grads = parse_defs(root)
-    stats = {"shapes": 0, "textboxes": 0, "pictures": 0}
+    stats = {"shapes": 0, "unified_pills": 0, "textboxes": 0, "pictures": 0, "native_charts": 0}
     bg_set = False
 
-    def walk(parent: etree._Element) -> None:
-        nonlocal bg_set
+    # Flatten top-level drawable elements in paint order (preserving <g> children in order)
+    flat: list[etree._Element] = []
+
+    def collect(parent: etree._Element) -> None:
         for elem in parent:
             if not isinstance(elem.tag, str):
                 continue
@@ -347,168 +643,219 @@ def build_native_slide_from_svg(slide: Any, svg_path: Path) -> dict[str, int]:
             if tag in ("defs", "title", "desc", "metadata"):
                 continue
             if tag == "g":
-                walk(elem)
+                collect(elem)
+            else:
+                flat.append(elem)
+
+    collect(root)
+    pill_pairs = detect_pill_pairs(flat)
+    consumed_text_indices = set(pill_pairs.values())
+
+    for idx_el, elem in enumerate(flat):
+        if idx_el in consumed_text_indices:
+            continue
+        tag = elem.tag.split("}")[-1]
+
+        if tag == "rect":
+            x = parse_float(elem.attrib.get("x"), 0.0)
+            y = parse_float(elem.attrib.get("y"), 0.0)
+            w = parse_float(elem.attrib.get("width"), 0.0)
+            h = parse_float(elem.attrib.get("height"), 0.0)
+            if w <= 0 or h <= 0:
                 continue
-
-            if tag == "rect":
-                x = parse_float(elem.attrib.get("x"), 0.0)
-                y = parse_float(elem.attrib.get("y"), 0.0)
-                w = parse_float(elem.attrib.get("width"), 0.0)
-                h = parse_float(elem.attrib.get("height"), 0.0)
-                if w <= 0 or h <= 0:
+            if not bg_set and abs(x) < 1 and abs(y) < 1 and w >= 1278 and h >= 718:
+                bg_rgb = parse_hex_rgb(elem.attrib.get("fill"))
+                if bg_rgb is not None:
+                    slide.background.fill.solid()
+                    slide.background.fill.fore_color.rgb = bg_rgb
+                    bg_set = True
                     continue
-                # Full-canvas background rect -> native Slide Background (non-draggable!)
-                if not bg_set and abs(x) < 1 and abs(y) < 1 and w >= 1278 and h >= 718:
-                    bg_rgb = parse_hex_rgb(elem.attrib.get("fill"))
-                    if bg_rgb is not None:
-                        slide.background.fill.solid()
-                        slide.background.fill.fore_color.rgb = bg_rgb
-                        bg_set = True
-                        continue
 
-                rx = parse_float(elem.attrib.get("rx") or elem.attrib.get("ry"), 0.0)
-                stype = MSO_SHAPE.ROUNDED_RECTANGLE if rx > 0.5 else MSO_SHAPE.RECTANGLE
-                shp = slide.shapes.add_shape(stype, px_in(x), px_in(y), px_in(w), px_in(h))
-                if rx > 0.5:
-                    shp.adjustments[0] = min(0.5, rx / max(min(w, h), 1.0))
+            rx = parse_float(elem.attrib.get("rx") or elem.attrib.get("ry"), 0.0)
+            stype = MSO_SHAPE.ROUNDED_RECTANGLE if rx > 0.5 else MSO_SHAPE.RECTANGLE
+            shp = slide.shapes.add_shape(stype, px_in(x), px_in(y), px_in(w), px_in(h))
+            if rx > 0.5:
+                shp.adjustments[0] = min(0.5, rx / max(min(w, h), 1.0))
+            apply_fill_and_stroke(shp, elem, grads)
+
+            if idx_el in pill_pairs:
+                t_el = flat[pill_pairs[idx_el]]
+                lines = extract_text_lines(t_el)
+                if lines:
+                    tf = shp.text_frame
+                    tf.clear()
+                    tf.word_wrap = False
+                    tf.margin_left = tf.margin_right = tf.margin_top = tf.margin_bottom = 0
+                    tf.vertical_anchor = MSO_ANCHOR.MIDDLE
+                    p = tf.paragraphs[0]
+                    p.alignment = PP_ALIGN.CENTER
+                    for r_obj in lines[0]:
+                        run = p.add_run()
+                        run.text = r_obj["text"]
+                        run.font.size = Pt(r_obj["fs"] * PX_TO_PT)
+                        run.font.bold = r_obj["bold"]
+                        run.font.color.rgb = r_obj["rgb"]
+                        set_run_fonts(run, r_obj["latin"], r_obj["ea"])
+                    stats["unified_pills"] += 1
+            else:
+                stats["shapes"] += 1
+
+        elif tag == "circle":
+            cx = parse_float(elem.attrib.get("cx"), 0.0)
+            cy = parse_float(elem.attrib.get("cy"), 0.0)
+            r = parse_float(elem.attrib.get("r"), 0.0)
+            if r > 0:
+                shp = slide.shapes.add_shape(
+                    MSO_SHAPE.OVAL, px_in(cx - r), px_in(cy - r), px_in(2 * r), px_in(2 * r)
+                )
                 apply_fill_and_stroke(shp, elem, grads)
                 stats["shapes"] += 1
 
-            elif tag == "circle":
-                cx = parse_float(elem.attrib.get("cx"), 0.0)
-                cy = parse_float(elem.attrib.get("cy"), 0.0)
-                r = parse_float(elem.attrib.get("r"), 0.0)
-                if r > 0:
-                    shp = slide.shapes.add_shape(
-                        MSO_SHAPE.OVAL, px_in(cx - r), px_in(cy - r), px_in(2 * r), px_in(2 * r)
-                    )
-                    apply_fill_and_stroke(shp, elem, grads)
-                    stats["shapes"] += 1
-
-            elif tag == "ellipse":
-                cx = parse_float(elem.attrib.get("cx"), 0.0)
-                cy = parse_float(elem.attrib.get("cy"), 0.0)
-                rx = parse_float(elem.attrib.get("rx"), 0.0)
-                ry = parse_float(elem.attrib.get("ry"), 0.0)
-                if rx > 0 and ry > 0:
-                    shp = slide.shapes.add_shape(
-                        MSO_SHAPE.OVAL, px_in(cx - rx), px_in(cy - ry), px_in(2 * rx), px_in(2 * ry)
-                    )
-                    apply_fill_and_stroke(shp, elem, grads)
-                    stats["shapes"] += 1
-
-            elif tag == "line":
-                x1 = parse_float(elem.attrib.get("x1"), 0.0)
-                y1 = parse_float(elem.attrib.get("y1"), 0.0)
-                x2 = parse_float(elem.attrib.get("x2"), 0.0)
-                y2 = parse_float(elem.attrib.get("y2"), 0.0)
-                conn = slide.shapes.add_connector(
-                    MSO_CONNECTOR.STRAIGHT, px_in(x1), px_in(y1), px_in(x2), px_in(y2)
+        elif tag == "ellipse":
+            cx = parse_float(elem.attrib.get("cx"), 0.0)
+            cy = parse_float(elem.attrib.get("cy"), 0.0)
+            rx = parse_float(elem.attrib.get("rx"), 0.0)
+            ry = parse_float(elem.attrib.get("ry"), 0.0)
+            if rx > 0 and ry > 0:
+                shp = slide.shapes.add_shape(
+                    MSO_SHAPE.OVAL, px_in(cx - rx), px_in(cy - ry), px_in(2 * rx), px_in(2 * ry)
                 )
-                conn.shadow.inherit = False
-                stroke_rgb = parse_hex_rgb(elem.attrib.get("stroke"))
-                stroke_w = parse_float(elem.attrib.get("stroke-width"), 1.0)
-                if stroke_rgb is not None:
-                    conn.line.color.rgb = stroke_rgb
-                    conn.line.width = Pt(stroke_w * PX_TO_PT)
+                apply_fill_and_stroke(shp, elem, grads)
                 stats["shapes"] += 1
 
-            elif tag == "polygon":
-                pts_raw = (elem.attrib.get("points") or "").strip()
-                pairs = re.findall(r"([-+]?\d*\.?\d+)\s*,\s*([-+]?\d*\.?\d+)", pts_raw)
-                pts = [(float(a), float(b)) for a, b in pairs]
-                if len(pts) >= 3:
-                    fb = slide.shapes.build_freeform(px_in(pts[0][0]), px_in(pts[0][1]))
-                    fb.add_line_segments([(px_in(px), px_in(py)) for px, py in pts[1:]], close=True)
-                    shp = fb.convert_to_shape()
-                    apply_fill_and_stroke(shp, elem, grads)
-                    stats["shapes"] += 1
+        elif tag == "line":
+            x1 = parse_float(elem.attrib.get("x1"), 0.0)
+            y1 = parse_float(elem.attrib.get("y1"), 0.0)
+            x2 = parse_float(elem.attrib.get("x2"), 0.0)
+            y2 = parse_float(elem.attrib.get("y2"), 0.0)
+            conn = slide.shapes.add_connector(
+                MSO_CONNECTOR.STRAIGHT, px_in(x1), px_in(y1), px_in(x2), px_in(y2)
+            )
+            conn.shadow.inherit = False
+            stroke_rgb = parse_hex_rgb(elem.attrib.get("stroke"))
+            stroke_w = parse_float(elem.attrib.get("stroke-width"), 1.0)
+            if stroke_rgb is not None:
+                conn.line.color.rgb = stroke_rgb
+                conn.line.width = Pt(stroke_w * PX_TO_PT)
+            stats["shapes"] += 1
 
-            elif tag == "image":
-                href = elem.attrib.get(f"{{{NS_XLINK}}}href") or elem.attrib.get("href") or ""
-                m = DATA_URI_RE.match(href.strip())
-                if not m:
-                    continue
-                raw_img = base64.b64decode(m.group(2))
-                bx = parse_float(elem.attrib.get("x"), 0.0)
-                by = parse_float(elem.attrib.get("y"), 0.0)
-                bw = parse_float(elem.attrib.get("width"), 0.0)
-                bh = parse_float(elem.attrib.get("height"), 0.0)
-                par = elem.attrib.get("preserveAspectRatio", "xMidYMid meet")
-                clip_attr = elem.attrib.get("clip-path", "")
-                cm = URL_REF_RE.search(clip_attr)
-                clip_rx = clips.get(cm.group(1), 0.0) if cm else 0.0
-                png_bytes, fx, fy, fw, fh = fit_and_prepare_image(raw_img, bx, by, bw, bh, par, clip_rx)
-                slide.shapes.add_picture(
-                    io.BytesIO(png_bytes), px_in(fx), px_in(fy), width=px_in(fw), height=px_in(fh)
-                )
-                stats["pictures"] += 1
+        elif tag == "polygon":
+            pts_raw = (elem.attrib.get("points") or "").strip()
+            pairs = re.findall(r"([-+]?\d*\.?\d+)\s*,\s*([-+]?\d*\.?\d+)", pts_raw)
+            pts = [(float(a), float(b)) for a, b in pairs]
+            if len(pts) >= 3:
+                fb = slide.shapes.build_freeform(px_in(pts[0][0]), px_in(pts[0][1]))
+                fb.add_line_segments([(px_in(px), px_in(py)) for px, py in pts[1:]], close=True)
+                shp = fb.convert_to_shape()
+                apply_fill_and_stroke(shp, elem, grads)
+                stats["shapes"] += 1
 
-            elif tag == "text":
-                tx = parse_float(elem.attrib.get("x"), 0.0)
-                ty = parse_float(elem.attrib.get("y"), 0.0)
-                fs = parse_float(elem.attrib.get("font-size"), 14.0)
-                weight = (elem.attrib.get("font-weight") or "400").strip()
-                is_bold = weight in ("bold", "600", "700", "800", "900")
-                anchor = (elem.attrib.get("text-anchor") or "start").strip()
-                latin_f, ea_f = primary_font_name(elem.attrib.get("font-family"))
-                txt_rgb = parse_hex_rgb(elem.attrib.get("fill")) or RGBColor(255, 255, 255)
+        elif tag == "image":
+            bx = parse_float(elem.attrib.get("x"), 0.0)
+            by = parse_float(elem.attrib.get("y"), 0.0)
+            bw = parse_float(elem.attrib.get("width"), 0.0)
+            bh = parse_float(elem.attrib.get("height"), 0.0)
 
-                lines: list[tuple[str, float, float]] = []
-                if elem.text and elem.text.strip():
-                    lines.append((elem.text.strip(), fs, 0.0))
-                for child in elem:
-                    if isinstance(child.tag, str) and child.tag.split("}")[-1] == "tspan":
-                        ct = (child.text or "").strip()
-                        if ct:
-                            cfs = parse_float(child.attrib.get("font-size"), fs)
-                            dy = parse_float(child.attrib.get("dy"), fs * 1.45)
-                            lines.append((ct, cfs, dy))
-                if not lines:
+            # Prefer true native editable PPTX Chart when data-chart-spec is declared!
+            chart_spec_rel = elem.attrib.get("data-chart-spec")
+            if chart_spec_rel:
+                spec_path = (svg_path.parent.parent / chart_spec_rel).resolve()
+                if not spec_path.exists():
+                    spec_path = (svg_path.parent / chart_spec_rel).resolve()
+                if add_native_scienceplots_chart(slide, spec_path, tokens, bx, by, bw, bh):
+                    stats["native_charts"] += 1
                     continue
 
-                max_w = max(estimate_text_width_px(ln[0], ln[1]) for ln in lines)
-                box_w = min(SLIDE_W_PX - 16.0, max(max_w + 28.0, 48.0))
-                line_step = lines[1][2] if len(lines) > 1 and lines[1][2] > 0 else fs * 1.35
-                box_h = max(fs * 1.4, (len(lines) - 1) * line_step + fs * 1.45)
+            href = elem.attrib.get(f"{{{NS_XLINK}}}href") or elem.attrib.get("href") or ""
+            m = DATA_URI_RE.match(href.strip())
+            if not m:
+                continue
+            raw_img = base64.b64decode(m.group(2))
+            par = elem.attrib.get("preserveAspectRatio", "xMidYMid meet")
+            cm = URL_REF_RE.search(elem.attrib.get("clip-path", ""))
+            clip_rx = clips.get(cm.group(1), 0.0) if cm else 0.0
+            png_bytes, fx, fy, fw, fh = fit_and_prepare_image(raw_img, bx, by, bw, bh, par, clip_rx)
+            slide.shapes.add_picture(
+                io.BytesIO(png_bytes), px_in(fx), px_in(fy), width=px_in(fw), height=px_in(fh)
+            )
+            stats["pictures"] += 1
 
-                if anchor == "middle":
-                    left = max(4.0, tx - box_w / 2.0)
-                    align = PP_ALIGN.CENTER
-                elif anchor == "end":
-                    left = max(4.0, tx - box_w)
-                    align = PP_ALIGN.RIGHT
-                else:
-                    left = max(4.0, tx)
-                    align = PP_ALIGN.LEFT
-                if left + box_w > SLIDE_W_PX - 4.0:
-                    box_w = max(24.0, SLIDE_W_PX - 4.0 - left)
+        elif tag == "text":
+            tx = parse_float(elem.attrib.get("x"), 0.0)
+            ty = parse_float(elem.attrib.get("y"), 0.0)
+            fs = parse_float(elem.attrib.get("font-size"), 14.0)
+            anchor = (elem.attrib.get("text-anchor") or "start").strip()
+            flow = (elem.attrib.get("data-flow") or "").strip().lower()
+            explicit_w = parse_float(elem.attrib.get("data-box-w"), 0.0)
 
-                # Shift top up by ~0.96*fs from SVG baseline so glyph visual vertical center aligns 1:1
-                top = max(2.0, ty - fs * 0.96)
-                tb = slide.shapes.add_textbox(px_in(left), px_in(top), px_in(box_w), px_in(box_h))
-                tf = tb.text_frame
-                tf.word_wrap = len(lines) > 1
-                tf.margin_left = tf.margin_right = tf.margin_top = tf.margin_bottom = 0
-                tf.vertical_anchor = MSO_ANCHOR.TOP
+            lines = extract_text_lines(elem)
+            if not lines:
+                continue
 
-                for idx_l, (ltext, lfs, ldy) in enumerate(lines):
+            # Measure line widths before optional paragraph reflow merge
+            line_widths = [
+                sum(estimate_text_width_px(r["text"], r["fs"]) for r in ln)
+                for ln in lines
+            ]
+            max_w = max(line_widths) if line_widths else 60.0
+            line_step = lines[1][0]["dy"] if len(lines) > 1 and lines[1][0]["dy"] > 0 else fs * 1.45
+            box_h = max(fs * 1.45, (len(lines) - 1) * line_step + fs * 1.5)
+            box_w = explicit_w if explicit_w > 0 else min(SLIDE_W_PX - 16.0, max(max_w + 28.0, 56.0))
+
+            if anchor == "middle":
+                left = max(4.0, tx - box_w / 2.0)
+                align = PP_ALIGN.CENTER
+            elif anchor == "end":
+                left = max(4.0, tx - box_w)
+                align = PP_ALIGN.RIGHT
+            else:
+                left = max(4.0, tx)
+                align = PP_ALIGN.LEFT
+            if left + box_w > SLIDE_W_PX - 4.0:
+                box_w = max(24.0, SLIDE_W_PX - 4.0 - left)
+
+            top = max(2.0, ty - fs * 0.96)
+            tb = slide.shapes.add_textbox(px_in(left), px_in(top), px_in(box_w), px_in(box_h))
+            tf = tb.text_frame
+            tf.margin_left = tf.margin_right = tf.margin_top = tf.margin_bottom = 0
+            tf.vertical_anchor = MSO_ANCHOR.TOP
+
+            if flow == "paragraph" and len(lines) > 1:
+                # Merge SVG wrapped lines back into ONE reflowable PowerPoint paragraph!
+                tf.word_wrap = True
+                p = tf.paragraphs[0]
+                p.alignment = align
+                p.space_before = Pt(0)
+                p.space_after = Pt(0)
+                if line_step > 0:
+                    p.line_spacing = Pt(line_step * PX_TO_PT)
+                for ln in lines:
+                    for r_obj in ln:
+                        run = p.add_run()
+                        run.text = r_obj["text"]
+                        run.font.size = Pt(r_obj["fs"] * PX_TO_PT)
+                        run.font.bold = r_obj["bold"]
+                        run.font.color.rgb = r_obj["rgb"]
+                        set_run_fonts(run, r_obj["latin"], r_obj["ea"])
+            else:
+                tf.word_wrap = explicit_w > 0 or len(lines) > 1
+                for idx_l, ln in enumerate(lines):
                     p = tf.paragraphs[0] if idx_l == 0 else tf.add_paragraph()
                     p.alignment = align
                     p.space_before = Pt(0)
                     p.space_after = Pt(0)
                     if len(lines) > 1 and line_step > 0:
                         p.line_spacing = Pt(line_step * PX_TO_PT)
-                    run = p.add_run()
-                    run.text = ltext
-                    run.font.size = Pt(lfs * PX_TO_PT)
-                    run.font.bold = is_bold
-                    run.font.color.rgb = txt_rgb
-                    set_run_fonts(run, latin_f, ea_f)
+                    for r_obj in ln:
+                        run = p.add_run()
+                        run.text = r_obj["text"]
+                        run.font.size = Pt(r_obj["fs"] * PX_TO_PT)
+                        run.font.bold = r_obj["bold"]
+                        run.font.color.rgb = r_obj["rgb"]
+                        set_run_fonts(run, r_obj["latin"], r_obj["ea"])
 
-                stats["textboxes"] += 1
+            stats["textboxes"] += 1
 
-    walk(root)
     return stats
 
 
@@ -577,12 +924,13 @@ def attach_svg_blip(slide: Any, pic: Any, svg_bytes: bytes, idx: int) -> None:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Build 16:9 editable PPTX from 1280x720 slide SVGs")
-    parser.add_argument("--slides", type=Path, required=True, help="Directory with slide_*.svg")
-    parser.add_argument("--rendered", type=Path, default=None, help="Directory with slide_*.png (required only for --mode svg)")
+    parser = argparse.ArgumentParser(description="Build 16:9 editable PPTX from 1280x720 slide SVGs (v1.1)")
+    parser.add_argument("--slides", type=Path, required=True)
+    parser.add_argument("--tokens", type=Path, default=None, help="05_design_tokens.json for native chart styling")
+    parser.add_argument("--rendered", type=Path, default=None, help="Rendered PNG dir (required only for --mode svg)")
     parser.add_argument("--outline", type=Path, default=None, help="Optional 02_outline.json for speaker notes")
-    parser.add_argument("--mode", choices=["native", "svg"], default="native", help="native=directly editable shapes/textboxes (default); svg=svgBlip vector layer")
-    parser.add_argument("--out", type=Path, required=True, help="Output .pptx file")
+    parser.add_argument("--mode", choices=["native", "svg"], default="native")
+    parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
 
     svg_files = sorted(args.slides.glob("*.svg"))
@@ -590,25 +938,24 @@ def main() -> None:
         print(f"No SVG slides found in {args.slides}", file=sys.stderr)
         sys.exit(2)
 
+    tokens = json.loads(args.tokens.read_text(encoding="utf-8")) if (args.tokens and args.tokens.exists()) else None
     notes = load_speaker_notes(args.outline)
     prs = Presentation()
     prs.slide_width = Inches(SLIDE_W_IN)
     prs.slide_height = Inches(SLIDE_H_IN)
     blank_layout = prs.slide_layouts[6]
 
-    totals = {"shapes": 0, "textboxes": 0, "pictures": 0}
+    totals = {"shapes": 0, "unified_pills": 0, "textboxes": 0, "pictures": 0, "native_charts": 0}
     for idx, svg_file in enumerate(svg_files, start=1):
         slide = prs.slides.add_slide(blank_layout)
         if args.mode == "native":
-            st = build_native_slide_from_svg(slide, svg_file)
+            st = build_native_slide_from_svg(slide, svg_file, tokens=tokens)
             for k in totals:
                 totals[k] += st[k]
         else:
             if not args.rendered:
                 raise ValueError("--rendered is required when using --mode svg")
             png_file = args.rendered / f"{svg_file.stem}.png"
-            if not png_file.exists():
-                raise FileNotFoundError(f"Missing rendered PNG fallback: {png_file}")
             clean_svg_bytes, embedded_imgs = split_svg_and_embedded_images(svg_file)
             base_pic = slide.shapes.add_picture(
                 str(png_file), 0, 0, width=prs.slide_width, height=prs.slide_height
@@ -635,9 +982,10 @@ def main() -> None:
 
     if args.mode == "native":
         print(
-            f"Built NATIVE EDITABLE PPTX -> {args.out} | slides={slide_count} | "
-            f"native_shapes={totals['shapes']} | editable_textboxes={totals['textboxes']} | "
-            f"native_pictures={totals['pictures']}"
+            f"Built NATIVE EDITABLE PPTX v1.1 -> {args.out} | slides={slide_count} | "
+            f"shapes={totals['shapes']} | unified_pills={totals['unified_pills']} | "
+            f"textboxes={totals['textboxes']} | native_charts={totals['native_charts']} | "
+            f"pictures={totals['pictures']}"
         )
     else:
         print(f"Built SVG-BLIP PPTX -> {args.out} | slides={slide_count} | extracted_pictures={totals['pictures']}")

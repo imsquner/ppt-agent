@@ -1,47 +1,36 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1280 720" width="1280" height="720">
   <rect x="0" y="0" width="1280" height="720" fill="#0B1020"/>
-  <!-- Header -->
-  <rect x="48" y="34" width="6" height="14" rx="3" fill="#33BBEE"/>
-  <text x="64" y="46" font-family="'Consolas', 'Source Code Pro', monospace" font-size="12" font-weight="700" fill="#33BBEE" letter-spacing="1">CLOSING · READY TO USE</text>
-  <text x="1232" y="46" text-anchor="end" font-family="'Consolas', 'Source Code Pro', monospace" font-size="12" fill="#6E809E">06 / 06</text>
-  <text x="48" y="88" font-family="'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="26" font-weight="700" fill="#F1F5F9">即刻开跑：一套仓库，全场景复用</text>
-  <line x1="48" y1="104" x2="1232" y2="104" stroke="#263554" stroke-width="1"/>
-  <!-- Footer -->
-  <line x1="48" y1="686" x2="1232" y2="686" stroke="#263554" stroke-width="1"/>
-  <text x="48" y="704" font-family="'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="11" fill="#6E809E">PPT Agent v1.0 · SciencePlots × Bento Grid 闭环验收样例</text>
-  <text x="1232" y="704" text-anchor="end" font-family="'Consolas', 'Source Code Pro', monospace" font-size="11" fill="#6E809E">THEME: tech-dark · CYCLE: SciencePlots/vibrant</text>
-  <defs>
-    <linearGradient id="closeBar" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#33BBEE"/>
-      <stop offset="50%" stop-color="#009988"/>
-      <stop offset="100%" stop-color="#EE7733"/>
-    </linearGradient>
-  </defs>
+  <!-- Header (Projection-safe 32px = 24pt Title) -->
+  <rect x="56" y="34" width="6" height="15" rx="3" fill="#33BBEE"/>
+  <text x="72" y="47" font-family="'Consolas', 'Source Code Pro', monospace" font-size="14" font-weight="700" fill="#33BBEE">CLOSING · READY TO PRESENT</text>
+  <text x="1224" y="47" text-anchor="end" font-family="'Consolas', 'Source Code Pro', monospace" font-size="14" fill="#6E809E">06 / 06</text>
+  <text x="56" y="94" data-box-w="1168" font-family="'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="32" font-weight="700" fill="#F1F5F9">一套仓库，让每次汇报都达到发布会水准</text>
+  <line x1="56" y1="112" x2="1224" y2="112" stroke="#263554" stroke-width="1"/>
+  <!-- Footer (13px = 9.75pt) -->
+  <line x1="56" y1="680" x2="1224" y2="680" stroke="#263554" stroke-width="1"/>
+  <text x="56" y="702" font-family="'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="13" fill="#6E809E">PPT Agent v1.1 · 五阶段专家流水线 × SciencePlots 锁色</text>
+  <text x="1224" y="702" text-anchor="end" font-family="'Consolas', 'Source Code Pro', monospace" font-size="13" fill="#6E809E">tech-dark · Paul Tol Vibrant</text>
 
-  <!-- Top Summary Hero -->
-  <rect x="48" y="120" width="1184" height="280" rx="18" fill="#131B2E" stroke="#263554" stroke-width="1.2"/>
-  <rect x="68" y="120" width="1144" height="4" rx="2" fill="url(#closeBar)"/>
-  <text x="96" y="172" font-family="'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="24" font-weight="700" fill="#F1F5F9">告别撞色贴图与不可编辑盲盒，用专家流水线生产每一套演示文稿</text>
-  <line x1="96" y1="198" x2="1184" y2="198" stroke="#263554" stroke-width="1"/>
-  <text x="96" y="274" font-family="'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="44" font-weight="700" fill="#33BBEE">6 套</text>
-  <text x="96" y="308" font-family="'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="15" fill="#A8B8D0">高颜值 Design Token 主题</text>  <text x="480" y="274" font-family="'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="44" font-weight="700" fill="#009988">13 套</text>
-  <text x="480" y="308" font-family="'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="15" fill="#A8B8D0">SciencePlots 科学色轮融合</text>  <text x="864" y="274" font-family="'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="44" font-weight="700" fill="#EE7733">100%</text>
-  <text x="864" y="308" font-family="'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="15" fill="#A8B8D0">PPT 原生矢量 + 闭环质检</text>
-  <rect x="96" y="340" width="1088" height="38" rx="8" fill="#0B1020" stroke="#263554"/>
-  <text x="116" y="364" font-family="'Consolas', 'Source Code Pro', monospace" font-size="12" fill="#33BBEE">$ python scripts/install_skill.py  &amp;&amp;  python skills/ppt-agent/scripts/palette_engine.py list</text>
+  <!-- Big Open Hero Headline + KPI Row -->
+  <text x="56" y="210" data-box-w="1168" font-family="'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="36" font-weight="700" fill="#F1F5F9">逻辑有章法 · 配图不撞色 · 打开即精修</text>
+  <text x="56" y="314" font-family="'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="56" font-weight="700" fill="#33BBEE">6 套</text>
+  <text x="56" y="356" font-family="'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="18" fill="#A8B8D0">投影级预设主题</text>  <text x="456" y="314" font-family="'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="56" font-weight="700" fill="#009988">13 套</text>
+  <text x="456" y="356" font-family="'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="18" fill="#A8B8D0">SciencePlots 科学色轮</text>  <text x="856" y="314" font-family="'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="56" font-weight="700" fill="#EE7733">100%</text>
+  <text x="856" y="356" font-family="'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="18" fill="#A8B8D0">WPS 原生可改 + 真机验收</text>
 
-  <!-- Bottom 3 Cards -->
-  <rect x="48" y="424" width="381" height="244" rx="16" fill="#131B2E" stroke="#263554" stroke-width="1.2"/>
-  <rect x="72" y="450" width="38" height="28" rx="8" fill="#1A2540" stroke="#33BBEE"/>
-  <text x="91" y="469" text-anchor="middle" font-family="'Consolas', 'Source Code Pro', monospace" font-size="13" font-weight="700" fill="#33BBEE">01</text>
-  <text x="72" y="512" font-family="'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="19" font-weight="700" fill="#F1F5F9">直接对话调用 Skill</text>
-  <text x="72" y="550" font-family="'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="400" fill="#A8B8D0"><tspan x="72" dy="0">已安装至 ~/.agents/skills/ppt-agent</tspan><tspan x="72" dy="26">只需说“帮我做一份 XXX 的 PPT”，</tspan><tspan x="72" dy="26">自动从 Stage 1 调研一路跑完交付。</tspan></text>  <rect x="449" y="424" width="382" height="244" rx="16" fill="#131B2E" stroke="#263554" stroke-width="1.2"/>
-  <rect x="473" y="450" width="38" height="28" rx="8" fill="#1A2540" stroke="#009988"/>
-  <text x="492" y="469" text-anchor="middle" font-family="'Consolas', 'Source Code Pro', monospace" font-size="13" font-weight="700" fill="#009988">02</text>
-  <text x="473" y="512" font-family="'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="19" font-weight="700" fill="#F1F5F9">自定义或同步新配色</text>
-  <text x="473" y="550" font-family="'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="400" fill="#A8B8D0"><tspan x="473" dy="0">编辑 palettes/themes.json 或运行</tspan><tspan x="473" dy="26">scienceplots_sync.py，即可同步本地</tspan><tspan x="473" dy="26">SciencePlots 仓库色轮并更新技能。</tspan></text>  <rect x="851" y="424" width="381" height="244" rx="16" fill="#131B2E" stroke="#263554" stroke-width="1.2"/>
-  <rect x="875" y="450" width="38" height="28" rx="8" fill="#1A2540" stroke="#EE7733"/>
-  <text x="894" y="469" text-anchor="middle" font-family="'Consolas', 'Source Code Pro', monospace" font-size="13" font-weight="700" fill="#EE7733">03</text>
-  <text x="875" y="512" font-family="'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="19" font-weight="700" fill="#F1F5F9">全自动门禁复核交付</text>
-  <text x="875" y="550" font-family="'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="400" fill="#A8B8D0"><tspan x="875" dy="0">所有图表与配图自动过 ΔE 色板审计，</tspan><tspan x="875" dy="26">同时交付可编辑 .pptx、独立 .svg、</tspan><tspan x="875" dy="26">1080p 验收截图与离线 preview.html。</tspan></text>
+  <!-- Sleek Command Strip -->
+  <rect x="56" y="398" width="1168" height="44" rx="10" fill="#131B2E" stroke="#263554"/>
+  <text x="80" y="426" font-family="'Consolas', 'Source Code Pro', monospace" font-size="15" fill="#33BBEE">$ python scripts/install_skill.py   &amp;&amp;   python skills/ppt-agent/scripts/palette_engine.py list</text>
+
+  <!-- 3 Clean Open Action Columns -->
+  <rect x="56" y="476" width="44" height="32" rx="8" fill="#131B2E" stroke="#33BBEE" stroke-width="1.2"/>
+  <text x="78" y="498" text-anchor="middle" font-family="'Consolas', 'Source Code Pro', monospace" font-size="14" font-weight="700" fill="#33BBEE">01</text>
+  <text x="114" y="500" font-family="'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="22" font-weight="700" fill="#F1F5F9">一句话启动</text>
+  <text x="56" y="544" data-flow="paragraph" data-box-w="368" font-family="'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="18" font-weight="400" fill="#A8B8D0"><tspan x="56" dy="0">说“帮我做 XXX 的 PPT</tspan><tspan x="56" dy="30">”，自动走完五阶段。</tspan></text>  <rect x="456" y="476" width="44" height="32" rx="8" fill="#131B2E" stroke="#009988" stroke-width="1.2"/>
+  <text x="478" y="498" text-anchor="middle" font-family="'Consolas', 'Source Code Pro', monospace" font-size="14" font-weight="700" fill="#009988">02</text>
+  <text x="514" y="500" font-family="'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="22" font-weight="700" fill="#F1F5F9">一键同步色板</text>
+  <text x="456" y="544" data-flow="paragraph" data-box-w="368" font-family="'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="18" font-weight="400" fill="#A8B8D0"><tspan x="456" dy="0">运行 scienceplots</tspan><tspan x="456" dy="30">_sync.py 扩展新色轮。</tspan></text>  <rect x="856" y="476" width="44" height="32" rx="8" fill="#131B2E" stroke="#EE7733" stroke-width="1.2"/>
+  <text x="878" y="498" text-anchor="middle" font-family="'Consolas', 'Source Code Pro', monospace" font-size="14" font-weight="700" fill="#EE7733">03</text>
+  <text x="914" y="500" font-family="'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="22" font-weight="700" fill="#F1F5F9">开箱直接微调</text>
+  <text x="856" y="544" data-flow="paragraph" data-box-w="368" font-family="'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="18" font-weight="400" fill="#A8B8D0"><tspan x="856" dy="0">文字、胶囊与图表在 WPS 内</tspan><tspan x="856" dy="30">皆可即点即改。</tspan></text>
 </svg>

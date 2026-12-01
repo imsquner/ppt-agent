@@ -121,17 +121,16 @@ Stage 5: 主题锁色 + 视觉设计 + 闭环质检 ──▶ 05_design_tokens.j
    ```
    若和谐度评分 `< 70` 或出现严重偏色（如暗黑主题出现大片纯白底），必须重生成或做背景融合/重新着色，**不得直接贴图**。
 
-### 5.2 生成 PPT 兼容的 1280×720 原生 SVG
+### 5.2 生成 PPT 兼容的 1280×720 原生 SVG（v1.1 投影级 + 原生编译规范）
 
 严格遵循 `references/bento-grid-guide.md` 与 `references/svg-ppt-compat.md`：
-- 画布固定 `viewBox="0 0 1280 720"`，卡片间距 `>= 20px`，页面四周留白 `>= 48px`。
-- **PPT 兼容红线**：禁止 `<foreignObject>`、禁止 CSS 变量 `var(--*)`、禁止 `backdrop-filter` / 复杂 `<filter>`；所有样式写内联属性，所有长文本用 `<text>` + `<tspan>` 手动按宽度分行。
-- 所有颜色 Hex 必须来自 `05_design_tokens.json`（含 `tokens` 与 `chart_cycle`）。
-- 嵌入外部 PNG 配图时使用 base64 data URI（保证单页 SVG 独立拖拽进 PowerPoint/WPS 不丢图）并配合圆角 `<clipPath>`。
+- **投影可读与 3 秒扫视**：正文固定 **`18–20px`（PPT 13.5–15pt）**、卡片标题 `22px`、主标题 `32px`；每条要点采用“加粗关键词 + ≤16 字短句”，避免大段文档腔；整套页面交替使用**无框开放页、数据主图页、Bento 信息页**，封面与封底严禁套外框盒子。
+- **画布与红线**：`viewBox="0 0 1280 720"`，卡片间距 `>= 20px`；禁止 `<foreignObject>`、CSS 变量 `var(--*)`、`feGaussianBlur`；所有 `<image>` 必须声明 `xmlns:xlink` + `xlink:href="data:image/png;base64,..."`。
+- **PPTX 原生编辑语义**：连续正文标 `data-flow="paragraph" data-box-w="<卡片内宽>"`（编译后自动合并回流无硬回车）；常规柱状/折线图在 `<image>` 上附 `data-chart-spec="assets/<spec>.json"`（编译后直接生成可双击改数据的原生 SciencePlots 配色 Chart）。
 
 ### 5.3 自动质检闭环（未通过禁止交付）
 
-依次执行以下 4 条命令，**全部通过且人工/视觉复查无遮挡溢出后才交付**：
+依次执行以下 5 步，**全部通过且目视复核最终成品无遮挡溢出后才交付**：
 
 ```bash
 # 1. 静态红线 + 文本防溢出 + 色板一致性审计
@@ -140,11 +139,14 @@ python scripts/audit_svg.py --slides slides/ --theme <theme-id> --out qa_static.
 # 2. 无头浏览器渲染 1920x1080 PNG + 全页与配图色板和谐度审计
 python scripts/render_and_qa.py --slides slides/ --assets assets/ --theme <theme-id> --out-dir rendered/ --report qa_report.json
 
-# 3. 视觉逐页检查：使用 read_file 逐张查看 rendered/slide_*.png，修复任何截断、重叠、对齐或观感瑕疵
-
-# 4. 编译生成开箱即可编辑的原生 PPTX（每个卡片=原生形状，每段文字=原生文本框，配图=原生图片）与交互式 HTML 预览
-python scripts/build_pptx.py --slides slides/ --outline 02_outline.json --out deck.pptx
+# 3. 编译开箱即改的原生 PPTX（框字合一胶囊 + 自动回流段落 + 原生可改数据图表）与离线 HTML 预览
+python scripts/build_pptx.py --slides slides/ --tokens 05_design_tokens.json --outline 02_outline.json --out deck.pptx
 python scripts/build_preview.py --slides slides/ --tokens 05_design_tokens.json --wireframe 04_storyboard_wireframe.html --out preview.html
+
+# 4. 真实 PPTX 渲染验收（通过本机 WPS/PowerPoint COM 导出真实成品图，消除 SVG 与 PPTX 渲染差异盲区）
+python scripts/verify_pptx_visual.py --pptx deck.pptx --theme <theme-id> --out-dir rendered_pptx/ --report qa_pptx.json
+
+# 5. 视觉逐页检查：使用 read_file 逐张查看 rendered_pptx/slide_*.png（或 rendered/slide_*.png），修复任何偏移、截断、重叠或观感瑕疵
 ```
 
 ---

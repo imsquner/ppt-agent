@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0.0",
+  "schema_version": "1.1.0",
   "sources": {
     "scienceplots_repo": "https://github.com/garrettj403/SciencePlots (local: D:\\桌面\\SciencePlots)",
     "nature_originplot": "Embedded Nature & OriginPlot semantic publication palettes",
@@ -247,13 +247,13 @@
       "typography": {
         "font_sans": "'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', 'Segoe UI', Arial, sans-serif",
         "font_mono": "'Consolas', 'Source Code Pro', monospace",
-        "cover_title": 48,
-        "page_title": 28,
-        "section_eyebrow": 13,
-        "card_title": 19,
-        "body": 14,
-        "caption": 12,
-        "kpi_number": 40
+        "cover_title": 52,
+        "page_title": 32,
+        "section_eyebrow": 14,
+        "card_title": 22,
+        "body": 18,
+        "caption": 14,
+        "kpi_number": 48
       },
       "geometry": {
         "viewbox_w": 1280,
@@ -324,13 +324,13 @@
       "typography": {
         "font_sans": "'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', 'Segoe UI', Arial, sans-serif",
         "font_mono": "'Consolas', 'Source Code Pro', monospace",
-        "cover_title": 48,
-        "page_title": 28,
-        "section_eyebrow": 13,
-        "card_title": 19,
-        "body": 14,
-        "caption": 12,
-        "kpi_number": 42
+        "cover_title": 52,
+        "page_title": 32,
+        "section_eyebrow": 14,
+        "card_title": 22,
+        "body": 18,
+        "caption": 14,
+        "kpi_number": 48
       },
       "geometry": {
         "viewbox_w": 1280,
@@ -400,13 +400,13 @@
       "typography": {
         "font_sans": "'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', 'Segoe UI', Arial, sans-serif",
         "font_mono": "'Consolas', 'Source Code Pro', monospace",
-        "cover_title": 44,
-        "page_title": 26,
-        "section_eyebrow": 12,
-        "card_title": 18,
-        "body": 14,
-        "caption": 12,
-        "kpi_number": 38
+        "cover_title": 48,
+        "page_title": 32,
+        "section_eyebrow": 14,
+        "card_title": 22,
+        "body": 18,
+        "caption": 14,
+        "kpi_number": 48
       },
       "geometry": {
         "viewbox_w": 1280,
@@ -476,13 +476,13 @@
       "typography": {
         "font_sans": "'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif",
         "font_mono": "'Consolas', 'Source Code Pro', monospace",
-        "cover_title": 44,
-        "page_title": 26,
-        "section_eyebrow": 12,
-        "card_title": 18,
-        "body": 14,
-        "caption": 12,
-        "kpi_number": 38
+        "cover_title": 48,
+        "page_title": 32,
+        "section_eyebrow": 14,
+        "card_title": 22,
+        "body": 18,
+        "caption": 14,
+        "kpi_number": 48
       },
       "geometry": {
         "viewbox_w": 1280,
@@ -551,13 +551,13 @@
       "typography": {
         "font_sans": "'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif",
         "font_mono": "'Consolas', 'Source Code Pro', monospace",
-        "cover_title": 44,
-        "page_title": 26,
-        "section_eyebrow": 12,
-        "card_title": 18,
-        "body": 14,
-        "caption": 12,
-        "kpi_number": 38
+        "cover_title": 48,
+        "page_title": 32,
+        "section_eyebrow": 14,
+        "card_title": 22,
+        "body": 18,
+        "caption": 14,
+        "kpi_number": 48
       },
       "geometry": {
         "viewbox_w": 1280,
@@ -625,13 +625,13 @@
       "typography": {
         "font_sans": "'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', 'Segoe UI', Arial, sans-serif",
         "font_mono": "'Consolas', 'Source Code Pro', monospace",
-        "cover_title": 46,
-        "page_title": 27,
-        "section_eyebrow": 12,
-        "card_title": 19,
-        "body": 14,
-        "caption": 12,
-        "kpi_number": 40
+        "cover_title": 48,
+        "page_title": 32,
+        "section_eyebrow": 14,
+        "card_title": 22,
+        "body": 18,
+        "caption": 14,
+        "kpi_number": 48
       },
       "geometry": {
         "viewbox_w": 1280,

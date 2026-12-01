@@ -39,13 +39,13 @@
   "typography": {
     "font_sans": "'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', 'Segoe UI', Arial, sans-serif",
     "font_mono": "'Consolas', 'Source Code Pro', monospace",
-    "cover_title": 48,
-    "page_title": 28,
-    "section_eyebrow": 13,
-    "card_title": 19,
-    "body": 14,
-    "caption": 12,
-    "kpi_number": 40
+    "cover_title": 52,
+    "page_title": 32,
+    "section_eyebrow": 14,
+    "card_title": 22,
+    "body": 18,
+    "caption": 14,
+    "kpi_number": 48
   },
   "geometry": {
     "viewbox_w": 1280,
