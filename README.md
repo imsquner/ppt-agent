@@ -21,20 +21,23 @@
 
 ---
 
-## 实测成品画廊（零人工修图 · 流水线全自动直出）
+## 实测成品画廊（零人工微调 · 纯模型全自动直出）
 
-以下 6 页展示图全部由本仓库闭环流水线**零手工微调直出**，并经本机 **PowerPoint COM 直接导出真实渲染图**（非 PS 效果图）：
+以下 **6 页浅白学术答辩成品**（`academic-nature` 主题，**《PEMFC 电压衰退预测与剩余寿命精准评估》**）完全由本流水线**零手工修图、零人工在 PowerPoint/WPS 中微调**，由模型端到端自动完成（涵盖联网事实核查 → 黑白线框 → 锁色科研配图生成 → **预览阶段两轮多模态视觉评审自动微调** → 最终一次性编译原生 `.pptx` → 本机 **PowerPoint COM 直接导出真实渲染图**）：
 
-- **直接打开原生可编辑 PPTX**：[`examples/closed_loop_demo/demo_deck.pptx`](examples/closed_loop_demo/demo_deck.pptx)（含 `71` 个原生矢量形状、`19` 个框字合一胶囊、`125` 个自动回流文本框、`1` 个双击可改数据的 SciencePlots 原生图表、`1` 张 STIX 数学公式图与 `1` 张原生学术三线表）
-- **交互式离线演播器**：[`examples/closed_loop_demo/preview.html`](examples/closed_loop_demo/preview.html) ｜ **黑白线框策划稿**：[`examples/closed_loop_demo/04_storyboard_wireframe.html`](examples/closed_loop_demo/04_storyboard_wireframe.html) ｜ **真机色板审计报告**：[`examples/closed_loop_demo/qa_pptx.json`](examples/closed_loop_demo/qa_pptx.json)（**6/6 PASS**，顶栏导航跨页一致 **PASS**，和谐度 **99.3–100/100**）
+- **驱动模型标注**：全流程规划、检索、代码生成与两轮预览视觉评审由 **Gemini 4 Neon** 独立完成；封面锁色 PEMFC 电堆剖面科研配图由 **Gemini 图像生成模型** 生成（通过 CIE Lab $\overline{\Delta E}$ 验色 **100/100**）。
+- **直接打开原生可编辑 PPTX**：[`examples/academic_nature_demo/pemfc_voltage_prediction.pptx`](examples/academic_nature_demo/pemfc_voltage_prediction.pptx)（含 `70` 个原生矢量形状、`19` 个框字合一胶囊、`127` 个自动回流文本框、`1` 个双击可改数据的 SciencePlots 原生图表、`1` 张 STIX 极化衰退公式图与 `1` 张原生学术三线表）
+- **全套过程工件与质检报告**：[`preview.html`](examples/academic_nature_demo/preview.html)（离线演播器）｜ [`03_research_notes.md`](examples/academic_nature_demo/03_research_notes.md)（联网事实核查）｜ [`04_storyboard_wireframe.html`](examples/academic_nature_demo/04_storyboard_wireframe.html)（黑白线框稿）｜ [`qa_pptx.json`](examples/academic_nature_demo/qa_pptx.json)（COM 真机验收 **6/6 PASS**，两级导航跨页一致 **PASS**，和谐度 **96.5–100/100**）
 
-| 01 · 无框开放封面（融色悬浮主视觉 + 框字合一胶囊） | 02 · 顶栏章节导航 + 左痛点右解法 + 底部金句条 |
+| 01 · 浅白开放封面（锁色科研 PEMFC 电堆剖面图 + 框字合一胶囊） | 02 · 左斜切锚点目录页 + 右侧页码小节胶囊 |
 | :---: | :---: |
-| ![Slide 01](examples/closed_loop_demo/rendered_pptx/slide_01.png) | ![Slide 02](examples/closed_loop_demo/rendered_pptx/slide_02.png) |
-| **03 · 五阶段确定性链路 + 三大号数字锚点** | **04 · SciencePlots 原生可改数图表 + STIX 公式引擎** |
-| ![Slide 03](examples/closed_loop_demo/rendered_pptx/slide_03.png) | ![Slide 04](examples/closed_loop_demo/rendered_pptx/slide_04.png) |
-| **05 · 原生学术三线总评表 + 编译与静态门禁** | **06 · 开放高冲击力封底与一键启动** |
-| ![Slide 05](examples/closed_loop_demo/rendered_pptx/slide_05.png) | ![Slide 06](examples/closed_loop_demo/rendered_pptx/slide_06.png) |
+| ![PEMFC Slide 01](examples/academic_nature_demo/rendered_pptx/slide_01.png) | ![PEMFC Slide 02](examples/academic_nature_demo/rendered_pptx/slide_02.png) |
+| **03 · 两级页眉导航 + 四段式 KPI 卡片 + 里程碑锚点条** | **04 · 左虚线痛点卡 → 过渡箭头 → STIX 极化衰退方程解法卡** |
+| ![PEMFC Slide 03](examples/academic_nature_demo/rendered_pptx/slide_03.png) | ![PEMFC Slide 04](examples/academic_nature_demo/rendered_pptx/slide_04.png) |
+| **05 · 原生学术三线总评表 + Nature 语义可改数柱状图联排** | **06 · 核心结论收束与三步车载边缘部署路径** |
+| ![PEMFC Slide 05](examples/academic_nature_demo/rendered_pptx/slide_05.png) | ![PEMFC Slide 06](examples/academic_nature_demo/rendered_pptx/slide_06.png) |
+
+> 同时仓库内也保留了一套深色科技风闭环样例（`tech-dark`，6 页 COM 真机导图 6/6 PASS）：[`examples/closed_loop_demo/demo_deck.pptx`](examples/closed_loop_demo/demo_deck.pptx) ｜ [`preview.html`](examples/closed_loop_demo/preview.html)。
 
 ---
 
@@ -59,20 +62,21 @@
 - **答辩与国赛实战版式（`references/defense-deck-patterns.md`）**：内置单行顶栏章节导航、左斜切锚点目录页、底部通栏结论金句条、左痛点右解法双栏、原生三线表联排与双轨实跑仿真图规范；正文严守 `18–20px`（PPT `13.5–15pt`）投影可读底线。
 
 ### 2. SciencePlots × Nature 配色锁死 + STIX 规范公式引擎
-- **6 套投影级主题 × 13 套科学色轮**：涵盖 `academic-nature`（学术汇报 · Nature 蓝绿）、`nmi-pastel`（顶刊柔彩 · NMI 靛紫灰粉）、`tech-dark`（科技暗黑）、`apple-minimal`（苹果极简）、`mckinsey-consulting`（咨询决策）、`warm-editorial`（人文暖调）。
+- **7 套投影级主题 × 13 套科学色轮**：涵盖 `academic-nature`（学术汇报 · Nature 蓝绿）、`nmi-pastel`（顶刊柔彩 · NMI 靛紫灰粉）、`tech-dark`（科技暗黑）、`contest-blue`（竞赛深蓝）、`apple-minimal`（苹果极简）、`mckinsey-consulting`（咨询决策）、`warm-editorial`（人文暖调）。
+- **`deck_kit.py` 可复用组件库**：内置两级页眉导航（章级 + 节级面包屑）、四段式 KPI 卡片、行内关键词改色与中文避头点自动换行、虚线痛点卡与过渡箭头、三线表与底部结论金句条。
 - **`render_math.py` STIX 公式与矩阵引擎**：基于 Matplotlib 内置 STIX MathText 与矢量长括号绘制器，无需安装 TeX，一键生成锁死当前主题文字色的 300 dpi 透明公式与矩阵，彻底消灭 ASCII 伪公式。
 - **`palette_engine.py` 像素级色板审计**：前置生成 AI 生图锁色合同（`image-brief`），事后基于 CIE Lab $\overline{\Delta E}$、明暗极性与边缘融色自动打分（`audit-image`），绝不放行撞色贴图或暗底白框。
 
 ### 3. SVG → PowerPoint / WPS 原生可编辑编译器（`build_pptx.py`）
 - **框字合一胶囊**：顶栏导航胶囊、标签徽章自动合并为单个原生形状，拖动不散架；
-- **连续段落自动回流**：消除硬回车孤字，增删文字按卡片真实内宽自动重排；
+- **连续段落自动回流 + 多 Run 行内高亮**：消除硬回车孤字，完整保留行内加粗高亮关键词与混合字号 KPI，支持 `stroke-dasharray` 原生虚线边框；
 - **原生可改数据图表**：声明 `data-chart-spec` 的柱状/折线/横柱图直接编译为套用 SciencePlots 主题配色的原生 PowerPoint Chart，在 WPS / PowerPoint 中双击即可改底层数据表；
 - **东亚字体强制锁定**：同时写入 `<a:latin>` 与 `<a:ea typeface="Microsoft YaHei"/>`，杜绝 WPS 回退成宋体。
 
-### 4. 三重自动化质检闭环
-1. **`audit_svg.py` 静态红线门禁**：拦截不兼容 SVG 标签、文字溢出、off-palette 色值，并强制校验 **顶栏章节导航跨页一致（`[nav-consistency]`）**、**禁止 ASCII 伪公式/矩阵（`[ascii-math]`）** 与 **零过程元话术泄露（`[meta-leak]`）**；
-2. **`render_and_qa.py` 无头浏览器审色**：Headless Chrome/Edge 导出 1080p 渲染图并逐页、逐资产执行 CIE Lab 和谐度审计；
-3. **`verify_pptx_visual.py` 真机 COM 验收**：直接调用本机 PowerPoint / WPS COM（或 LibreOffice）导出最终 `.pptx` 真实成品截图，彻底消灭“预览好看、打开跑偏”的兼容盲区。
+### 4. 预览两轮视觉微调 + 三重自动化质检闭环
+1. **`audit_svg.py` 静态红线与版面遥测**：拦截不兼容 SVG 标签、文字溢出、off-palette 色值，强制校验 **两级页眉导航跨页一致（`[nav-consistency]` / `[nav-sub-consistency]`）**、**禁止 ASCII 伪公式/矩阵（`[ascii-math]`）** 与 **零过程元话术泄露（`[meta-leak]`）**，并输出字号分布与字数遥测；
+2. **`render_and_qa.py` + 两轮多模态预览微调闭环**：在最终转换 PPTX 之前，先用无头浏览器导出 1080p 预览图与覆盖率遥测，交由独立视角 Visual Critic 按 `references/visual-critique-rubric.md` 连跑 **2 轮视觉审美微调**（收敛字号梯度、空间饱满度、重心与避头点）后再一次性编译定稿；
+3. **`verify_pptx_visual.py` 真机 COM 兜底验收**：调用本机 PowerPoint / WPS COM 导出最终 `.pptx` 真实成品截图，彻底消灭“预览好看、打开跑偏”的兼容盲区。
 
 ---
 
@@ -123,13 +127,23 @@ ppt-agent/
 │   │   ├── bento-grid-guide.md      # 投影级字号、视觉节奏与 Bento 坐标食谱
 │   │   ├── defense-deck-patterns.md # 答辩与竞赛汇报版式规范（顶栏导航 / 目录 / 金句条 / 三线表）
 │   │   ├── svg-ppt-compat.md        # PowerPoint / WPS 兼容 SVG 白名单与折行估算
-│   │   └── image-palette-rules.md   # 图表、实跑科研图与 STIX 公式锁色审计规范
-│   └── scripts/                     # palette_engine / generate_chart / render_math / audit_svg / render_and_qa / build_pptx / verify_pptx_visual / build_preview
+│   │   ├── image-palette-rules.md   # 图表、实跑科研图与 STIX 公式锁色审计规范
+│   │   └── visual-critique-rubric.md# 预览阶段两轮多模态视觉评审与微调闭环规范
+│   └── scripts/                     # palette_engine / deck_kit / generate_chart / render_math / audit_svg / render_and_qa / build_pptx / verify_pptx_visual / build_preview
 ├── scripts/
 │   └── install_skill.py             # 一键同步 Skill 到 ~/.agents/skills/ppt-agent
 └── examples/
-    └── closed_loop_demo/            # 完整 6 页闭环样例（含过程工件、原生 PPTX、离线 HTML 与 COM 真机截图）
+    ├── academic_nature_demo/        # 浅白学术主推样例（PEMFC 电压衰退预测，含全套五阶段工件与两轮视觉微调成品）
+    └── closed_loop_demo/            # 深色科技风闭环样例（tech-dark 6 页完整闭环）
 ```
+
+---
+
+## 后续优化方向（Roadmap）
+
+- **真实实拍图与工程场景图融合**：打通实验台架、实物样机、应用场景实拍照片与行业新闻证据图的自动筛选、构图裁剪、统一描边/底座化处理及色板和谐度适配，让科研与竞赛答辩兼具“真实临场感”与“视觉统一性”。
+- **更深层次的论文级可编辑主演示图**：从单一静态插图进一步升级为**高信息密度的论文级原生矢量可编辑主演示图**（如电化学反应机理剖面、控制/算法架构流图、多模块闭环原理图），实现图中文字、箭头与模块在 PowerPoint / WPS 中同样可点击编辑。
+- **编译器原生对象扩展**：支持原生 PowerPoint 表格对象（`<a:tbl>`）、可选原生可编辑 OMML 数学公式（`<a14:m>`）及更多科研图表类型（散点图、雷达图、双轴图）。
 
 ---
 
