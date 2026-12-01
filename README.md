@@ -15,6 +15,23 @@
 
 ---
 
+## 实测闭环效果展示（零人工修图 · 流水线直出）
+
+以下 6 页展示图全部来自本仓库闭环测试**零人工手工微调、全自动直出**的原生可编辑 PPTX（经本机 Office/WPS COM 直接导出的真实渲染图，非 PS 效果图）：
+
+- **直接下载/打开原生可编辑 PPTX**：[`examples/closed_loop_demo/demo_deck.pptx`](examples/closed_loop_demo/demo_deck.pptx)（含 63 个原生圆角形状、15 个框字合一胶囊、108 个原生可编辑文本框、1 个 WPS 双击可改数据的 SciencePlots 原生图表、1 张无框融色主图）
+- **交互式离线演播器**：[`examples/closed_loop_demo/preview.html`](examples/closed_loop_demo/preview.html) ｜ **黑白线框策划稿**：[`examples/closed_loop_demo/04_storyboard_wireframe.html`](examples/closed_loop_demo/04_storyboard_wireframe.html) ｜ **真机色板审计报告**：[`examples/closed_loop_demo/qa_pptx.json`](examples/closed_loop_demo/qa_pptx.json)（6/6 页 PASS，和谐度 99.3–100/100）
+
+| 01 · 无框开放封面（融色悬浮主视觉 + 框字合一胶囊） | 02 · 开放双栏对比（3 秒关键词扫视） |
+| :---: | :---: |
+| ![Slide 01](examples/closed_loop_demo/rendered_pptx/slide_01.png) | ![Slide 02](examples/closed_loop_demo/rendered_pptx/slide_02.png) |
+| **03 · 五阶段开放流程图 + 三大号数字锚点** | **04 · SciencePlots 原生可改数据图表 + 色板实景** |
+| ![Slide 03](examples/closed_loop_demo/rendered_pptx/slide_03.png) | ![Slide 04](examples/closed_loop_demo/rendered_pptx/slide_04.png) |
+| **05 · 经典 1+3 Bento Grid 架构与编译特性** | **06 · 开放高冲击力封底与行动指引** |
+| ![Slide 05](examples/closed_loop_demo/rendered_pptx/slide_05.png) | ![Slide 06](examples/closed_loop_demo/rendered_pptx/slide_06.png) |
+
+---
+
 ## 我们做了哪些归纳与工程补齐？
 
 在整合上述上游思路的基础上，本仓库补齐了 4 块从“能跑通提示词”到“WPS / PowerPoint 真能顺手改稿”的工程闭环：
