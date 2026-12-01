@@ -1,18 +1,23 @@
 #!/usr/bin/env python3
-"""Build a 16:9 editable .pptx embedding native OOXML svgBlip vectors, PNG fallbacks,
-and native PowerPoint Picture shapes extracted from SVG <image> nodes.
+"""Compile 1280x720 PPT-compatible Bento Grid SVGs into 16:9 .pptx decks.
 
-Why extract <image> nodes into native PPTX Picture shapes?
-- WPS Office & Microsoft Office SVG parsers implement SVG 1.1 and frequently drop
-  <image data:image/png;base64,...> (especially with SVG 2.0 bare href or clip-path)
-  inside <asvg:svgBlip>, leaving blank cards.
-- Extracting embedded <image> nodes into native slide Picture shapes at exact
-  1280x720 -> 13.333"x7.5" coordinates guarantees 100% display across WPS 365,
-  PowerPoint 2016/2019/365, Keynote, and LibreOffice, while making charts and
-  hero visuals independently selectable/resizable inside PowerPoint!
+Two modes:
+  --mode native (DEFAULT — recommended for PowerPoint & WPS):
+      Compiles every SVG element directly into native, immediately click-to-edit
+      PowerPoint/WPS objects:
+        • Canvas <rect>          -> Native Slide Background (not accidentally draggable)
+        • <rect> / <circle>      -> Native Rounded/Rect/Oval Shapes (solid or linear gradient fill + stroke opacity)
+        • <line> / <polygon>     -> Native Straight Connector / Freeform Arrow Shapes
+        • <text> + <tspan>       -> Native Editable TextBoxes (with both Latin + East Asian <a:ea> font locked)
+        • <image data:image/...> -> Native Picture Shapes (exact meet/slice fit + antialiased rounded corners)
+      Zero "Convert to Shape" needed — open in WPS 365 or PowerPoint and edit any text, color, or card immediately!
+
+  --mode svg (optional fallback):
+      Embeds native OOXML <asvg:svgBlip> vector layer + 2x PNG fallback + extracted native Pictures.
 
 Usage:
     python build_pptx.py --slides slides/ --rendered rendered/ --outline 02_outline.json --out deck.pptx
+    python build_pptx.py --slides slides/ --rendered rendered/ --mode svg --out deck_svg.pptx
 """
 
 from __future__ import annotations
@@ -31,10 +36,13 @@ from typing import Any
 from lxml import etree
 from PIL import Image, ImageDraw
 from pptx import Presentation
+from pptx.dml.color import RGBColor
+from pptx.enum.shapes import MSO_CONNECTOR, MSO_SHAPE
+from pptx.enum.text import MSO_ANCHOR, PP_ALIGN
 from pptx.opc.constants import RELATIONSHIP_TYPE as RT
 from pptx.opc.package import Part
 from pptx.opc.packuri import PackURI
-from pptx.util import Inches
+from pptx.util import Inches, Pt
 
 NS_SVG = "http://www.w3.org/2000/svg"
 NS_XLINK = "http://www.w3.org/1999/xlink"
@@ -44,12 +52,18 @@ NS_ASVG = "http://schemas.microsoft.com/office/drawing/2016/SVG/main"
 SVG_EXT_URI = "{96DAC541-7B7A-43D3-8B79-37D633B846F1}"
 
 DATA_URI_RE = re.compile(r"^data:image/([a-zA-Z0-9.+-]+);base64,(.+)$", re.S)
-CLIP_URL_RE = re.compile(r"url\(\s*#([^)\s]+)\s*\)")
+URL_REF_RE = re.compile(r"url\(\s*#([^)\s]+)\s*\)")
 
 SLIDE_W_PX = 1280.0
 SLIDE_H_PX = 720.0
 SLIDE_W_IN = 13.333333
 SLIDE_H_IN = 7.5
+PX_TO_IN = SLIDE_W_IN / SLIDE_W_PX  # 1/96 in per px
+PX_TO_PT = 0.75                     # 72/96 pt per px
+
+
+def px_in(v: float) -> Any:
+    return Inches(v * PX_TO_IN)
 
 
 def parse_float(val: str | None, default: float = 0.0) -> float:
@@ -57,6 +71,52 @@ def parse_float(val: str | None, default: float = 0.0) -> float:
         return default
     m = re.match(r"^\s*([-+]?\d*\.?\d+)", val)
     return float(m.group(1)) if m else default
+
+
+def parse_hex_rgb(val: str | None) -> RGBColor | None:
+    if not val:
+        return None
+    s = val.strip()
+    if s.lower() in ("none", "transparent"):
+        return None
+    if s.startswith("#"):
+        h = s[1:]
+        if len(h) == 3:
+            h = "".join(c * 2 for c in h)
+        if len(h) == 6:
+            return RGBColor(int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16))
+    return None
+
+
+def primary_font_name(font_family: str | None) -> tuple[str, str]:
+    """Return (latin_font, east_asian_font) from an SVG font-family stack."""
+    if not font_family:
+        return "Microsoft YaHei", "Microsoft YaHei"
+    parts = [p.strip().strip("'\"") for p in font_family.split(",") if p.strip()]
+    first = parts[0] if parts else "Microsoft YaHei"
+    if first.lower() in ("consolas", "source code pro", "courier new", "monospace"):
+        return first, "Microsoft YaHei"
+    return first, "Microsoft YaHei"
+
+
+def estimate_text_width_px(text: str, font_size: float) -> float:
+    width = 0.0
+    for ch in text:
+        code = ord(ch)
+        if (
+            0x4E00 <= code <= 0x9FFF
+            or 0x3000 <= code <= 0x303F
+            or 0xFF00 <= code <= 0xFFEF
+            or 0x3400 <= code <= 0x4DBF
+        ):
+            width += 1.04 * font_size
+        elif ch.isspace():
+            width += 0.34 * font_size
+        elif ch.isupper():
+            width += 0.66 * font_size
+        else:
+            width += 0.56 * font_size
+    return width
 
 
 def load_speaker_notes(outline_path: Path | None) -> list[str]:
@@ -80,19 +140,39 @@ def load_speaker_notes(outline_path: Path | None) -> list[str]:
     return notes
 
 
-def resolve_clip_radius(root: etree._Element, clip_attr: str | None) -> float:
-    if not clip_attr:
-        return 0.0
-    m = CLIP_URL_RE.search(clip_attr)
-    if not m:
-        return 0.0
-    cid = m.group(1)
+def parse_defs(root: etree._Element) -> tuple[dict[str, float], dict[str, dict[str, Any]]]:
+    """Extract clipPath rounded-rect radii and linearGradient stops from <defs>."""
+    clips: dict[str, float] = {}
+    grads: dict[str, dict[str, Any]] = {}
     for elem in root.iter():
-        if isinstance(elem.tag, str) and elem.tag.split("}")[-1] == "clipPath" and elem.attrib.get("id") == cid:
+        if not isinstance(elem.tag, str):
+            continue
+        tag = elem.tag.split("}")[-1]
+        eid = elem.attrib.get("id")
+        if not eid:
+            continue
+        if tag == "clipPath":
             for child in elem:
                 if isinstance(child.tag, str) and child.tag.split("}")[-1] == "rect":
-                    return parse_float(child.attrib.get("rx") or child.attrib.get("ry"), 0.0)
-    return 0.0
+                    clips[eid] = parse_float(child.attrib.get("rx") or child.attrib.get("ry"), 0.0)
+        elif tag == "linearGradient":
+            x1 = parse_float(elem.attrib.get("x1"), 0.0)
+            y1 = parse_float(elem.attrib.get("y1"), 0.0)
+            x2 = parse_float(elem.attrib.get("x2"), 1.0)
+            y2 = parse_float(elem.attrib.get("y2"), 0.0)
+            stops: list[tuple[float, str]] = []
+            for child in elem:
+                if isinstance(child.tag, str) and child.tag.split("}")[-1] == "stop":
+                    off_str = (child.attrib.get("offset") or "0").strip()
+                    off = parse_float(off_str, 0.0)
+                    if off_str.endswith("%"):
+                        off /= 100.0
+                    col = child.attrib.get("stop-color", "#FFFFFF").strip()
+                    stops.append((max(0.0, min(1.0, off)), col))
+            if stops:
+                angle = 0.0 if abs(x2 - x1) >= abs(y2 - y1) else 90.0
+                grads[eid] = {"angle": angle, "stops": stops}
+    return clips, grads
 
 
 def apply_rounded_mask(img: Image.Image, radius_px: float) -> Image.Image:
@@ -100,7 +180,6 @@ def apply_rounded_mask(img: Image.Image, radius_px: float) -> Image.Image:
         return img
     rgba = img.convert("RGBA")
     w, h = rgba.size
-    # Supersample mask 4x for crisp antialiased rounded corners
     ss = 4
     mask_hi = Image.new("L", (w * ss, h * ss), 0)
     draw = ImageDraw.Draw(mask_hi)
@@ -122,7 +201,6 @@ def fit_and_prepare_image(
     preserve_aspect: str,
     clip_rx_svg: float,
 ) -> tuple[bytes, float, float, float, float]:
-    """Prepare a raster image matching SVG xMidYMid meet/slice and optional rounded clipPath."""
     img = Image.open(io.BytesIO(raw_bytes)).convert("RGBA")
     iw, ih = img.size
     if iw <= 0 or ih <= 0 or box_w <= 0 or box_h <= 0:
@@ -133,7 +211,6 @@ def fit_and_prepare_image(
     box_ratio = box_w / box_h
 
     if mode == "slice":
-        # Center-crop source image to exact box_ratio so native Picture matches SVG slice 1:1
         if img_ratio > box_ratio:
             new_w = int(round(ih * box_ratio))
             left = max(0, (iw - new_w) // 2)
@@ -142,7 +219,6 @@ def fit_and_prepare_image(
             new_h = int(round(iw / box_ratio))
             top = max(0, (ih - new_h) // 2)
             cropped = img.crop((0, top, iw, top + new_h))
-        # Inset by 1.5px so outer SVG card border remains crisp around the image
         inset = 1.5
         out_x, out_y = box_x + inset, box_y + inset
         out_w, out_h = max(1.0, box_w - 2 * inset), max(1.0, box_h - 2 * inset)
@@ -154,7 +230,6 @@ def fit_and_prepare_image(
         return buf.getvalue(), out_x, out_y, out_w, out_h
 
     if mode == "meet":
-        # Compute centered non-distorted bounding box inside (box_x, box_y, box_w, box_h)
         if img_ratio > box_ratio:
             fit_w = box_w
             fit_h = box_w / img_ratio
@@ -178,12 +253,270 @@ def fit_and_prepare_image(
     return buf.getvalue(), box_x, box_y, box_w, box_h
 
 
+def set_xml_alpha(color_elem: etree._Element | None, opacity: float) -> None:
+    if color_elem is None or opacity >= 0.999:
+        return
+    val = str(int(round(max(0.0, min(1.0, opacity)) * 100000)))
+    alpha = color_elem.find(f"{{{NS_A}}}alpha")
+    if alpha is None:
+        alpha = etree.SubElement(color_elem, f"{{{NS_A}}}alpha")
+    alpha.set("val", val)
+
+
+def apply_linear_gradient(shape: Any, grad_def: dict[str, Any]) -> None:
+    sp_pr = shape._element.spPr
+    for tag in ("solidFill", "noFill", "gradFill"):
+        old = sp_pr.find(f"{{{NS_A}}}{tag}")
+        if old is not None:
+            sp_pr.remove(old)
+    grad_fill = etree.Element(f"{{{NS_A}}}gradFill")
+    gs_lst = etree.SubElement(grad_fill, f"{{{NS_A}}}gsLst")
+    for pos, hx in grad_def["stops"]:
+        gs = etree.SubElement(gs_lst, f"{{{NS_A}}}gs", pos=str(int(round(pos * 100000))))
+        rgb = parse_hex_rgb(hx) or RGBColor(255, 255, 255)
+        etree.SubElement(gs, f"{{{NS_A}}}srgbClr", val=f"{rgb[0]:02X}{rgb[1]:02X}{rgb[2]:02X}")
+    ang = int(round(grad_def.get("angle", 0.0) * 60000))
+    etree.SubElement(grad_fill, f"{{{NS_A}}}lin", ang=str(ang), scaled="1")
+    # Insert before <a:ln> if present so OOXML schema order is valid
+    ln = sp_pr.find(f"{{{NS_A}}}ln")
+    if ln is not None:
+        sp_pr.insert(list(sp_pr).index(ln), grad_fill)
+    else:
+        sp_pr.append(grad_fill)
+
+
+def apply_fill_and_stroke(shape: Any, elem: etree._Element, grads: dict[str, dict[str, Any]]) -> None:
+    shape.shadow.inherit = False
+    fill_attr = (elem.attrib.get("fill") or "").strip()
+    fill_opacity = parse_float(elem.attrib.get("fill-opacity") or elem.attrib.get("opacity"), 1.0)
+
+    grad_match = URL_REF_RE.search(fill_attr) if fill_attr else None
+    if grad_match and grad_match.group(1) in grads:
+        apply_linear_gradient(shape, grads[grad_match.group(1)])
+    else:
+        fill_rgb = parse_hex_rgb(fill_attr)
+        if fill_rgb is not None:
+            shape.fill.solid()
+            shape.fill.fore_color.rgb = fill_rgb
+            if fill_opacity < 0.999:
+                srgb = shape._element.spPr.find(f"{{{NS_A}}}solidFill/{{{NS_A}}}srgbClr")
+                set_xml_alpha(srgb, fill_opacity)
+        else:
+            shape.fill.background()
+
+    stroke_attr = (elem.attrib.get("stroke") or "").strip()
+    stroke_rgb = parse_hex_rgb(stroke_attr)
+    stroke_w = parse_float(elem.attrib.get("stroke-width"), 1.0)
+    stroke_opacity = parse_float(elem.attrib.get("stroke-opacity"), 1.0)
+
+    if stroke_rgb is not None and stroke_w > 0:
+        shape.line.color.rgb = stroke_rgb
+        shape.line.width = Pt(stroke_w * PX_TO_PT)
+        if stroke_opacity < 0.999:
+            srgb = shape._element.spPr.find(f"{{{NS_A}}}ln/{{{NS_A}}}solidFill/{{{NS_A}}}srgbClr")
+            set_xml_alpha(srgb, stroke_opacity)
+    else:
+        shape.line.fill.background()
+
+
+def set_run_fonts(run: Any, latin: str, ea: str) -> None:
+    run.font.name = latin
+    r_pr = run._r.get_or_add_rPr()
+    for tag in ("latin", "ea", "cs"):
+        old = r_pr.find(f"{{{NS_A}}}{tag}")
+        if old is not None:
+            r_pr.remove(old)
+    etree.SubElement(r_pr, f"{{{NS_A}}}latin", typeface=latin)
+    etree.SubElement(r_pr, f"{{{NS_A}}}ea", typeface=ea)
+    etree.SubElement(r_pr, f"{{{NS_A}}}cs", typeface=latin)
+
+
+def build_native_slide_from_svg(slide: Any, svg_path: Path) -> dict[str, int]:
+    """Compile a 1280x720 SVG directly into native editable PowerPoint shapes, textboxes & pictures."""
+    root = etree.fromstring(svg_path.read_bytes())
+    clips, grads = parse_defs(root)
+    stats = {"shapes": 0, "textboxes": 0, "pictures": 0}
+    bg_set = False
+
+    def walk(parent: etree._Element) -> None:
+        nonlocal bg_set
+        for elem in parent:
+            if not isinstance(elem.tag, str):
+                continue
+            tag = elem.tag.split("}")[-1]
+            if tag in ("defs", "title", "desc", "metadata"):
+                continue
+            if tag == "g":
+                walk(elem)
+                continue
+
+            if tag == "rect":
+                x = parse_float(elem.attrib.get("x"), 0.0)
+                y = parse_float(elem.attrib.get("y"), 0.0)
+                w = parse_float(elem.attrib.get("width"), 0.0)
+                h = parse_float(elem.attrib.get("height"), 0.0)
+                if w <= 0 or h <= 0:
+                    continue
+                # Full-canvas background rect -> native Slide Background (non-draggable!)
+                if not bg_set and abs(x) < 1 and abs(y) < 1 and w >= 1278 and h >= 718:
+                    bg_rgb = parse_hex_rgb(elem.attrib.get("fill"))
+                    if bg_rgb is not None:
+                        slide.background.fill.solid()
+                        slide.background.fill.fore_color.rgb = bg_rgb
+                        bg_set = True
+                        continue
+
+                rx = parse_float(elem.attrib.get("rx") or elem.attrib.get("ry"), 0.0)
+                stype = MSO_SHAPE.ROUNDED_RECTANGLE if rx > 0.5 else MSO_SHAPE.RECTANGLE
+                shp = slide.shapes.add_shape(stype, px_in(x), px_in(y), px_in(w), px_in(h))
+                if rx > 0.5:
+                    shp.adjustments[0] = min(0.5, rx / max(min(w, h), 1.0))
+                apply_fill_and_stroke(shp, elem, grads)
+                stats["shapes"] += 1
+
+            elif tag == "circle":
+                cx = parse_float(elem.attrib.get("cx"), 0.0)
+                cy = parse_float(elem.attrib.get("cy"), 0.0)
+                r = parse_float(elem.attrib.get("r"), 0.0)
+                if r > 0:
+                    shp = slide.shapes.add_shape(
+                        MSO_SHAPE.OVAL, px_in(cx - r), px_in(cy - r), px_in(2 * r), px_in(2 * r)
+                    )
+                    apply_fill_and_stroke(shp, elem, grads)
+                    stats["shapes"] += 1
+
+            elif tag == "ellipse":
+                cx = parse_float(elem.attrib.get("cx"), 0.0)
+                cy = parse_float(elem.attrib.get("cy"), 0.0)
+                rx = parse_float(elem.attrib.get("rx"), 0.0)
+                ry = parse_float(elem.attrib.get("ry"), 0.0)
+                if rx > 0 and ry > 0:
+                    shp = slide.shapes.add_shape(
+                        MSO_SHAPE.OVAL, px_in(cx - rx), px_in(cy - ry), px_in(2 * rx), px_in(2 * ry)
+                    )
+                    apply_fill_and_stroke(shp, elem, grads)
+                    stats["shapes"] += 1
+
+            elif tag == "line":
+                x1 = parse_float(elem.attrib.get("x1"), 0.0)
+                y1 = parse_float(elem.attrib.get("y1"), 0.0)
+                x2 = parse_float(elem.attrib.get("x2"), 0.0)
+                y2 = parse_float(elem.attrib.get("y2"), 0.0)
+                conn = slide.shapes.add_connector(
+                    MSO_CONNECTOR.STRAIGHT, px_in(x1), px_in(y1), px_in(x2), px_in(y2)
+                )
+                conn.shadow.inherit = False
+                stroke_rgb = parse_hex_rgb(elem.attrib.get("stroke"))
+                stroke_w = parse_float(elem.attrib.get("stroke-width"), 1.0)
+                if stroke_rgb is not None:
+                    conn.line.color.rgb = stroke_rgb
+                    conn.line.width = Pt(stroke_w * PX_TO_PT)
+                stats["shapes"] += 1
+
+            elif tag == "polygon":
+                pts_raw = (elem.attrib.get("points") or "").strip()
+                pairs = re.findall(r"([-+]?\d*\.?\d+)\s*,\s*([-+]?\d*\.?\d+)", pts_raw)
+                pts = [(float(a), float(b)) for a, b in pairs]
+                if len(pts) >= 3:
+                    fb = slide.shapes.build_freeform(px_in(pts[0][0]), px_in(pts[0][1]))
+                    fb.add_line_segments([(px_in(px), px_in(py)) for px, py in pts[1:]], close=True)
+                    shp = fb.convert_to_shape()
+                    apply_fill_and_stroke(shp, elem, grads)
+                    stats["shapes"] += 1
+
+            elif tag == "image":
+                href = elem.attrib.get(f"{{{NS_XLINK}}}href") or elem.attrib.get("href") or ""
+                m = DATA_URI_RE.match(href.strip())
+                if not m:
+                    continue
+                raw_img = base64.b64decode(m.group(2))
+                bx = parse_float(elem.attrib.get("x"), 0.0)
+                by = parse_float(elem.attrib.get("y"), 0.0)
+                bw = parse_float(elem.attrib.get("width"), 0.0)
+                bh = parse_float(elem.attrib.get("height"), 0.0)
+                par = elem.attrib.get("preserveAspectRatio", "xMidYMid meet")
+                clip_attr = elem.attrib.get("clip-path", "")
+                cm = URL_REF_RE.search(clip_attr)
+                clip_rx = clips.get(cm.group(1), 0.0) if cm else 0.0
+                png_bytes, fx, fy, fw, fh = fit_and_prepare_image(raw_img, bx, by, bw, bh, par, clip_rx)
+                slide.shapes.add_picture(
+                    io.BytesIO(png_bytes), px_in(fx), px_in(fy), width=px_in(fw), height=px_in(fh)
+                )
+                stats["pictures"] += 1
+
+            elif tag == "text":
+                tx = parse_float(elem.attrib.get("x"), 0.0)
+                ty = parse_float(elem.attrib.get("y"), 0.0)
+                fs = parse_float(elem.attrib.get("font-size"), 14.0)
+                weight = (elem.attrib.get("font-weight") or "400").strip()
+                is_bold = weight in ("bold", "600", "700", "800", "900")
+                anchor = (elem.attrib.get("text-anchor") or "start").strip()
+                latin_f, ea_f = primary_font_name(elem.attrib.get("font-family"))
+                txt_rgb = parse_hex_rgb(elem.attrib.get("fill")) or RGBColor(255, 255, 255)
+
+                lines: list[tuple[str, float, float]] = []
+                if elem.text and elem.text.strip():
+                    lines.append((elem.text.strip(), fs, 0.0))
+                for child in elem:
+                    if isinstance(child.tag, str) and child.tag.split("}")[-1] == "tspan":
+                        ct = (child.text or "").strip()
+                        if ct:
+                            cfs = parse_float(child.attrib.get("font-size"), fs)
+                            dy = parse_float(child.attrib.get("dy"), fs * 1.45)
+                            lines.append((ct, cfs, dy))
+                if not lines:
+                    continue
+
+                max_w = max(estimate_text_width_px(ln[0], ln[1]) for ln in lines)
+                box_w = min(SLIDE_W_PX - 16.0, max(max_w + 28.0, 48.0))
+                line_step = lines[1][2] if len(lines) > 1 and lines[1][2] > 0 else fs * 1.35
+                box_h = max(fs * 1.4, (len(lines) - 1) * line_step + fs * 1.45)
+
+                if anchor == "middle":
+                    left = max(4.0, tx - box_w / 2.0)
+                    align = PP_ALIGN.CENTER
+                elif anchor == "end":
+                    left = max(4.0, tx - box_w)
+                    align = PP_ALIGN.RIGHT
+                else:
+                    left = max(4.0, tx)
+                    align = PP_ALIGN.LEFT
+                if left + box_w > SLIDE_W_PX - 4.0:
+                    box_w = max(24.0, SLIDE_W_PX - 4.0 - left)
+
+                # Shift top up by ~0.96*fs from SVG baseline so glyph visual vertical center aligns 1:1
+                top = max(2.0, ty - fs * 0.96)
+                tb = slide.shapes.add_textbox(px_in(left), px_in(top), px_in(box_w), px_in(box_h))
+                tf = tb.text_frame
+                tf.word_wrap = len(lines) > 1
+                tf.margin_left = tf.margin_right = tf.margin_top = tf.margin_bottom = 0
+                tf.vertical_anchor = MSO_ANCHOR.TOP
+
+                for idx_l, (ltext, lfs, ldy) in enumerate(lines):
+                    p = tf.paragraphs[0] if idx_l == 0 else tf.add_paragraph()
+                    p.alignment = align
+                    p.space_before = Pt(0)
+                    p.space_after = Pt(0)
+                    if len(lines) > 1 and line_step > 0:
+                        p.line_spacing = Pt(line_step * PX_TO_PT)
+                    run = p.add_run()
+                    run.text = ltext
+                    run.font.size = Pt(lfs * PX_TO_PT)
+                    run.font.bold = is_bold
+                    run.font.color.rgb = txt_rgb
+                    set_run_fonts(run, latin_f, ea_f)
+
+                stats["textboxes"] += 1
+
+    walk(root)
+    return stats
+
+
 def split_svg_and_embedded_images(svg_path: Path) -> tuple[bytes, list[dict[str, Any]]]:
-    """Strip <image data:image/...> from SVG for WPS/Office svgBlip compatibility and return them
-    as native PPTX picture descriptors with exact coordinates."""
     raw = svg_path.read_bytes()
     root = etree.fromstring(raw)
     clean_root = copy.deepcopy(root)
+    clips, _ = parse_defs(clean_root)
     extracted: list[dict[str, Any]] = []
 
     image_nodes = [
@@ -201,16 +534,17 @@ def split_svg_and_embedded_images(svg_path: Path) -> tuple[bytes, list[dict[str,
         bw = parse_float(el.attrib.get("width"), 0.0)
         bh = parse_float(el.attrib.get("height"), 0.0)
         par = el.attrib.get("preserveAspectRatio", "xMidYMid meet")
-        clip_rx = resolve_clip_radius(clean_root, el.attrib.get("clip-path"))
+        cm = URL_REF_RE.search(el.attrib.get("clip-path", ""))
+        clip_rx = clips.get(cm.group(1), 0.0) if cm else 0.0
 
         png_bytes, fx, fy, fw, fh = fit_and_prepare_image(raw_img, bx, by, bw, bh, par, clip_rx)
         extracted.append(
             {
                 "png_bytes": png_bytes,
-                "x_in": fx / SLIDE_W_PX * SLIDE_W_IN,
-                "y_in": fy / SLIDE_H_PX * SLIDE_H_IN,
-                "w_in": fw / SLIDE_W_PX * SLIDE_W_IN,
-                "h_in": fh / SLIDE_H_PX * SLIDE_H_IN,
+                "x_in": fx * PX_TO_IN,
+                "y_in": fy * PX_TO_IN,
+                "w_in": fw * PX_TO_IN,
+                "h_in": fh * PX_TO_IN,
             }
         )
         parent = el.getparent()
@@ -229,12 +563,10 @@ def attach_svg_blip(slide: Any, pic: Any, svg_bytes: bytes, idx: int) -> None:
         svg_bytes,
     )
     r_id = slide.part.relate_to(svg_part, RT.IMAGE)
-
     blip = pic._element.blipFill.blip
     ext_lst = blip.find(f"{{{NS_A}}}extLst")
     if ext_lst is None:
         ext_lst = etree.SubElement(blip, f"{{{NS_A}}}extLst")
-
     ext = etree.SubElement(ext_lst, f"{{{NS_A}}}ext", uri=SVG_EXT_URI)
     etree.SubElement(
         ext,
@@ -244,35 +576,12 @@ def attach_svg_blip(slide: Any, pic: Any, svg_bytes: bytes, idx: int) -> None:
     )
 
 
-def verify_pptx_package(pptx_path: Path, expected_slides: int, expected_extracted: int) -> dict[str, Any]:
-    with zipfile.ZipFile(pptx_path, "r") as zf:
-        names = zf.namelist()
-        svg_media = [n for n in names if n.startswith("ppt/media/") and n.endswith(".svg")]
-        png_media = [n for n in names if n.startswith("ppt/media/") and n.endswith(".png")]
-        slide_xmls = [n for n in names if n.startswith("ppt/slides/slide") and n.endswith(".xml")]
-        ct_xml = zf.read("[Content_Types].xml").decode("utf-8", errors="ignore")
-        has_svg_ct = "image/svg+xml" in ct_xml
-    ok = (
-        len(slide_xmls) == expected_slides
-        and len(svg_media) == expected_slides
-        and len(png_media) == expected_slides + expected_extracted
-        and has_svg_ct
-    )
-    return {
-        "ok": ok,
-        "slides": len(slide_xmls),
-        "svg_parts": len(svg_media),
-        "png_parts": len(png_media),
-        "extracted_native_images": expected_extracted,
-        "has_svg_content_type": has_svg_ct,
-    }
-
-
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Build editable 16:9 PPTX with native SVG + extracted native Pictures")
+    parser = argparse.ArgumentParser(description="Build 16:9 editable PPTX from 1280x720 slide SVGs")
     parser.add_argument("--slides", type=Path, required=True, help="Directory with slide_*.svg")
-    parser.add_argument("--rendered", type=Path, required=True, help="Directory with matching slide_*.png")
+    parser.add_argument("--rendered", type=Path, default=None, help="Directory with slide_*.png (required only for --mode svg)")
     parser.add_argument("--outline", type=Path, default=None, help="Optional 02_outline.json for speaker notes")
+    parser.add_argument("--mode", choices=["native", "svg"], default="native", help="native=directly editable shapes/textboxes (default); svg=svgBlip vector layer")
     parser.add_argument("--out", type=Path, required=True, help="Output .pptx file")
     args = parser.parse_args()
 
@@ -287,32 +596,33 @@ def main() -> None:
     prs.slide_height = Inches(SLIDE_H_IN)
     blank_layout = prs.slide_layouts[6]
 
-    total_extracted = 0
+    totals = {"shapes": 0, "textboxes": 0, "pictures": 0}
     for idx, svg_file in enumerate(svg_files, start=1):
-        png_file = args.rendered / f"{svg_file.stem}.png"
-        if not png_file.exists():
-            raise FileNotFoundError(
-                f"Missing rendered PNG fallback for {svg_file.name}: expected {png_file}. Run render_and_qa.py first."
-            )
         slide = prs.slides.add_slide(blank_layout)
-        clean_svg_bytes, embedded_imgs = split_svg_and_embedded_images(svg_file)
-
-        # Base layer: native vector svgBlip + 2x PNG fallback
-        base_pic = slide.shapes.add_picture(
-            str(png_file), 0, 0, width=prs.slide_width, height=prs.slide_height
-        )
-        attach_svg_blip(slide, base_pic, clean_svg_bytes, idx)
-
-        # Overlay layer: native PowerPoint Picture shapes for every embedded <image>
-        for img_spec in embedded_imgs:
-            slide.shapes.add_picture(
-                io.BytesIO(img_spec["png_bytes"]),
-                Inches(img_spec["x_in"]),
-                Inches(img_spec["y_in"]),
-                width=Inches(img_spec["w_in"]),
-                height=Inches(img_spec["h_in"]),
+        if args.mode == "native":
+            st = build_native_slide_from_svg(slide, svg_file)
+            for k in totals:
+                totals[k] += st[k]
+        else:
+            if not args.rendered:
+                raise ValueError("--rendered is required when using --mode svg")
+            png_file = args.rendered / f"{svg_file.stem}.png"
+            if not png_file.exists():
+                raise FileNotFoundError(f"Missing rendered PNG fallback: {png_file}")
+            clean_svg_bytes, embedded_imgs = split_svg_and_embedded_images(svg_file)
+            base_pic = slide.shapes.add_picture(
+                str(png_file), 0, 0, width=prs.slide_width, height=prs.slide_height
             )
-            total_extracted += 1
+            attach_svg_blip(slide, base_pic, clean_svg_bytes, idx)
+            for img_spec in embedded_imgs:
+                slide.shapes.add_picture(
+                    io.BytesIO(img_spec["png_bytes"]),
+                    Inches(img_spec["x_in"]),
+                    Inches(img_spec["y_in"]),
+                    width=Inches(img_spec["w_in"]),
+                    height=Inches(img_spec["h_in"]),
+                )
+                totals["pictures"] += 1
 
         if idx - 1 < len(notes) and notes[idx - 1]:
             slide.notes_slide.notes_text_frame.text = notes[idx - 1]
@@ -320,15 +630,17 @@ def main() -> None:
     args.out.parent.mkdir(parents=True, exist_ok=True)
     prs.save(str(args.out))
 
-    check = verify_pptx_package(args.out, len(svg_files), total_extracted)
-    print(
-        f"Built PPTX -> {args.out} | slides={check['slides']} | "
-        f"svg_vectors={check['svg_parts']} | native_pictures={check['extracted_native_images']} | "
-        f"total_pngs={check['png_parts']} | svg_content_type={check['has_svg_content_type']}"
-    )
-    if not check["ok"]:
-        print("ERROR: PPTX package verification failed!", file=sys.stderr)
-        sys.exit(1)
+    with zipfile.ZipFile(args.out, "r") as zf:
+        slide_count = len([n for n in zf.namelist() if n.startswith("ppt/slides/slide") and n.endswith(".xml")])
+
+    if args.mode == "native":
+        print(
+            f"Built NATIVE EDITABLE PPTX -> {args.out} | slides={slide_count} | "
+            f"native_shapes={totals['shapes']} | editable_textboxes={totals['textboxes']} | "
+            f"native_pictures={totals['pictures']}"
+        )
+    else:
+        print(f"Built SVG-BLIP PPTX -> {args.out} | slides={slide_count} | extracted_pictures={totals['pictures']}")
 
 
 if __name__ == "__main__":

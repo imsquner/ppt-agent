@@ -18,10 +18,10 @@
    - `generate_chart.py`：用当前主题的卡片背景色、文字色与 SciencePlots 色轮生成零割裂感的 300 DPI PNG + 可编辑 SVG 图表。
    - `palette_engine.py image-brief`：自动输出带精确背景融色 Hex、主辅色比例与禁色清单的 AI 生图 Prompt 合同。
    - `palette_engine.py audit-image`：基于 CIE Lab $\Delta E$ 与明暗极性/边缘融色检测，对每张配图与成页打出 0–100 的色板和谐度评分，拒绝“暗黑页面贴白底图”或撞色图。
-4. **PowerPoint / WPS 原生可编辑导出**
+4. **PowerPoint / WPS 开箱即改原生可编辑导出**
    - `audit_svg.py` 静态拦截 `<foreignObject>`、CSS 变量、高斯模糊滤镜、越界溢出文本与跑偏色值。
    - `render_and_qa.py` 调用无头 Chrome/Edge 渲染 `1920×1080` PNG 供逐页视觉验收。
-   - `build_pptx.py` 在 `.pptx` 中同时写入 **Office 2016+ 原生 `svgBlip` 矢量层** 与 **2x PNG 回退层**，打开即可直接右键“转换为形状”二次编辑。
+   - `build_pptx.py` 默认（`--mode native`）直接将 `1280×720` SVG 编译为 **PowerPoint / WPS 原生圆角形状 + 原生可编辑文本框（同时锁定 Latin 与东亚 `<a:ea>` 字体）+ 原生圆角图片对象**，打开 `.pptx` 即可直接点击改字、挪卡片、换图，无需“转换为形状”；同时也保留 `--mode svg`（OOXML `svgBlip` + PNG 回退）供按需切换。
 
 ## 目录结构
 

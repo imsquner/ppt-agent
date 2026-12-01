@@ -142,8 +142,8 @@ python scripts/render_and_qa.py --slides slides/ --assets assets/ --theme <theme
 
 # 3. 视觉逐页检查：使用 read_file 逐张查看 rendered/slide_*.png，修复任何截断、重叠、对齐或观感瑕疵
 
-# 4. 打包可编辑 PPTX（原生 OOXML svgBlip + 2x PNG 回退）与交互式 HTML 预览
-python scripts/build_pptx.py --slides slides/ --rendered rendered/ --out deck.pptx
+# 4. 编译生成开箱即可编辑的原生 PPTX（每个卡片=原生形状，每段文字=原生文本框，配图=原生图片）与交互式 HTML 预览
+python scripts/build_pptx.py --slides slides/ --outline 02_outline.json --out deck.pptx
 python scripts/build_preview.py --slides slides/ --tokens 05_design_tokens.json --wireframe 04_storyboard_wireframe.html --out preview.html
 ```
 
