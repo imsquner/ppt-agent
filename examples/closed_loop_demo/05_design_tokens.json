@@ -1,0 +1,90 @@
+{
+  "id": "tech-dark",
+  "name": "科技暗黑 · 极客发布会",
+  "mode": "dark",
+  "best_for": [
+    "AI / 架构演进",
+    "产品发布会",
+    "开发者大会",
+    "硬件与机器人展示"
+  ],
+  "scienceplots_cycle": "vibrant",
+  "tokens": {
+    "canvas_bg": "#0B1020",
+    "card_bg": "#131B2E",
+    "card_alt_bg": "#1A2540",
+    "card_highlight_bg": "#152B42",
+    "border": "#263554",
+    "border_accent": "#33BBEE",
+    "text_primary": "#F1F5F9",
+    "text_secondary": "#A8B8D0",
+    "text_muted": "#6E809E",
+    "accent_primary": "#33BBEE",
+    "accent_secondary": "#EE7733",
+    "accent_tertiary": "#009988",
+    "accent_soft": "#193A52",
+    "semantic_positive": "#009988",
+    "semantic_warning": "#EE7733",
+    "semantic_negative": "#EE3377"
+  },
+  "chart_cycle": [
+    "#33BBEE",
+    "#EE7733",
+    "#009988",
+    "#EE3377",
+    "#66CCEE",
+    "#CCBB44",
+    "#94A3B8"
+  ],
+  "typography": {
+    "font_sans": "'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', 'Segoe UI', Arial, sans-serif",
+    "font_mono": "'Consolas', 'Source Code Pro', monospace",
+    "cover_title": 48,
+    "page_title": 28,
+    "section_eyebrow": 13,
+    "card_title": 19,
+    "body": 14,
+    "caption": 12,
+    "kpi_number": 40
+  },
+  "geometry": {
+    "viewbox_w": 1280,
+    "viewbox_h": 720,
+    "margin_x": 48,
+    "header_y": 36,
+    "content_top": 120,
+    "content_bottom": 672,
+    "gutter": 20,
+    "card_radius": 16
+  },
+  "image_policy": {
+    "seamless_bg_hex": "#131B2E",
+    "canvas_bg_hex": "#0B1020",
+    "primary_hex": "#33BBEE",
+    "secondary_hex": "#EE7733",
+    "tertiary_hex": "#009988",
+    "style_directive": "Dark obsidian matte studio aesthetic (#0B1020 / #131B2E seamless background), crisp cyan (#33BBEE) and warm amber (#EE7733) edge lighting, subtle teal (#009988) secondary glow, minimalist architectural 3D geometry, ultra-clean composition with generous negative space",
+    "forbidden_elements": [
+      "white rectangular background",
+      "pure #FFFFFF backdrop",
+      "neon rainbow gradients",
+      "cluttered text inside image",
+      "watermarks",
+      "cartoon clip art"
+    ],
+    "harmony_max_delta_e": 38.0
+  },
+  "scienceplots_cycle_meta": {
+    "origin": "SciencePlots/color/vibrant.mplstyle",
+    "colorblind_safe": true,
+    "colors": [
+      "#EE7733",
+      "#0077BB",
+      "#33BBEE",
+      "#EE3377",
+      "#CC3311",
+      "#009988",
+      "#BBBBBB"
+    ]
+  }
+}

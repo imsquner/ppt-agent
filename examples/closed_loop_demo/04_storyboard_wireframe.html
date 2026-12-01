@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Stage 4 — 黑白线框策划稿 (Wireframe Storyboard)</title>
+<style>
+  body { font-family: 'Microsoft YaHei', sans-serif; background: #f3f4f6; color: #111827; padding: 28px; }
+  h1 { font-size: 22px; margin-bottom: 6px; }
+  p.sub { color: #4b5563; font-size: 13px; margin-bottom: 24px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(560px, 1fr)); gap: 20px; }
+  .slide { background: #fff; border: 2px solid #9ca3af; border-radius: 10px; padding: 16px; aspect-ratio: 16/9; display: flex; flex-direction: column; gap: 10px; }
+  .head { display: flex; justify-content: space-between; font-size: 12px; color: #6b7280; border-bottom: 1px dashed #d1d5db; padding-bottom: 6px; }
+  .title { font-size: 15px; font-weight: 700; }
+  .bento { flex: 1; display: grid; gap: 10px; }
+  .box { border: 1.5px dashed #6b7280; background: #f9fafb; border-radius: 8px; padding: 10px; font-size: 12px; line-height: 1.5; }
+  .box b { display: block; margin-bottom: 4px; color: #111827; }
+  .tag { display: inline-block; font-size: 10px; border: 1px solid #9ca3af; padding: 1px 6px; border-radius: 4px; margin-bottom: 4px; }
+</style>
+</head>
+<body>
+  <h1>Stage 4 · 黑白线框策划稿（内容与视觉解耦）</h1>
+  <p class="sub">先锁定每页 Bento Grid 网格划分、文字密度与配图槽位，确认无误后再施加 tech-dark 视觉 Token 与 SciencePlots 图表。</p>
+  <div class="grid">
+    <div class="slide">
+      <div class="head"><span>SLIDE 01 · COVER</span><span>Split Hero (58% / 42%)</span></div>
+      <div class="bento" style="grid-template-columns: 1.35fr 1fr;">
+        <div class="box"><span class="tag">TEXT HERO</span><b>PPT Agent 工程架构</b>副标题：五阶段专家流水线 × SciencePlots 配色锁定 × 原生矢量闭环<br>底部：3 枚核心特性胶囊标签 + 版本元信息</div>
+        <div class="box"><span class="tag">AI VISUAL SLOT · 500×520</span><b>配图槽位：hero_bento_core.png</b>强制锁定 #131B2E 背景 + #33BBEE/#EE7733 棱镜模块化视觉，禁止文字</div>
+      </div>
+    </div>
+    <div class="slide">
+      <div class="head"><span>SLIDE 02 · 破局对比</span><span>symmetric-2col (582 + 582)</span></div>
+      <div class="title">传统 AI PPT 输在把内容、版式、视觉混成一步盲盒</div>
+      <div class="bento" style="grid-template-columns: 1fr 1fr;">
+        <div class="box"><span class="tag">LEFT · 传统单步模式</span><b>4 大典型翻车</b>1. 不问受众直接套模板<br>2. 凭空编造过时信息<br>3. 图表/AI 配图严重撞色<br>4. 整页生图无法改字</div>
+        <div class="box"><span class="tag">RIGHT · PPT Agent 范式</span><b>5 阶段门禁解耦</b>1. 需求调研 + 联网摸底<br>2. 便利贴大纲可调序<br>3. 黑白线框先定密度<br>4. 原生 SVG + 视觉闭环</div>
+      </div>
+    </div>
+    <div class="slide">
+      <div class="head"><span>SLIDE 03 · 五阶段架构</span><span>top-hero-grid (1184×308 + 3×220)</span></div>
+      <div class="title">五阶段门禁流水线：用确定性工程管住 AI 幻觉与排版失控</div>
+      <div class="bento" style="grid-template-rows: 1.35fr 1fr;">
+        <div class="box"><span class="tag">TOP HERO · SVG PIPELINE</span><b>01 Brief → 02 Outline → 03 Research → 04 Wireframe → 05 Design & QA</b>每个节点标注产物文件名与门禁条件</div>
+        <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px;">
+          <div class="box"><b>阶段门禁 1：结构锁</b>大纲 JSON 先审再写</div>
+          <div class="box"><b>阶段门禁 2：色板锁</b>Token 统一管 UI+图表+配图</div>
+          <div class="box"><b>阶段门禁 3：质检锁</b>静态红线 + 无头 PNG 自检</div>
+        </div>
+      </div>
+    </div>
+    <div class="slide">
+      <div class="head"><span>SLIDE 04 · 配色融合与实测</span><span>asymmetric-2col (764 + 400)</span></div>
+      <div class="title">SciencePlots 色轮 × 配图像素审计：彻底消除贴图撞色割裂感</div>
+      <div class="bento" style="grid-template-columns: 1.85fr 1fr;">
+        <div class="box"><span class="tag">SCIENCEPLOTS CHART SLOT · 716×420</span><b>chart_palette_comparison.png</b>分组柱状图对比 4 项工程指标，使用 Paul Tol Vibrant 色轮 + #131B2E 融色背景</div>
+        <div style="display:grid; grid-template-rows:1fr 1fr; gap:10px;">
+          <div class="box"><b>13 套科学色轮融合</b>同步自 SciencePlots + Nature 语义规范</div>
+          <div class="box"><b>CIE Lab ΔE 像素门禁</b>自动拦截暗底白框与 off-palette 撞色图</div>
+        </div>
+      </div>
+    </div>
+    <div class="slide">
+      <div class="head"><span>SLIDE 05 · Bento 与原生可编辑</span><span>mixed-bento (460 + 704/342/342)</span></div>
+      <div class="title">Bento Grid 坐标食谱 + OOXML svgBlip：兼得高颜值与 PPT 原生可编辑</div>
+      <div class="bento" style="grid-template-columns: 1fr 1.55fr;">
+        <div class="box"><span class="tag">LEFT TALL · SVG BENTO SCHEMATIC</span><b>1280×720 安全网格示意</b>展示 48px 页边距、20px 最小卡片间距、中文 1.02× 字宽防溢出公式</div>
+        <div style="display:grid; grid-template-rows:1fr 1fr; gap:10px;">
+          <div class="box"><b>PPT SVG 兼容四大红线</b>禁 foreignObject / var(--*) / 高斯模糊 / 外链图</div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div class="box"><b>双层 OOXML</b>svgBlip 矢量 + 2x PNG</div>
+            <div class="box"><b>离线 Preview</b>单文件 HTML + 色板抽屉</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slide">
+      <div class="head"><span>SLIDE 06 · 落地闭环与启程</span><span>top-hero + 3-step cards</span></div>
+      <div class="title">即刻开跑：一套仓库，全场景复用</div>
+      <div class="bento" style="grid-template-rows: 1.1fr 1fr;">
+        <div class="box"><span class="tag">SUMMARY BANNER</span><b>一句话触发全自动专家流水线</b>已固化为本地仓库 + ~/.agents/skills/ppt-agent 技能，支持 6 套主题一键切换</div>
+        <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px;">
+          <div class="box"><b>01 选定主题</b>6 套预设 + SciencePlots 同步</div>
+          <div class="box"><b>02 生成与审计</b>audit_svg + render_and_qa</div>
+          <div class="box"><b>03 多端交付</b>PPTX 可编辑 + HTML 路演</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

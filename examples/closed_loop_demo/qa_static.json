@@ -1,0 +1,45 @@
+{
+  "theme": "tech-dark",
+  "total_slides": 6,
+  "failed": 0,
+  "warned": 0,
+  "overall": "PASS",
+  "slides": [
+    {
+      "file": "slide_01.svg",
+      "status": "PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "slide_02.svg",
+      "status": "PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "slide_03.svg",
+      "status": "PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "slide_04.svg",
+      "status": "PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "slide_05.svg",
+      "status": "PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "slide_06.svg",
+      "status": "PASS",
+      "errors": [],
+      "warnings": []
+    }
+  ]
+}

@@ -1,0 +1,663 @@
+{
+  "schema_version": "1.0.0",
+  "sources": {
+    "scienceplots_repo": "https://github.com/garrettj403/SciencePlots (local: D:\\桌面\\SciencePlots)",
+    "nature_originplot": "Embedded Nature & OriginPlot semantic publication palettes",
+    "bento_ppt_agent": "5-stage PPT Agent workflow + Bento Grid 1280x720 SVG/PPTX architecture"
+  },
+  "scienceplots_cycles": {
+    "bright": {
+      "origin": "SciencePlots/color/bright.mplstyle",
+      "colorblind_safe": true,
+      "colors": [
+        "#4477AA",
+        "#EE6677",
+        "#228833",
+        "#CCBB44",
+        "#66CCEE",
+        "#AA3377",
+        "#BBBBBB"
+      ]
+    },
+    "vibrant": {
+      "origin": "SciencePlots/color/vibrant.mplstyle",
+      "colorblind_safe": true,
+      "colors": [
+        "#EE7733",
+        "#0077BB",
+        "#33BBEE",
+        "#EE3377",
+        "#CC3311",
+        "#009988",
+        "#BBBBBB"
+      ]
+    },
+    "muted": {
+      "origin": "SciencePlots/color/muted.mplstyle",
+      "colorblind_safe": true,
+      "colors": [
+        "#CC6677",
+        "#332288",
+        "#DDCC77",
+        "#117733",
+        "#88CCEE",
+        "#882255",
+        "#44AA99",
+        "#999933",
+        "#AA4499",
+        "#DDDDDD"
+      ]
+    },
+    "high-contrast": {
+      "origin": "SciencePlots/color/high-contrast.mplstyle",
+      "colorblind_safe": true,
+      "colors": [
+        "#004488",
+        "#DDAA33",
+        "#BB5566"
+      ]
+    },
+    "light": {
+      "origin": "SciencePlots/color/light.mplstyle",
+      "colorblind_safe": true,
+      "colors": [
+        "#77AADD",
+        "#EE8866",
+        "#EEDD88",
+        "#FFAABB",
+        "#99DDFF",
+        "#44BB99",
+        "#BBCC33",
+        "#AAAA00",
+        "#DDDDDD"
+      ]
+    },
+    "retro": {
+      "origin": "SciencePlots/color/retro.mplstyle",
+      "colorblind_safe": false,
+      "colors": [
+        "#4165C0",
+        "#E770A2",
+        "#5AC3BE",
+        "#696969",
+        "#F79A1E",
+        "#BA7DCD"
+      ]
+    },
+    "std-colors": {
+      "origin": "SciencePlots/color/std-colors.mplstyle",
+      "colorblind_safe": false,
+      "colors": [
+        "#0C5DA5",
+        "#00B945",
+        "#FF9500",
+        "#FF2C00",
+        "#845B97",
+        "#474747",
+        "#9E9E9E"
+      ]
+    },
+    "discrete-rainbow-6": {
+      "origin": "SciencePlots/color/discrete-rainbow/discrete-rainbow-6.mplstyle (Paul Tol)",
+      "colorblind_safe": true,
+      "colors": [
+        "#1965B0",
+        "#7BAFDE",
+        "#4EB265",
+        "#CAE0AB",
+        "#F7F056",
+        "#DC050C"
+      ]
+    },
+    "discrete-rainbow-10": {
+      "origin": "SciencePlots/color/discrete-rainbow/discrete-rainbow-10.mplstyle (Paul Tol)",
+      "colorblind_safe": true,
+      "colors": [
+        "#882E72",
+        "#1965B0",
+        "#7BAFDE",
+        "#4EB265",
+        "#CAE0AB",
+        "#F7F056",
+        "#F4A736",
+        "#E8601C",
+        "#DC050C",
+        "#72190E"
+      ]
+    },
+    "nature-semantic": {
+      "origin": "Nature / OriginPlot publication semantic palette",
+      "colorblind_safe": true,
+      "colors": [
+        "#0F4D92",
+        "#8BCF8B",
+        "#B64342",
+        "#42949E",
+        "#9A4D8E",
+        "#3775BA",
+        "#CFCECE"
+      ]
+    },
+    "nmi-pastel": {
+      "origin": "Nature Machine Intelligence unified-family pastel palette",
+      "colorblind_safe": true,
+      "colors": [
+        "#484878",
+        "#7884B4",
+        "#B4C0E4",
+        "#E4E4F0",
+        "#E4CCD8",
+        "#F0C0CC"
+      ]
+    },
+    "high-vis": {
+      "origin": "SciencePlots/color/high-vis.mplstyle",
+      "colorblind_safe": false,
+      "colors": [
+        "#0D49FB",
+        "#E6091C",
+        "#26EB47",
+        "#8936DF",
+        "#FEC32D",
+        "#25D7FD"
+      ]
+    },
+    "discrete-rainbow-4": {
+      "origin": "SciencePlots/color/discrete-rainbow/discrete-rainbow-4.mplstyle (Paul Tol)",
+      "colorblind_safe": true,
+      "colors": [
+        "#1965B0",
+        "#4EB265",
+        "#F7F056",
+        "#DC050C"
+      ]
+    },
+    "discrete-rainbow-8": {
+      "origin": "SciencePlots/color/discrete-rainbow/discrete-rainbow-8.mplstyle (Paul Tol)",
+      "colorblind_safe": true,
+      "colors": [
+        "#882E72",
+        "#1965B0",
+        "#7BAFDE",
+        "#4EB265",
+        "#CAE0AB",
+        "#F7F056",
+        "#EE8026",
+        "#DC050C"
+      ]
+    },
+    "discrete-rainbow-12": {
+      "origin": "SciencePlots/color/discrete-rainbow/discrete-rainbow-12.mplstyle (Paul Tol)",
+      "colorblind_safe": true,
+      "colors": [
+        "#D1BBD7",
+        "#AE76A3",
+        "#882E72",
+        "#1965B0",
+        "#5289C7",
+        "#7BAFDE",
+        "#4EB265",
+        "#CAE0AB",
+        "#F7F056",
+        "#F4A736",
+        "#E8601C",
+        "#DC050C"
+      ]
+    }
+  },
+  "themes": {
+    "tech-dark": {
+      "id": "tech-dark",
+      "name": "科技暗黑 · 极客发布会",
+      "mode": "dark",
+      "best_for": [
+        "AI / 架构演进",
+        "产品发布会",
+        "开发者大会",
+        "硬件与机器人展示"
+      ],
+      "scienceplots_cycle": "vibrant",
+      "tokens": {
+        "canvas_bg": "#0B1020",
+        "card_bg": "#131B2E",
+        "card_alt_bg": "#1A2540",
+        "card_highlight_bg": "#152B42",
+        "border": "#263554",
+        "border_accent": "#33BBEE",
+        "text_primary": "#F1F5F9",
+        "text_secondary": "#A8B8D0",
+        "text_muted": "#6E809E",
+        "accent_primary": "#33BBEE",
+        "accent_secondary": "#EE7733",
+        "accent_tertiary": "#009988",
+        "accent_soft": "#193A52",
+        "semantic_positive": "#009988",
+        "semantic_warning": "#EE7733",
+        "semantic_negative": "#EE3377"
+      },
+      "chart_cycle": [
+        "#33BBEE",
+        "#EE7733",
+        "#009988",
+        "#EE3377",
+        "#66CCEE",
+        "#CCBB44",
+        "#94A3B8"
+      ],
+      "typography": {
+        "font_sans": "'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', 'Segoe UI', Arial, sans-serif",
+        "font_mono": "'Consolas', 'Source Code Pro', monospace",
+        "cover_title": 48,
+        "page_title": 28,
+        "section_eyebrow": 13,
+        "card_title": 19,
+        "body": 14,
+        "caption": 12,
+        "kpi_number": 40
+      },
+      "geometry": {
+        "viewbox_w": 1280,
+        "viewbox_h": 720,
+        "margin_x": 48,
+        "header_y": 36,
+        "content_top": 120,
+        "content_bottom": 672,
+        "gutter": 20,
+        "card_radius": 16
+      },
+      "image_policy": {
+        "seamless_bg_hex": "#131B2E",
+        "canvas_bg_hex": "#0B1020",
+        "primary_hex": "#33BBEE",
+        "secondary_hex": "#EE7733",
+        "tertiary_hex": "#009988",
+        "style_directive": "Dark obsidian matte studio aesthetic (#0B1020 / #131B2E seamless background), crisp cyan (#33BBEE) and warm amber (#EE7733) edge lighting, subtle teal (#009988) secondary glow, minimalist architectural 3D geometry, ultra-clean composition with generous negative space",
+        "forbidden_elements": [
+          "white rectangular background",
+          "pure #FFFFFF backdrop",
+          "neon rainbow gradients",
+          "cluttered text inside image",
+          "watermarks",
+          "cartoon clip art"
+        ],
+        "harmony_max_delta_e": 38.0
+      }
+    },
+    "apple-minimal": {
+      "id": "apple-minimal",
+      "name": "苹果极简 · 现代产品发布",
+      "mode": "light",
+      "best_for": [
+        "产品介绍",
+        "项目复盘",
+        "年度总结",
+        "简洁高颜值路演"
+      ],
+      "scienceplots_cycle": "bright",
+      "tokens": {
+        "canvas_bg": "#F5F5F7",
+        "card_bg": "#FFFFFF",
+        "card_alt_bg": "#ECEEF2",
+        "card_highlight_bg": "#EBF3FA",
+        "border": "#D8DCE3",
+        "border_accent": "#4477AA",
+        "text_primary": "#1D1D1F",
+        "text_secondary": "#515154",
+        "text_muted": "#86868B",
+        "accent_primary": "#0077BB",
+        "accent_secondary": "#4477AA",
+        "accent_tertiary": "#228833",
+        "accent_soft": "#E6F1F8",
+        "semantic_positive": "#228833",
+        "semantic_warning": "#CCBB44",
+        "semantic_negative": "#EE6677"
+      },
+      "chart_cycle": [
+        "#4477AA",
+        "#EE6677",
+        "#228833",
+        "#CCBB44",
+        "#66CCEE",
+        "#AA3377",
+        "#86868B"
+      ],
+      "typography": {
+        "font_sans": "'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', 'Segoe UI', Arial, sans-serif",
+        "font_mono": "'Consolas', 'Source Code Pro', monospace",
+        "cover_title": 48,
+        "page_title": 28,
+        "section_eyebrow": 13,
+        "card_title": 19,
+        "body": 14,
+        "caption": 12,
+        "kpi_number": 42
+      },
+      "geometry": {
+        "viewbox_w": 1280,
+        "viewbox_h": 720,
+        "margin_x": 48,
+        "header_y": 36,
+        "content_top": 120,
+        "content_bottom": 672,
+        "gutter": 20,
+        "card_radius": 18
+      },
+      "image_policy": {
+        "seamless_bg_hex": "#FFFFFF",
+        "canvas_bg_hex": "#F5F5F7",
+        "primary_hex": "#0077BB",
+        "secondary_hex": "#4477AA",
+        "tertiary_hex": "#228833",
+        "style_directive": "Clean minimalist industrial design studio render on seamless pure white (#FFFFFF) or soft mist gray (#F5F5F7) background, brushed aluminum and matte ceramic surfaces, restrained cool blue (#0077BB / #4477AA) accent details, soft diffused daylight shadows",
+        "forbidden_elements": [
+          "dark black box background",
+          "heavy grunge textures",
+          "garish neon magenta",
+          "text overlays",
+          "watermarks"
+        ],
+        "harmony_max_delta_e": 36.0
+      }
+    },
+    "mckinsey-consulting": {
+      "id": "mckinsey-consulting",
+      "name": "麦肯锡咨询 · 战略决策",
+      "mode": "light",
+      "best_for": [
+        "商业计划书",
+        "管理层汇报",
+        "行业研究",
+        "竞品与战略分析"
+      ],
+      "scienceplots_cycle": "high-contrast",
+      "tokens": {
+        "canvas_bg": "#FFFFFF",
+        "card_bg": "#F5F7FA",
+        "card_alt_bg": "#EAEFF5",
+        "card_highlight_bg": "#004488",
+        "border": "#CBD5E1",
+        "border_accent": "#004488",
+        "text_primary": "#0A2540",
+        "text_secondary": "#334155",
+        "text_muted": "#64748B",
+        "accent_primary": "#004488",
+        "accent_secondary": "#DDAA33",
+        "accent_tertiary": "#BB5566",
+        "accent_soft": "#E6EEF7",
+        "semantic_positive": "#117733",
+        "semantic_warning": "#DDAA33",
+        "semantic_negative": "#BB5566"
+      },
+      "chart_cycle": [
+        "#004488",
+        "#DDAA33",
+        "#BB5566",
+        "#44AA99",
+        "#332288",
+        "#88CCEE",
+        "#94A3B8"
+      ],
+      "typography": {
+        "font_sans": "'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', 'Segoe UI', Arial, sans-serif",
+        "font_mono": "'Consolas', 'Source Code Pro', monospace",
+        "cover_title": 44,
+        "page_title": 26,
+        "section_eyebrow": 12,
+        "card_title": 18,
+        "body": 14,
+        "caption": 12,
+        "kpi_number": 38
+      },
+      "geometry": {
+        "viewbox_w": 1280,
+        "viewbox_h": 720,
+        "margin_x": 48,
+        "header_y": 34,
+        "content_top": 116,
+        "content_bottom": 672,
+        "gutter": 20,
+        "card_radius": 10
+      },
+      "image_policy": {
+        "seamless_bg_hex": "#F5F7FA",
+        "canvas_bg_hex": "#FFFFFF",
+        "primary_hex": "#004488",
+        "secondary_hex": "#DDAA33",
+        "tertiary_hex": "#BB5566",
+        "style_directive": "Executive Swiss editorial flat geometric illustration on clean light slate (#F5F7FA) or white (#FFFFFF) background, deep navy (#004488) structural forms, muted gold (#DDAA33) focal highlight, restrained crimson (#BB5566) data accents, crisp architectural lines",
+        "forbidden_elements": [
+          "dark sci-fi glow",
+          "cartoon mascots",
+          "neon colors",
+          "embedded fake chart numbers",
+          "watermarks"
+        ],
+        "harmony_max_delta_e": 35.0
+      }
+    },
+    "academic-nature": {
+      "id": "academic-nature",
+      "name": "学术汇报 · Nature × SciencePlots",
+      "mode": "light",
+      "best_for": [
+        "论文答辩",
+        "组会汇报",
+        "科研项目结题",
+        "工程竞赛技术评审"
+      ],
+      "scienceplots_cycle": "nature-semantic",
+      "tokens": {
+        "canvas_bg": "#FAFBFC",
+        "card_bg": "#FFFFFF",
+        "card_alt_bg": "#F1F5F9",
+        "card_highlight_bg": "#EBF2FA",
+        "border": "#D8DEE9",
+        "border_accent": "#0F4D92",
+        "text_primary": "#272727",
+        "text_secondary": "#4D4D4D",
+        "text_muted": "#767676",
+        "accent_primary": "#0F4D92",
+        "accent_secondary": "#42949E",
+        "accent_tertiary": "#3775BA",
+        "accent_soft": "#E8F0F8",
+        "semantic_positive": "#2E8B57",
+        "semantic_warning": "#D49B27",
+        "semantic_negative": "#B64342"
+      },
+      "chart_cycle": [
+        "#0F4D92",
+        "#8BCF8B",
+        "#B64342",
+        "#42949E",
+        "#9A4D8E",
+        "#3775BA",
+        "#767676"
+      ],
+      "typography": {
+        "font_sans": "'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif",
+        "font_mono": "'Consolas', 'Source Code Pro', monospace",
+        "cover_title": 44,
+        "page_title": 26,
+        "section_eyebrow": 12,
+        "card_title": 18,
+        "body": 14,
+        "caption": 12,
+        "kpi_number": 38
+      },
+      "geometry": {
+        "viewbox_w": 1280,
+        "viewbox_h": 720,
+        "margin_x": 48,
+        "header_y": 34,
+        "content_top": 116,
+        "content_bottom": 672,
+        "gutter": 20,
+        "card_radius": 12
+      },
+      "image_policy": {
+        "seamless_bg_hex": "#FFFFFF",
+        "canvas_bg_hex": "#FAFBFC",
+        "primary_hex": "#0F4D92",
+        "secondary_hex": "#42949E",
+        "tertiary_hex": "#B64342",
+        "style_directive": "Publication-grade Nature journal scientific schematic illustration on clean pure white (#FFFFFF) background, crisp deep blue (#0F4D92) hero mechanism, muted teal (#42949E) and soft sage (#8BCF8B) supporting elements, muted crimson (#B64342) alert callout, flat clean technical linework, zero fabricated axis numbers",
+        "forbidden_elements": [
+          "dark black background",
+          "glossy 3D stock art",
+          "neon cyberpunk lighting",
+          "fabricated numbers or gibberish text",
+          "watermarks"
+        ],
+        "harmony_max_delta_e": 35.0
+      }
+    },
+    "nmi-pastel": {
+      "id": "nmi-pastel",
+      "name": "顶刊柔彩 · NMI × Paul Tol Light",
+      "mode": "light",
+      "best_for": [
+        "AI / 机器学习论文展示",
+        "多方法对比汇报",
+        "高审美学术分享"
+      ],
+      "scienceplots_cycle": "nmi-pastel",
+      "tokens": {
+        "canvas_bg": "#FAF9FC",
+        "card_bg": "#FFFFFF",
+        "card_alt_bg": "#F1EEF7",
+        "card_highlight_bg": "#EAE6F5",
+        "border": "#DDD8EA",
+        "border_accent": "#484878",
+        "text_primary": "#26263A",
+        "text_secondary": "#545470",
+        "text_muted": "#7E7E98",
+        "accent_primary": "#484878",
+        "accent_secondary": "#7884B4",
+        "accent_tertiary": "#C47A92",
+        "accent_soft": "#ECEAF5",
+        "semantic_positive": "#2E9E44",
+        "semantic_warning": "#D49B27",
+        "semantic_negative": "#D9544D"
+      },
+      "chart_cycle": [
+        "#484878",
+        "#7884B4",
+        "#B4C0E4",
+        "#C47A92",
+        "#44BB99",
+        "#EE8866",
+        "#A8A8A8"
+      ],
+      "typography": {
+        "font_sans": "'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif",
+        "font_mono": "'Consolas', 'Source Code Pro', monospace",
+        "cover_title": 44,
+        "page_title": 26,
+        "section_eyebrow": 12,
+        "card_title": 18,
+        "body": 14,
+        "caption": 12,
+        "kpi_number": 38
+      },
+      "geometry": {
+        "viewbox_w": 1280,
+        "viewbox_h": 720,
+        "margin_x": 48,
+        "header_y": 34,
+        "content_top": 116,
+        "content_bottom": 672,
+        "gutter": 20,
+        "card_radius": 14
+      },
+      "image_policy": {
+        "seamless_bg_hex": "#FFFFFF",
+        "canvas_bg_hex": "#FAF9FC",
+        "primary_hex": "#484878",
+        "secondary_hex": "#7884B4",
+        "tertiary_hex": "#C47A92",
+        "style_directive": "Unified-family scientific editorial illustration on clean soft off-white (#FAF9FC / #FFFFFF) background, cohesive slate indigo (#484878), periwinkle (#7884B4 / #B4C0E4), and soft dusty rose (#E4CCD8 / #C47A92) palette, gentle matte shading, ultra-refined typography-free graphic",
+        "forbidden_elements": [
+          "harsh saturated primary red/yellow/green",
+          "black background",
+          "neon glow",
+          "text inside illustration"
+        ],
+        "harmony_max_delta_e": 35.0
+      }
+    },
+    "warm-editorial": {
+      "id": "warm-editorial",
+      "name": "人文暖调 · 品牌与故事叙事",
+      "mode": "light",
+      "best_for": [
+        "品牌故事",
+        "文化与设计分享",
+        "教育课程导论",
+        "个人复盘"
+      ],
+      "scienceplots_cycle": "muted",
+      "tokens": {
+        "canvas_bg": "#FBF8F3",
+        "card_bg": "#FFFFFF",
+        "card_alt_bg": "#F3ECE1",
+        "card_highlight_bg": "#F7E7DF",
+        "border": "#E2D6C5",
+        "border_accent": "#C85A32",
+        "text_primary": "#231F1B",
+        "text_secondary": "#574F47",
+        "text_muted": "#8A7F74",
+        "accent_primary": "#C85A32",
+        "accent_secondary": "#2A6F6B",
+        "accent_tertiary": "#D99B26",
+        "accent_soft": "#F6E7DF",
+        "semantic_positive": "#2A6F6B",
+        "semantic_warning": "#D99B26",
+        "semantic_negative": "#B64342"
+      },
+      "chart_cycle": [
+        "#C85A32",
+        "#2A6F6B",
+        "#D99B26",
+        "#4165C0",
+        "#882255",
+        "#696969"
+      ],
+      "typography": {
+        "font_sans": "'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', 'Segoe UI', Arial, sans-serif",
+        "font_mono": "'Consolas', 'Source Code Pro', monospace",
+        "cover_title": 46,
+        "page_title": 27,
+        "section_eyebrow": 12,
+        "card_title": 19,
+        "body": 14,
+        "caption": 12,
+        "kpi_number": 40
+      },
+      "geometry": {
+        "viewbox_w": 1280,
+        "viewbox_h": 720,
+        "margin_x": 48,
+        "header_y": 36,
+        "content_top": 120,
+        "content_bottom": 672,
+        "gutter": 20,
+        "card_radius": 14
+      },
+      "image_policy": {
+        "seamless_bg_hex": "#FBF8F3",
+        "canvas_bg_hex": "#FBF8F3",
+        "primary_hex": "#C85A32",
+        "secondary_hex": "#2A6F6B",
+        "tertiary_hex": "#D99B26",
+        "style_directive": "Warm editorial magazine illustration on seamless cream paper (#FBF8F3) background, terracotta (#C85A32), deep pine teal (#2A6F6B), and warm ochre (#D99B26) palette, tactile matte print finish, calm balanced composition, no text",
+        "forbidden_elements": [
+          "cold neon blue/purple",
+          "stark black box",
+          "cyberpunk glow",
+          "embedded text"
+        ],
+        "harmony_max_delta_e": 36.0
+      }
+    }
+  }
+}

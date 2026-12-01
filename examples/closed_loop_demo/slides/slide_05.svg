@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <rect x="0" y="0" width="1280" height="720" fill="#0B1020"/>
+  <!-- Header -->
+  <rect x="48" y="34" width="6" height="14" rx="3" fill="#33BBEE"/>
+  <text x="64" y="46" font-family="'Consolas', 'Source Code Pro', monospace" font-size="12" font-weight="700" fill="#33BBEE" letter-spacing="1">PART 02 · BENTO GRID &amp; NATIVE PPTX</text>
+  <text x="1232" y="46" text-anchor="end" font-family="'Consolas', 'Source Code Pro', monospace" font-size="12" fill="#6E809E">05 / 06</text>
+  <text x="48" y="88" font-family="'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="26" font-weight="700" fill="#F1F5F9">Bento Grid 坐标食谱 + OOXML svgBlip：兼得高颜值与 PPT 原生可编辑</text>
+  <line x1="48" y1="104" x2="1232" y2="104" stroke="#263554" stroke-width="1"/>
+  <!-- Footer -->
+  <line x1="48" y1="686" x2="1232" y2="686" stroke="#263554" stroke-width="1"/>
+  <text x="48" y="704" font-family="'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="11" fill="#6E809E">PPT Agent v1.0 · SciencePlots × Bento Grid 闭环验收样例</text>
+  <text x="1232" y="704" text-anchor="end" font-family="'Consolas', 'Source Code Pro', monospace" font-size="11" fill="#6E809E">THEME: tech-dark · CYCLE: SciencePlots/vibrant</text>
+
+  <!-- Left Tall Hero: 1280x720 Bento Grid Blueprint -->
+  <rect x="48" y="120" width="460" height="548" rx="16" fill="#131B2E" stroke="#263554" stroke-width="1.2"/>
+  <text x="72" y="156" font-family="'Consolas', 'Source Code Pro', monospace" font-size="12" font-weight="700" fill="#33BBEE">1280 × 720 BENTO BLUEPRINT</text>
+  <text x="72" y="190" font-family="'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="20" font-weight="700" fill="#F1F5F9">6 套精确坐标食谱 + 中文折行预算</text>
+
+  <!-- Mini visual schematic of Bento Grid -->
+  <rect x="76" y="216" width="404" height="228" rx="12" fill="#0B1020" stroke="#263554" stroke-width="1.2"/>
+  <rect x="92" y="232" width="372" height="26" rx="5" fill="#1A2540" stroke="#263554"/>
+  <text x="104" y="249" font-family="'Consolas', 'Source Code Pro', monospace" font-size="10" fill="#6E809E">HEADER ZONE · margin-x = 48px</text>
+  <rect x="92" y="268" width="144" height="160" rx="8" fill="#152B42" stroke="#33BBEE" stroke-width="1.2"/>
+  <text x="164" y="346" text-anchor="middle" font-family="'Consolas', 'Source Code Pro', monospace" font-size="11" font-weight="700" fill="#33BBEE">HERO CARD</text>
+  <text x="164" y="366" text-anchor="middle" font-family="'Consolas', 'Source Code Pro', monospace" font-size="10" fill="#A8B8D0">460 × 548</text>
+  <rect x="248" y="268" width="216" height="74" rx="8" fill="#1A2540" stroke="#009988" stroke-width="1.1"/>
+  <text x="356" y="309" text-anchor="middle" font-family="'Consolas', 'Source Code Pro', monospace" font-size="11" fill="#009988">WIDE · 704 × 264</text>
+  <rect x="248" y="354" width="102" height="74" rx="8" fill="#1A2540" stroke="#EE7733" stroke-width="1.1"/>
+  <text x="299" y="395" text-anchor="middle" font-family="'Consolas', 'Source Code Pro', monospace" font-size="10" fill="#EE7733">KPI A</text>
+  <rect x="362" y="354" width="102" height="74" rx="8" fill="#1A2540" stroke="#263554" stroke-width="1.1"/>
+  <text x="413" y="395" text-anchor="middle" font-family="'Consolas', 'Source Code Pro', monospace" font-size="10" fill="#A8B8D0">KPI B</text>
+
+  <!-- Math Formula Box -->
+  <rect x="76" y="464" width="404" height="176" rx="12" fill="#1A2540" stroke="#263554"/>
+  <text x="96" y="494" font-family="'Consolas', 'Source Code Pro', monospace" font-size="12" font-weight="700" fill="#EE7733">ANTI-OVERFLOW METRIC</text>
+    <text x="96" y="524" font-family="'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="13" font-weight="400" fill="#A8B8D0"><tspan x="96" dy="0">• 卡片最小间距 ≥ 20px，内边距 ≥ 24px</tspan><tspan x="96" dy="24">• 中文字符估算宽度 ≈ 1.02 × font-size</tspan><tspan x="96" dy="24">• 英文/数字估算宽度 ≈ 0.56 × font-size</tspan><tspan x="96" dy="24">• 所有长文本用 &lt;tspan&gt; 手动分行，绝不越界</tspan></text>
+
+  <!-- Right Top Wide Card: 4 Redlines -->
+  <rect x="528" y="120" width="704" height="264" rx="16" fill="#131B2E" stroke="#263554" stroke-width="1.2"/>
+  <text x="552" y="154" font-family="'Consolas', 'Source Code Pro', monospace" font-size="12" font-weight="700" fill="#EE3377">POWERPOINT / WPS SVG COMPATIBILITY REDLINES</text>
+  <text x="552" y="188" font-family="'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="19" font-weight="700" fill="#F1F5F9">audit_svg.py 静态门禁：零容忍拦截四大兼容黑洞</text>
+  <rect x="552" y="208" width="318" height="62" rx="10" fill="#1A2540" stroke="#263554"/>
+  <rect x="564" y="224" width="8" height="8" rx="4" fill="#EE3377"/>
+  <text x="580" y="233" font-family="'Consolas', 'Source Code Pro', monospace" font-size="13" font-weight="700" fill="#F1F5F9">禁 &lt;foreignObject&gt;</text>
+  <text x="580" y="255" font-family="'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="12" fill="#A8B8D0">PPT 转形状会直接丢弃 HTML 内容</text>  <rect x="886" y="208" width="318" height="62" rx="10" fill="#1A2540" stroke="#263554"/>
+  <rect x="898" y="224" width="8" height="8" rx="4" fill="#EE3377"/>
+  <text x="914" y="233" font-family="'Consolas', 'Source Code Pro', monospace" font-size="13" font-weight="700" fill="#F1F5F9">禁 CSS var(--*)</text>
+  <text x="914" y="255" font-family="'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="12" fill="#A8B8D0">颜色字号全部写内联 XML 属性</text>  <rect x="552" y="284" width="318" height="62" rx="10" fill="#1A2540" stroke="#263554"/>
+  <rect x="564" y="300" width="8" height="8" rx="4" fill="#EE3377"/>
+  <text x="580" y="309" font-family="'Consolas', 'Source Code Pro', monospace" font-size="13" font-weight="700" fill="#F1F5F9">禁 feGaussianBlur</text>
+  <text x="580" y="331" font-family="'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="12" fill="#A8B8D0">避免 WPS/Office 出现黑色糊块</text>  <rect x="886" y="284" width="318" height="62" rx="10" fill="#1A2540" stroke="#263554"/>
+  <rect x="898" y="300" width="8" height="8" rx="4" fill="#EE3377"/>
+  <text x="914" y="309" font-family="'Consolas', 'Source Code Pro', monospace" font-size="13" font-weight="700" fill="#F1F5F9">禁外链图片 URL</text>
+  <text x="914" y="331" font-family="'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="12" fill="#A8B8D0">统一转 base64 data URI 离线可用</text>
+
+  <!-- Right Bottom Left: OOXML Dual Layer -->
+  <rect x="528" y="404" width="342" height="264" rx="16" fill="#152B42" stroke="#33BBEE" stroke-opacity="0.55" stroke-width="1.2"/>
+  <text x="552" y="438" font-family="'Consolas', 'Source Code Pro', monospace" font-size="12" font-weight="700" fill="#33BBEE">NATIVE EDITABLE PPTX</text>
+  <text x="552" y="476" font-family="'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="22" font-weight="700" fill="#F1F5F9">双层 OOXML 封装</text>
+    <text x="552" y="514" font-family="'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="13" font-weight="400" fill="#A8B8D0"><tspan x="552" dy="0">build_pptx.py 同时写入：</tspan><tspan x="552" dy="24">• Office 2016+ 原生 svgBlip</tspan><tspan x="552" dy="24">  矢量层（可右键转为形状）</tspan><tspan x="552" dy="24">• 1920×1080 高清 PNG 回退</tspan><tspan x="552" dy="24">  确保缩略图与旧版完美显示</tspan></text>
+
+  <!-- Right Bottom Right: Offline HTML Preview -->
+  <rect x="890" y="404" width="342" height="264" rx="16" fill="#131B2E" stroke="#263554" stroke-width="1.2"/>
+  <text x="914" y="438" font-family="'Consolas', 'Source Code Pro', monospace" font-size="12" font-weight="700" fill="#009988">INTERACTIVE PREVIEW</text>
+  <text x="914" y="476" font-family="'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="22" font-weight="700" fill="#F1F5F9">单文件离线演播器</text>
+    <text x="914" y="514" font-family="'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="13" font-weight="400" fill="#A8B8D0"><tspan x="914" dy="0">build_preview.py 一键输出：</tspan><tspan x="914" dy="24">• 键盘翻页、缩略图总览(G)</tspan><tspan x="914" dy="24">• 全屏路演(F)与线框对照</tspan><tspan x="914" dy="24">• 内置 Design Token 色板</tspan><tspan x="914" dy="24">  抽屉(P)随时核验每一色值</tspan></text>
+</svg>

@@ -1,0 +1,74 @@
+{
+  "deck_title": "PPT Agent 工程架构白皮书",
+  "theme": "tech-dark",
+  "cover": {
+    "title": "PPT Agent 工程架构",
+    "sub_title": "五阶段专家流水线 × SciencePlots 配色锁定 × 原生矢量闭环",
+    "meta": "ppt-agent v1.0 · 闭环验收样例 · 2026"
+  },
+  "parts": [
+    {
+      "part_title": "01 · 破局：告别一键粗糙模板",
+      "pages": [
+        {
+          "page_no": 2,
+          "title": "传统 AI PPT 输在把内容、版式、视觉混成一步盲盒",
+          "takeaway": "拆解为五阶段门禁流水线后，每一层错误都在最低成本阶段被拦截。",
+          "layout_archetype": "symmetric-2col",
+          "visual_asset": "svg-diagram",
+          "key_points": [
+            "传统单步生成：缺少需求澄清、无事实检索、套死板模板、生图不可二次编辑",
+            "五阶段专家范式：需求调研 → 便利贴大纲 → 资料检索 → 线框策划稿 → 锁色设计稿",
+            "策划稿解耦内容密度与视觉样式，避免反复重写整页"
+          ]
+        },
+        {
+          "page_no": 3,
+          "title": "五阶段门禁流水线：用确定性工程管住 AI 幻觉与排版失控",
+          "takeaway": "从 Brief 到可编辑 PPTX 全程产物可追溯，且每一步都有自动化脚本兜底。",
+          "layout_archetype": "top-hero-grid",
+          "visual_asset": "svg-diagram",
+          "key_points": [
+            "Stage 1-2：联网摸底 + 金字塔数字便利贴大纲",
+            "Stage 3-4：分章节事实检索 + 黑白灰线框策划稿定版位",
+            "Stage 5：Design Token 锁色 + 静态/渲染双审计 + OOXML 矢量打包"
+          ]
+        }
+      ]
+    },
+    {
+      "part_title": "02 · 融合：SciencePlots 配色体系与配图强约束",
+      "pages": [
+        {
+          "page_no": 4,
+          "title": "SciencePlots 色轮 × 配图像素审计：彻底消除贴图撞色割裂感",
+          "takeaway": "所有图表与 AI 配图共享同一份 Design Token，并经 CIE Lab 色差与边缘融色门禁放行。",
+          "layout_archetype": "asymmetric-2col",
+          "visual_asset": "scienceplots-chart",
+          "key_points": [
+            "融合 SciencePlots 13 套科学色轮（Paul Tol 色盲友好）与 6 套演示主题",
+            "Matplotlib 图表背景精确对齐 card_bg，自动去顶右边框与默认蓝橙",
+            "AI 生图前置注入锁色 Prompt 合同，后置执行 ΔE 和谐度与明暗极性审计"
+          ]
+        },
+        {
+          "page_no": 5,
+          "title": "Bento Grid 坐标食谱 + OOXML svgBlip：兼得高颜值与 PPT 原生可编辑",
+          "takeaway": "绕开 PowerPoint SVG 四大兼容黑洞，一键生成可“转换为形状”的 16:9 PPTX。",
+          "layout_archetype": "mixed-bento",
+          "visual_asset": "svg-diagram",
+          "key_points": [
+            "6 套 1280×720 精确坐标食谱，强制 20px 留白与中文字宽折行预算",
+            "禁用 foreignObject / CSS 变量 / 高斯模糊滤镜，静态审计 0 容忍拦截",
+            "PPTX 双层嵌入：Office 2016+ 原生 svgBlip 矢量 + 2x PNG 兼容回退"
+          ]
+        }
+      ]
+    }
+  ],
+  "end_page": {
+    "page_no": 6,
+    "title": "即刻开跑：一套仓库，全场景复用",
+    "takeaway": "只需给出主题与目标受众，PPT Agent 自动完成从调研到可编辑 PPTX 的全闭环交付。"
+  }
+}

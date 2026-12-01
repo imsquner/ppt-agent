@@ -1,0 +1,572 @@
+{
+  "theme": "tech-dark",
+  "browser": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "scale_factor": 1.5,
+  "overall": "PASS",
+  "slide_count": 6,
+  "asset_count": 2,
+  "slides": [
+    {
+      "image": "C:\\Users\\高子明\\.gemini\\antigravity\\scratch\\ppt-agent\\examples\\closed_loop_demo\\rendered\\slide_01.png",
+      "theme": "tech-dark",
+      "mode": "dark",
+      "expected_bg": "#0B1020",
+      "harmony_score": 100.0,
+      "weighted_delta_e": 1.31,
+      "edge_delta_e": 0.0,
+      "polarity_clash_ratio": 0.0,
+      "status": "PASS",
+      "issues": [],
+      "dominant_colors": [
+        {
+          "hex": "#131B2E",
+          "weight": 0.4384,
+          "nearest_token": "token:card_bg",
+          "delta_e": 0.0,
+          "luminance": 26.8
+        },
+        {
+          "hex": "#0C1223",
+          "weight": 0.1961,
+          "nearest_token": "token:canvas_bg",
+          "delta_e": 1.37,
+          "luminance": 18.1
+        },
+        {
+          "hex": "#162034",
+          "weight": 0.1785,
+          "nearest_token": "token:card_bg",
+          "delta_e": 2.49,
+          "luminance": 31.3
+        },
+        {
+          "hex": "#3A5263",
+          "weight": 0.0942,
+          "nearest_token": "tint:text_secondary@0.35",
+          "delta_e": 5.52,
+          "luminance": 76.8
+        },
+        {
+          "hex": "#131B2F",
+          "weight": 0.0326,
+          "nearest_token": "token:card_bg",
+          "delta_e": 0.75,
+          "luminance": 26.9
+        },
+        {
+          "hex": "#111B2D",
+          "weight": 0.0276,
+          "nearest_token": "token:card_bg",
+          "delta_e": 1.1,
+          "luminance": 26.1
+        },
+        {
+          "hex": "#131B2D",
+          "weight": 0.0244,
+          "nearest_token": "token:card_bg",
+          "delta_e": 0.75,
+          "luminance": 26.7
+        },
+        {
+          "hex": "#151B2E",
+          "weight": 0.0083,
+          "nearest_token": "token:card_bg",
+          "delta_e": 0.71,
+          "luminance": 27.4
+        }
+      ]
+    },
+    {
+      "image": "C:\\Users\\高子明\\.gemini\\antigravity\\scratch\\ppt-agent\\examples\\closed_loop_demo\\rendered\\slide_02.png",
+      "theme": "tech-dark",
+      "mode": "dark",
+      "expected_bg": "#0B1020",
+      "harmony_score": 100.0,
+      "weighted_delta_e": 0.86,
+      "edge_delta_e": 0.0,
+      "polarity_clash_ratio": 0.0,
+      "status": "PASS",
+      "issues": [],
+      "dominant_colors": [
+        {
+          "hex": "#131B2E",
+          "weight": 0.2453,
+          "nearest_token": "token:card_bg",
+          "delta_e": 0.0,
+          "luminance": 26.8
+        },
+        {
+          "hex": "#0B1020",
+          "weight": 0.2317,
+          "nearest_token": "token:canvas_bg",
+          "delta_e": 0.0,
+          "luminance": 16.3
+        },
+        {
+          "hex": "#172C43",
+          "weight": 0.2025,
+          "nearest_token": "token:card_highlight_bg",
+          "delta_e": 0.55,
+          "luminance": 40.3
+        },
+        {
+          "hex": "#1B253F",
+          "weight": 0.1574,
+          "nearest_token": "token:card_alt_bg",
+          "delta_e": 0.73,
+          "luminance": 37.0
+        },
+        {
+          "hex": "#4E5E71",
+          "weight": 0.0819,
+          "nearest_token": "tint:text_secondary@0.35",
+          "delta_e": 5.19,
+          "luminance": 91.4
+        },
+        {
+          "hex": "#15243A",
+          "weight": 0.0368,
+          "nearest_token": "token:card_highlight_bg",
+          "delta_e": 3.6,
+          "luminance": 34.0
+        },
+        {
+          "hex": "#10172A",
+          "weight": 0.0276,
+          "nearest_token": "token:card_bg",
+          "delta_e": 2.0,
+          "luminance": 23.1
+        },
+        {
+          "hex": "#090E1D",
+          "weight": 0.0167,
+          "nearest_token": "token:canvas_bg",
+          "delta_e": 1.47,
+          "luminance": 14.2
+        }
+      ]
+    },
+    {
+      "image": "C:\\Users\\高子明\\.gemini\\antigravity\\scratch\\ppt-agent\\examples\\closed_loop_demo\\rendered\\slide_03.png",
+      "theme": "tech-dark",
+      "mode": "dark",
+      "expected_bg": "#0B1020",
+      "harmony_score": 100.0,
+      "weighted_delta_e": 0.72,
+      "edge_delta_e": 0.0,
+      "polarity_clash_ratio": 0.0,
+      "status": "PASS",
+      "issues": [],
+      "dominant_colors": [
+        {
+          "hex": "#131B2E",
+          "weight": 0.3196,
+          "nearest_token": "token:card_bg",
+          "delta_e": 0.0,
+          "luminance": 26.8
+        },
+        {
+          "hex": "#0B1020",
+          "weight": 0.2479,
+          "nearest_token": "token:canvas_bg",
+          "delta_e": 0.0,
+          "luminance": 16.3
+        },
+        {
+          "hex": "#1A243D",
+          "weight": 0.2031,
+          "nearest_token": "token:card_alt_bg",
+          "delta_e": 1.44,
+          "luminance": 35.9
+        },
+        {
+          "hex": "#455466",
+          "weight": 0.0907,
+          "nearest_token": "tint:text_secondary@0.35",
+          "delta_e": 2.58,
+          "luminance": 81.6
+        },
+        {
+          "hex": "#141D31",
+          "weight": 0.0599,
+          "nearest_token": "token:card_bg",
+          "delta_e": 1.17,
+          "luminance": 28.6
+        },
+        {
+          "hex": "#101729",
+          "weight": 0.0494,
+          "nearest_token": "token:card_bg",
+          "delta_e": 2.06,
+          "luminance": 23.0
+        },
+        {
+          "hex": "#0A0E1E",
+          "weight": 0.0256,
+          "nearest_token": "token:canvas_bg",
+          "delta_e": 0.86,
+          "luminance": 14.6
+        },
+        {
+          "hex": "#121C2F",
+          "weight": 0.0039,
+          "nearest_token": "token:card_bg",
+          "delta_e": 0.78,
+          "luminance": 27.2
+        }
+      ]
+    },
+    {
+      "image": "C:\\Users\\高子明\\.gemini\\antigravity\\scratch\\ppt-agent\\examples\\closed_loop_demo\\rendered\\slide_04.png",
+      "theme": "tech-dark",
+      "mode": "dark",
+      "expected_bg": "#0B1020",
+      "harmony_score": 100.0,
+      "weighted_delta_e": 1.9,
+      "edge_delta_e": 0.0,
+      "polarity_clash_ratio": 0.0,
+      "status": "PASS",
+      "issues": [],
+      "dominant_colors": [
+        {
+          "hex": "#131B2E",
+          "weight": 0.3265,
+          "nearest_token": "token:card_bg",
+          "delta_e": 0.0,
+          "luminance": 26.8
+        },
+        {
+          "hex": "#090E1E",
+          "weight": 0.2246,
+          "nearest_token": "token:canvas_bg",
+          "delta_e": 0.87,
+          "luminance": 14.3
+        },
+        {
+          "hex": "#1F2E44",
+          "weight": 0.1759,
+          "nearest_token": "token:card_highlight_bg",
+          "delta_e": 2.59,
+          "luminance": 44.0
+        },
+        {
+          "hex": "#648291",
+          "weight": 0.1393,
+          "nearest_token": "tint:text_secondary@0.65",
+          "delta_e": 7.5,
+          "luminance": 122.7
+        },
+        {
+          "hex": "#151D30",
+          "weight": 0.0694,
+          "nearest_token": "token:card_bg",
+          "delta_e": 0.99,
+          "luminance": 28.8
+        },
+        {
+          "hex": "#0D1223",
+          "weight": 0.039,
+          "nearest_token": "token:canvas_bg",
+          "delta_e": 1.41,
+          "luminance": 18.4
+        },
+        {
+          "hex": "#091327",
+          "weight": 0.0182,
+          "nearest_token": "token:canvas_bg",
+          "delta_e": 3.81,
+          "luminance": 18.3
+        },
+        {
+          "hex": "#0F1D30",
+          "weight": 0.0071,
+          "nearest_token": "token:card_bg",
+          "delta_e": 2.05,
+          "luminance": 27.0
+        }
+      ]
+    },
+    {
+      "image": "C:\\Users\\高子明\\.gemini\\antigravity\\scratch\\ppt-agent\\examples\\closed_loop_demo\\rendered\\slide_05.png",
+      "theme": "tech-dark",
+      "mode": "dark",
+      "expected_bg": "#0B1020",
+      "harmony_score": 100.0,
+      "weighted_delta_e": 1.1,
+      "edge_delta_e": 0.0,
+      "polarity_clash_ratio": 0.0,
+      "status": "PASS",
+      "issues": [],
+      "dominant_colors": [
+        {
+          "hex": "#1A2640",
+          "weight": 0.3026,
+          "nearest_token": "token:card_alt_bg",
+          "delta_e": 0.97,
+          "luminance": 37.4
+        },
+        {
+          "hex": "#131B2E",
+          "weight": 0.2438,
+          "nearest_token": "token:card_bg",
+          "delta_e": 0.0,
+          "luminance": 26.8
+        },
+        {
+          "hex": "#0B1020",
+          "weight": 0.2328,
+          "nearest_token": "token:canvas_bg",
+          "delta_e": 0.0,
+          "luminance": 16.3
+        },
+        {
+          "hex": "#35465B",
+          "weight": 0.0981,
+          "nearest_token": "tint:text_primary@0.15",
+          "delta_e": 5.68,
+          "luminance": 67.3
+        },
+        {
+          "hex": "#0F1628",
+          "weight": 0.0415,
+          "nearest_token": "token:card_bg",
+          "delta_e": 2.53,
+          "luminance": 22.0
+        },
+        {
+          "hex": "#171F34",
+          "weight": 0.041,
+          "nearest_token": "token:card_bg",
+          "delta_e": 2.39,
+          "luminance": 31.0
+        },
+        {
+          "hex": "#090E1E",
+          "weight": 0.0353,
+          "nearest_token": "token:canvas_bg",
+          "delta_e": 0.87,
+          "luminance": 14.3
+        },
+        {
+          "hex": "#0F1D2F",
+          "weight": 0.0048,
+          "nearest_token": "token:card_bg",
+          "delta_e": 2.35,
+          "luminance": 26.9
+        }
+      ]
+    },
+    {
+      "image": "C:\\Users\\高子明\\.gemini\\antigravity\\scratch\\ppt-agent\\examples\\closed_loop_demo\\rendered\\slide_06.png",
+      "theme": "tech-dark",
+      "mode": "dark",
+      "expected_bg": "#0B1020",
+      "harmony_score": 100.0,
+      "weighted_delta_e": 0.63,
+      "edge_delta_e": 0.0,
+      "polarity_clash_ratio": 0.0,
+      "status": "PASS",
+      "issues": [],
+      "dominant_colors": [
+        {
+          "hex": "#131B2E",
+          "weight": 0.3853,
+          "nearest_token": "token:card_bg",
+          "delta_e": 0.0,
+          "luminance": 26.8
+        },
+        {
+          "hex": "#0A0E1E",
+          "weight": 0.2725,
+          "nearest_token": "token:canvas_bg",
+          "delta_e": 0.86,
+          "luminance": 14.6
+        },
+        {
+          "hex": "#131B2F",
+          "weight": 0.105,
+          "nearest_token": "token:card_bg",
+          "delta_e": 0.75,
+          "luminance": 26.9
+        },
+        {
+          "hex": "#333F50",
+          "weight": 0.1007,
+          "nearest_token": "tint:text_primary@0.15",
+          "delta_e": 1.86,
+          "luminance": 61.3
+        },
+        {
+          "hex": "#0C1223",
+          "weight": 0.054,
+          "nearest_token": "token:canvas_bg",
+          "delta_e": 1.37,
+          "luminance": 18.1
+        },
+        {
+          "hex": "#111B2E",
+          "weight": 0.0478,
+          "nearest_token": "token:card_bg",
+          "delta_e": 0.67,
+          "luminance": 26.2
+        },
+        {
+          "hex": "#131B2D",
+          "weight": 0.0296,
+          "nearest_token": "token:card_bg",
+          "delta_e": 0.75,
+          "luminance": 26.7
+        },
+        {
+          "hex": "#151B2D",
+          "weight": 0.0052,
+          "nearest_token": "token:card_bg",
+          "delta_e": 0.95,
+          "luminance": 27.3
+        }
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "image": "C:\\Users\\高子明\\.gemini\\antigravity\\scratch\\ppt-agent\\examples\\closed_loop_demo\\assets\\chart_palette_comparison.png",
+      "theme": "tech-dark",
+      "mode": "dark",
+      "expected_bg": "#131B2E",
+      "harmony_score": 100.0,
+      "weighted_delta_e": 3.75,
+      "edge_delta_e": 0.0,
+      "polarity_clash_ratio": 0.0,
+      "status": "PASS",
+      "issues": [],
+      "dominant_colors": [
+        {
+          "hex": "#131B2E",
+          "weight": 0.5224,
+          "nearest_token": "token:card_bg",
+          "delta_e": 0.0,
+          "luminance": 26.8
+        },
+        {
+          "hex": "#4DA4CD",
+          "weight": 0.2128,
+          "nearest_token": "token:border_accent",
+          "delta_e": 11.18,
+          "luminance": 142.7
+        },
+        {
+          "hex": "#6C5048",
+          "weight": 0.1222,
+          "nearest_token": "tint:accent_secondary@0.35",
+          "delta_e": 9.93,
+          "luminance": 87.5
+        },
+        {
+          "hex": "#11182B",
+          "weight": 0.053,
+          "nearest_token": "token:card_bg",
+          "delta_e": 1.5,
+          "luminance": 24.1
+        },
+        {
+          "hex": "#131B2F",
+          "weight": 0.0466,
+          "nearest_token": "token:card_bg",
+          "delta_e": 0.75,
+          "luminance": 26.9
+        },
+        {
+          "hex": "#161B2D",
+          "weight": 0.0298,
+          "nearest_token": "token:card_bg",
+          "delta_e": 1.22,
+          "luminance": 27.6
+        },
+        {
+          "hex": "#131B2D",
+          "weight": 0.0118,
+          "nearest_token": "token:card_bg",
+          "delta_e": 0.75,
+          "luminance": 26.7
+        },
+        {
+          "hex": "#111B2F",
+          "weight": 0.0014,
+          "nearest_token": "token:card_bg",
+          "delta_e": 0.91,
+          "luminance": 26.3
+        }
+      ]
+    },
+    {
+      "image": "C:\\Users\\高子明\\.gemini\\antigravity\\scratch\\ppt-agent\\examples\\closed_loop_demo\\assets\\hero_bento_core.png",
+      "theme": "tech-dark",
+      "mode": "dark",
+      "expected_bg": "#131B2E",
+      "harmony_score": 100.0,
+      "weighted_delta_e": 2.37,
+      "edge_delta_e": 0.03,
+      "polarity_clash_ratio": 0.0,
+      "status": "PASS",
+      "issues": [],
+      "dominant_colors": [
+        {
+          "hex": "#131B2E",
+          "weight": 0.4889,
+          "nearest_token": "token:card_bg",
+          "delta_e": 0.0,
+          "luminance": 26.8
+        },
+        {
+          "hex": "#162336",
+          "weight": 0.2311,
+          "nearest_token": "token:card_bg",
+          "delta_e": 4.04,
+          "luminance": 33.3
+        },
+        {
+          "hex": "#213041",
+          "weight": 0.1763,
+          "nearest_token": "tint:text_secondary@0.15",
+          "delta_e": 2.93,
+          "luminance": 45.5
+        },
+        {
+          "hex": "#3B626B",
+          "weight": 0.0697,
+          "nearest_token": "tint:accent_tertiary@0.35",
+          "delta_e": 12.65,
+          "luminance": 87.4
+        },
+        {
+          "hex": "#121B30",
+          "weight": 0.0134,
+          "nearest_token": "token:card_bg",
+          "delta_e": 1.47,
+          "luminance": 26.7
+        },
+        {
+          "hex": "#131B2D",
+          "weight": 0.0126,
+          "nearest_token": "token:card_bg",
+          "delta_e": 0.75,
+          "luminance": 26.7
+        },
+        {
+          "hex": "#131B2F",
+          "weight": 0.0078,
+          "nearest_token": "token:card_bg",
+          "delta_e": 0.75,
+          "luminance": 26.9
+        },
+        {
+          "hex": "#12192C",
+          "weight": 0.0003,
+          "nearest_token": "token:card_bg",
+          "delta_e": 1.01,
+          "luminance": 25.1
+        }
+      ]
+    }
+  ]
+}

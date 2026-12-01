@@ -1,0 +1,157 @@
+---
+name: ppt-agent
+description: >-
+  Plan, research, storyboard, design, audit, and package publication-grade 16:9
+  presentations using a 5-stage expert workflow (briefing, pyramid sticky-note
+  outline, per-page research, wireframe storyboard, Bento Grid SVG/HTML design),
+  fused with SciencePlots & Nature color palettes, palette-locked image/chart
+  generation, headless visual QA, and editable PPTX export. Use when the user
+  asks to create, design, or overhaul a PPT, presentation deck, slide deck,
+  defense/keynote slides, or visual report.
+---
+
+# PPT Agent — 五阶段专家演示文稿生产流水线
+
+将顶级咨询与设计团队的 **需求调研 → 便利贴大纲 → 资料检索 → 线框策划稿 → Bento Grid 设计稿 + 闭环质检** 固化为确定性工程流程，并融合 **SciencePlots / Nature 色盲友好配色体系** 与 **图片配色一致性硬约束**。
+
+> **核心原则**：先定逻辑，再定版式，最后定视觉；所有图表、SVG 插图与 AI 配图必须严格锁定在当前主题的 Design Token 色板内，禁止白底贴图或撞色混搭。
+
+---
+
+## 工作流总览（5 阶段 + 质检门禁）
+
+```text
+Stage 1: 需求调研 (Briefing)         ──▶ 01_brief.md
+Stage 2: 便利贴大纲 (Pyramid Outline) ──▶ 02_outline.json  [用户确认/可调序]
+Stage 3: 逐页资料检索 (Fact Grounding) ──▶ 03_research_notes.md
+Stage 4: 线框策划稿 (Wireframe Draft)  ──▶ 04_storyboard_wireframe.html [解耦内容与样式]
+Stage 5: 主题锁色 + 视觉设计 + 闭环质检 ──▶ 05_design_tokens.json
+                                          assets/* (配色锁定图表与配图)
+                                          slides/slide_01..N.svg (PPT兼容原生SVG)
+                                          rendered/slide_01..N.png (无头渲染自检)
+                                          qa_report.json (静态+色板和谐度审计)
+                                          preview.html + <deck>.pptx (原生矢量可编辑)
+```
+
+---
+
+## Stage 1：需求调研（禁止跳过直接“一键生成”）
+
+1. 若主题涉及最新技术、公司、数据或行业事实，先执行快速联网检索摸底，避免凭空构想过时结论。
+2. 若用户未给出完整约束，**仅追问会实质影响结构的 3–5 个关键问题**（目标受众、演示目的/核心结论、建议页数、主题风格、交付侧重“PPT 可编辑”或“HTML 直接路演”）。若用户已给全或明确要求全自动跑通，则公开声明默认假设并继续。
+3. 选定 1 套主题预设（见 `references/design-tokens.md`）：
+   - `tech-dark`（科技暗黑 · Paul Tol Vibrant）
+   - `apple-minimal`（苹果极简 · Paul Tol Bright）
+   - `mckinsey-consulting`（麦肯锡咨询 · Paul Tol High-Contrast）
+   - `academic-nature`（学术汇报 · Nature × SciencePlots）
+   - `nmi-pastel`（顶刊柔彩 · NMI × Paul Tol Light）
+   - `warm-editorial`（人文暖调 · Paul Tol Muted）
+4. 输出 `01_brief.md`，并用脚本导出当前主题的锁定色板：
+   ```bash
+   python scripts/palette_engine.py export --theme <theme-id> --out 05_design_tokens.json
+   ```
+
+---
+
+## Stage 2：金字塔便利贴大纲
+
+遵循 **金字塔原理**（结论先行、以上统下、归类分组、逻辑递进）构建大纲，每一页是一张可独立增删调序的“数字便利贴”。
+
+输出 `02_outline.json`（严格结构）：
+```json
+{
+  "deck_title": "主标题",
+  "theme": "tech-dark",
+  "cover": { "title": "主标题", "sub_title": "副标题", "meta": "汇报人 / 日期" },
+  "table_of_contents": { "title": "目录", "items": ["第一部分", "第二部分"] },
+  "parts": [
+    {
+      "part_title": "第一部分：章节标题",
+      "pages": [
+        {
+          "page_no": 3,
+          "title": "结论式页面标题（一句话讲清核心观点）",
+          "takeaway": "本页唯一核心结论",
+          "layout_archetype": "asymmetric-2col | top-hero-grid | 3col | mixed-bento | single-focus",
+          "visual_asset": "none | scienceplots-chart | ai-illustration | svg-diagram",
+          "key_points": ["要点1", "要点2"]
+        }
+      ]
+    }
+  ],
+  "end_page": { "title": "总结与行动呼吁", "takeaway": "收尾金句" }
+}
+```
+在交互式任务中，此处先向用户呈现便利贴清单确认结构后再进入资料检索与设计。
+
+---
+
+## Stage 3：逐页资料检索（Fact Grounding）
+
+1. 针对大纲中的每一页，检索真实数据、架构事实、版本与基准指标；大纲页数 ≥ 6 页时可按章节并行派发 `research` 子代理汇总。
+2. 写入 `03_research_notes.md`，**严格区分**：已验证外部事实、用户提供数据、示意性概念框架；禁止编造实验数值、市场份额或虚假引用。
+
+---
+
+## Stage 4：黑白线框策划稿（信息架构与视觉解耦）
+
+进入视觉设计前，先生成低保真黑白灰线框稿 `04_storyboard_wireframe.html`（或结构化页面策划表），锁定：
+- 每页的 **Bento Grid 网格划分**（见 `references/bento-grid-guide.md`）；
+- 每张卡片的**精确文案与字数上限**（杜绝文字溢出）；
+- 每张图表/配图在页面中的精确坐标槽位（`x, y, w, h`）与宽高比。
+
+---
+
+## Stage 5：配色锁定视觉生产 + 闭环质检 + 交付
+
+### 5.1 生成配色锁定的图表与配图（硬性规定）
+
+在写页面 SVG 前，先生产该页所需的视觉资产（详规见 `references/image-palette-rules.md`）：
+
+1. **数据图表（优先）**：用 `scripts/generate_chart.py` 基于当前主题的 SciencePlots 色板生成高分辨率图表，画布背景强制锁定为 `card_bg`（或透明），字体与坐标轴锁定为 `text_secondary`，严禁使用 matplotlib 默认蓝橙配色。
+2. **AI 配图 / 概念插画**：先运行以下命令拿到严格配色指令，再交给图像生成工具：
+   ```bash
+   python scripts/palette_engine.py image-brief --theme <theme-id> --subject "<画面主题>" --aspect 16:9
+   ```
+   - 画面背景色必须与所在 Bento 卡片的 `seamless_bg_hex` 无缝融为一体；
+   - 画面中**严禁生成文字或伪造数字**，文字一律交由外层原生 SVG `<text>` 渲染以保证中文清晰与可编辑性。
+3. **配图色板合规自检**：每张生成或引入的图片必须通过色板和谐度检查：
+   ```bash
+   python scripts/palette_engine.py audit-image --theme <theme-id> --image assets/hero.png
+   ```
+   若和谐度评分 `< 70` 或出现严重偏色（如暗黑主题出现大片纯白底），必须重生成或做背景融合/重新着色，**不得直接贴图**。
+
+### 5.2 生成 PPT 兼容的 1280×720 原生 SVG
+
+严格遵循 `references/bento-grid-guide.md` 与 `references/svg-ppt-compat.md`：
+- 画布固定 `viewBox="0 0 1280 720"`，卡片间距 `>= 20px`，页面四周留白 `>= 48px`。
+- **PPT 兼容红线**：禁止 `<foreignObject>`、禁止 CSS 变量 `var(--*)`、禁止 `backdrop-filter` / 复杂 `<filter>`；所有样式写内联属性，所有长文本用 `<text>` + `<tspan>` 手动按宽度分行。
+- 所有颜色 Hex 必须来自 `05_design_tokens.json`（含 `tokens` 与 `chart_cycle`）。
+- 嵌入外部 PNG 配图时使用 base64 data URI（保证单页 SVG 独立拖拽进 PowerPoint/WPS 不丢图）并配合圆角 `<clipPath>`。
+
+### 5.3 自动质检闭环（未通过禁止交付）
+
+依次执行以下 4 条命令，**全部通过且人工/视觉复查无遮挡溢出后才交付**：
+
+```bash
+# 1. 静态红线 + 文本防溢出 + 色板一致性审计
+python scripts/audit_svg.py --slides slides/ --theme <theme-id> --out qa_static.json
+
+# 2. 无头浏览器渲染 1920x1080 PNG + 全页与配图色板和谐度审计
+python scripts/render_and_qa.py --slides slides/ --assets assets/ --theme <theme-id> --out-dir rendered/ --report qa_report.json
+
+# 3. 视觉逐页检查：使用 read_file 逐张查看 rendered/slide_*.png，修复任何截断、重叠、对齐或观感瑕疵
+
+# 4. 打包可编辑 PPTX（原生 OOXML svgBlip + 2x PNG 回退）与交互式 HTML 预览
+python scripts/build_pptx.py --slides slides/ --rendered rendered/ --out deck.pptx
+python scripts/build_preview.py --slides slides/ --tokens 05_design_tokens.json --wireframe 04_storyboard_wireframe.html --out preview.html
+```
+
+---
+
+## 参考文档（按需加载）
+
+- 6 套主题 Design Token 与 SciencePlots 融合规范：[references/design-tokens.md](references/design-tokens.md)
+- Bento Grid 1280×720 坐标食谱与信息密度控制：[references/bento-grid-guide.md](references/bento-grid-guide.md)
+- PowerPoint/WPS 兼容 SVG 白名单与中文折行估算：[references/svg-ppt-compat.md](references/svg-ppt-compat.md)
+- 配图/图表严格配色锁定与和谐度审计规范：[references/image-palette-rules.md](references/image-palette-rules.md)

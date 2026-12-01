@@ -1,0 +1,28 @@
+{
+  "type": "grouped_bar",
+  "title": "四维工程交付能力机制覆盖评分（内部架构基准）",
+  "ylabel": "能力评分 (0 - 100)",
+  "figsize": [7.2, 4.1],
+  "ylim": [0, 112],
+  "annotate": true,
+  "value_fmt": "{:.0f}",
+  "legend_loc": "upper left",
+  "categories": ["事实与逻辑结构", "配图色板一致性", "排版防溢出稳健", "PPT 原生可编辑"],
+  "series": [
+    {
+      "label": "传统模板 AI PPT",
+      "values": [35, 40, 58, 85],
+      "color": "#6E809E"
+    },
+    {
+      "label": "纯生图 AI PPT",
+      "values": [45, 68, 62, 12],
+      "color": "#EE7733"
+    },
+    {
+      "label": "PPT Agent 闭环方案",
+      "values": [92, 96, 94, 95],
+      "color": "#33BBEE"
+    }
+  ]
+}
