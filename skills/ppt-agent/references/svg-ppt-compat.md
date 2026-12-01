@@ -23,7 +23,9 @@
 - 容器与裁剪：`<svg>`, `<g>`, `<defs>`, `<clipPath>`, `<linearGradient>`, `<radialGradient>`（简单 2–3 stop）
 - 几何形状：`<rect>`（带 `rx`/`ry` 圆角）, `<circle>`, `<ellipse>`, `<line>`, `<polyline>`, `<polygon>`, `<path>`
 - 文本：`<text>` 与 `<tspan>`（严禁依赖自动换行，必须手动折行）
-- 媒体：`<image href="data:image/png;base64,..." preserveAspectRatio="xMidYMid slice|meet" />`（配合圆角 `<clipPath>`）
+- 媒体：`<image xlink:href="data:image/png;base64,..." href="data:image/png;base64,..." preserveAspectRatio="xMidYMid slice|meet" />`（根 `<svg>` 必须声明 `xmlns:xlink="http://www.w3.org/1999/xlink"`）
+
+> **WPS 365 / Office SVG 1.1 实测避坑**：WPS 与部分 Office 版本的 SVG 解析器不支持 SVG 2.0 裸 `href` 或在 `svgBlip` 内解析嵌入位图，容易导致图片框显示空白。为此：`audit_svg.py` 强制要求 `<image>` 同时写 `xlink:href`；且 `build_pptx.py` 打包 `.pptx` 时会自动把所有 `<image data:image/...>` 抽离为**独立原生 PowerPoint 图片对象**精确叠加在对应坐标上，既 100% 消除 WPS 空白框，又让图表/主图可在 PPT 中单独选中拖拽。
 
 ---
 

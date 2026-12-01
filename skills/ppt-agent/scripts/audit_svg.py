@@ -92,6 +92,12 @@ def audit_single_svg(
                     if msg not in seen_errs:
                         seen_errs.add(msg)
                         errors.append(msg)
+        if tag == "image":
+            has_xlink = any(ak.endswith("}href") for ak in elem.attrib)
+            if not has_xlink:
+                errors.append(
+                    "[svg11-image-href] <image> must include xlink:href (xmlns:xlink) for WPS/Office SVG 1.1 compatibility."
+                )
         for ak, av in elem.attrib.items():
             aname = ak.split("}")[-1]
             for code, pat, hint in FORBIDDEN_ATTR_PATTERNS:

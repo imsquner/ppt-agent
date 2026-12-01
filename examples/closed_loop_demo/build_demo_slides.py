@@ -134,7 +134,7 @@ def img_to_data_uri(path: Path) -> str:
 
 def svg_wrap(body: str) -> str:
     return (
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">\n'
+        f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1280 720" width="1280" height="720">\n'
         f'  <rect x="0" y="0" width="1280" height="720" fill="{TOK["canvas_bg"]}"/>\n'
         f'{body}\n'
         f'</svg>\n'
@@ -222,7 +222,7 @@ def build_slide_01(hero_uri: str) -> str:
 
   <!-- Right Palette-Locked Hero Visual -->
   <rect x="720" y="96" width="472" height="472" rx="22" fill="{TOK['card_bg']}" stroke="{TOK['border']}" stroke-width="1.2"/>
-  <image href="{hero_uri}" x="720" y="96" width="472" height="472" preserveAspectRatio="xMidYMid slice" clip-path="url(#heroClip)"/>
+  <image xlink:href="{hero_uri}" href="{hero_uri}" x="720" y="96" width="472" height="472" preserveAspectRatio="xMidYMid slice" clip-path="url(#heroClip)"/>
   <rect x="720" y="96" width="472" height="472" rx="22" fill="none" stroke="{TOK['border']}" stroke-width="1.5"/>
   <text x="956" y="604" text-anchor="middle" font-family="{FONT_MONO}" font-size="11" fill="{TOK['text_muted']}">PALETTE-LOCKED HERO VISUAL · SEAMLESS #131B2E</text>"""
     return svg_wrap(body)
@@ -378,7 +378,7 @@ def build_slide_04(chart_uri: str) -> str:
   <rect x="48" y="120" width="764" height="548" rx="16" fill="{TOK['card_bg']}" stroke="{TOK['border']}" stroke-width="1.2"/>
   <text x="72" y="156" font-family="{FONT_SANS}" font-size="18" font-weight="700" fill="{TOK['text_primary']}">SciencePlots 锁色实测图（背景零色差融合 #131B2E）</text>
   {pill(646, 134, 142, 28, "审计分 100/100", "#113A3B", TOK['accent_tertiary'], TOK['accent_tertiary'])}
-  <image href="{chart_uri}" x="72" y="182" width="716" height="418" preserveAspectRatio="xMidYMid meet" clip-path="url(#chartClip)"/>
+  <image xlink:href="{chart_uri}" href="{chart_uri}" x="72" y="182" width="716" height="418" preserveAspectRatio="xMidYMid meet" clip-path="url(#chartClip)"/>
   <text x="72" y="638" font-family="{FONT_SANS}" font-size="12" fill="{TOK['text_muted']}">注：该柱状图由 scripts/generate_chart.py 自动渲染，直接读取 tech-dark 主题 card_bg 与 Paul Tol Vibrant 色轮。</text>
 
   <!-- Right Top Card: SciencePlots Fusion -->
