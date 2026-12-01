@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Static SVG linter for PowerPoint/WPS compatibility, text overflow, theme color lock,
-formal math hygiene, zero meta-leakage, and cross-slide top navigation consistency (v1.2).
+formal math hygiene, zero meta-leakage, inline keyword highlight density, and two-level
+top navigation consistency.
 
 Usage:
     python audit_svg.py --slides slides/ --theme tech-dark --out qa_static.json
-    python audit_svg.py --slides slides/ --theme academic-nature --strict-audience --out qa_static.json
+    python audit_svg.py --slides slides/ --theme contest-blue --strict-audience --out qa_static.json
 """
 
 from __future__ import annotations
@@ -95,6 +96,75 @@ def parse_float(val: str | None, default: float = 0.0) -> float:
     return float(m.group(1)) if m else default
 
 
+def _extract_visual_lines(elem: ET.Element) -> tuple[list[dict[str, Any]], int]:
+    """Reconstruct visual lines for <text> including nested/sibling inline <tspan> runs.
+    Returns (lines, highlight_span_count) where each line has text, x, y, width, max_fs."""
+    base_x = parse_float(elem.attrib.get("x"), 0.0)
+    base_y = parse_float(elem.attrib.get("y"), 0.0)
+    base_fs = parse_float(elem.attrib.get("font-size"), 14.0)
+    base_fill = (elem.attrib.get("fill") or "").strip().lower()
+
+    lines: list[dict[str, Any]] = []
+    cur_y = base_y
+    highlight_count = 0
+
+    def ensure_line(lx: float, ly: float, fs: float) -> dict[str, Any]:
+        if not lines:
+            lines.append({"text": "", "x": lx, "y": ly, "width": 0.0, "max_fs": fs})
+        return lines[-1]
+
+    def append_frag(raw_txt: str | None, lx: float, ly: float, fs: float, fill: str, is_highlighted: bool) -> None:
+        nonlocal highlight_count
+        if not raw_txt:
+            return
+        cleaned = re.sub(r"[\r\n]+\s*", "", raw_txt) if ("\n" in raw_txt or "\r" in raw_txt) else raw_txt
+        if not cleaned.strip():
+            if cleaned == " " and lines and lines[-1]["text"]:
+                lines[-1]["text"] += " "
+                lines[-1]["width"] += estimate_text_width(" ", fs)
+            return
+        ln = ensure_line(lx, ly, fs)
+        ln["text"] += cleaned
+        ln["width"] += estimate_text_width(cleaned, fs)
+        ln["max_fs"] = max(ln["max_fs"], fs)
+        if is_highlighted:
+            highlight_count += 1
+
+    def walk(node: ET.Element, parent_x: float, parent_fs: float, parent_fill: str, is_root: bool = False) -> None:
+        nonlocal cur_y
+        if is_root:
+            nx, nfs, nfill = parent_x, parent_fs, parent_fill
+            is_hi = False
+        else:
+            nx = parse_float(node.attrib.get("x"), parent_x)
+            dy = parse_float(node.attrib.get("dy"), 0.0)
+            if "y" in node.attrib:
+                cur_y = parse_float(node.attrib.get("y"), cur_y)
+            elif dy != 0.0:
+                cur_y += dy
+            nfs = parse_float(node.attrib.get("font-size"), parent_fs)
+            explicit_fill = (node.attrib.get("fill") or "").strip().lower()
+            nfill = explicit_fill or parent_fill
+            is_hi = bool(explicit_fill and base_fill and explicit_fill != base_fill)
+            starts_new = (
+                ("dy" in node.attrib and dy != 0.0)
+                or ("y" in node.attrib)
+                or ("x" in node.attrib and "dy" in node.attrib and len(lines) > 0)
+            )
+            if starts_new:
+                lines.append({"text": "", "x": nx, "y": cur_y, "width": 0.0, "max_fs": nfs})
+
+        append_frag(node.text, nx, cur_y, nfs, nfill, is_hi)
+        for child in node:
+            ctag = child.tag.split("}")[-1]
+            if ctag == "tspan":
+                walk(child, nx, nfs, nfill, is_root=False)
+                append_frag(child.tail, nx, cur_y, nfs, nfill, False)
+
+    walk(elem, base_x, base_fs, base_fill, is_root=True)
+    return [ln for ln in lines if ln["text"].strip()], highlight_count
+
+
 def audit_single_svg(
     svg_path: Path,
     theme: dict[str, Any],
@@ -105,6 +175,11 @@ def audit_single_svg(
     errors: list[str] = []
     warnings: list[str] = []
     nav_items: list[str] = []
+    active_chapters: list[str] = []
+    nav_sub_items: list[str] = []
+    active_sub_items: list[str] = []
+    nav_sub_chapter: str = ""
+    nav_subtitle: str = ""
 
     # 1. Parse XML first
     try:
@@ -116,6 +191,11 @@ def audit_single_svg(
             "errors": [f"[xml-parse] Invalid XML: {exc}"],
             "warnings": [],
             "nav_items": [],
+            "active_chapters": [],
+            "nav_sub_items": [],
+            "active_sub_items": [],
+            "nav_sub_chapter": "",
+            "nav_subtitle": "",
         }
 
     # 2. Check forbidden tags, attributes, and <style> contents
@@ -171,39 +251,53 @@ def audit_single_svg(
         details = ", ".join(f"{k}(ΔE={v})" for k, v in sorted(off_palette.items()))
         warnings.append(f"[off-palette] Hex colors outside theme tokens: {details}")
 
-    # 5. Text boundary, meta-leakage, ASCII-math, and top-nav collection
+    # 5. Text boundary, meta-leakage, ASCII-math, highlight density, telemetry, and two-level nav collection
     meta_phrases = list(FORBIDDEN_META_PHRASES) + (STRICT_AUDIENCE_PHRASES if strict_audience else [])
+    total_chars = 0
+    body_font_sizes: list[float] = []
+    text_blocks = 0
     for elem in root.iter():
         tag = elem.tag.split("}")[-1]
         if tag != "text":
             continue
-        x = parse_float(elem.attrib.get("x"), 0.0)
-        y = parse_float(elem.attrib.get("y"), 0.0)
-        fs = parse_float(elem.attrib.get("font-size"), 14.0)
         anchor = (elem.attrib.get("text-anchor") or "start").strip()
         role = (elem.attrib.get("data-role") or "").strip().lower()
+        is_active = (elem.attrib.get("data-active") or "").strip().lower() == "true"
 
-        lines: list[tuple[str, float, float, float]] = []
-        if elem.text and elem.text.strip():
-            lines.append((elem.text.strip(), x, y, fs))
-        cur_y = y
-        for child in elem:
-            ctag = child.tag.split("}")[-1]
-            if ctag == "tspan":
-                cx = parse_float(child.attrib.get("x"), x)
-                dy = parse_float(child.attrib.get("dy"), 0.0)
-                cur_y = parse_float(child.attrib.get("y"), cur_y + dy)
-                cfs = parse_float(child.attrib.get("font-size"), fs)
-                txt = (child.text or "").strip()
-                if txt:
-                    lines.append((txt, cx, cur_y, cfs))
-                if child.tail and child.tail.strip():
-                    lines.append((child.tail.strip(), cx, cur_y, fs))
+        lines, highlight_spans = _extract_visual_lines(elem)
+        full_joined = "".join(ln["text"] for ln in lines).strip()
+        if full_joined:
+            text_blocks += 1
+            total_chars += len(full_joined)
+            if role not in ("nav-item", "nav-sub", "kpi"):
+                for ln in lines:
+                    body_font_sizes.append(round(ln["max_fs"], 1))
 
-        if role == "nav-item" and lines:
-            nav_items.append("".join(t for t, _, _, _ in lines).strip())
+        if role == "nav-item" and full_joined:
+            nav_items.append(full_joined)
+            if is_active:
+                active_chapters.append(full_joined)
+        elif role == "nav-sub" and full_joined:
+            nav_sub_items.append(full_joined)
+            if is_active:
+                active_sub_items.append(full_joined)
+            ch_attr = (elem.attrib.get("data-chapter") or "").strip()
+            if ch_attr and not nav_sub_chapter:
+                nav_sub_chapter = ch_attr
+        elif role == "nav-subtitle" and full_joined:
+            nav_subtitle = full_joined
 
-        for txt, lx, ly, lfs in lines:
+        if highlight_spans > 3 and role not in ("takeaway-banner", "nav-item", "nav-sub", "kpi"):
+            warnings.append(
+                f"[highlight-density] '{full_joined[:24]}' has {highlight_spans} colored inline highlights (recommend <= 3 per block)"
+            )
+
+        for ln in lines:
+            txt = ln["text"].strip()
+            lx = ln["x"]
+            ly = ln["y"]
+            est_w = ln["width"]
+
             for phrase in meta_phrases:
                 if phrase.lower() in txt.lower():
                     errors.append(
@@ -213,7 +307,6 @@ def audit_single_svg(
                 if pat.search(txt):
                     errors.append(f"[{code}] '{txt[:36]}' — {hint}")
 
-            est_w = estimate_text_width(txt, lfs)
             if anchor == "middle":
                 left, right = lx - est_w / 2.0, lx + est_w / 2.0
             elif anchor == "end":
@@ -230,6 +323,17 @@ def audit_single_svg(
                     f"[text-y-overflow] '{txt[:24]}' baseline y={ly:.0f} outside [12, 714]"
                 )
 
+    if len(active_chapters) > 1:
+        errors.append(f"[nav-active-chapter] Multiple active top chapters on one slide: {active_chapters}")
+    if len(active_sub_items) > 1:
+        errors.append(f"[nav-sub-active] Multiple active sub-tabs on one slide: {active_sub_items}")
+    if nav_sub_items and not active_sub_items:
+        warnings.append(f"[nav-sub-active] Slide declares nav-sub tabs {nav_sub_items} but none is marked data-active='true'")
+    if not nav_sub_chapter and active_chapters:
+        nav_sub_chapter = active_chapters[0]
+
+    sorted_fs = sorted(body_font_sizes)
+    median_fs = sorted_fs[len(sorted_fs) // 2] if sorted_fs else 0.0
     status = "FAIL" if errors else ("WARN" if warnings else "PASS")
     return {
         "file": svg_path.name,
@@ -237,11 +341,23 @@ def audit_single_svg(
         "errors": errors,
         "warnings": warnings,
         "nav_items": nav_items,
+        "active_chapters": active_chapters,
+        "nav_sub_items": nav_sub_items,
+        "active_sub_items": active_sub_items,
+        "nav_sub_chapter": nav_sub_chapter,
+        "nav_subtitle": nav_subtitle,
+        "telemetry": {
+            "char_count": total_chars,
+            "text_blocks": text_blocks,
+            "font_size_min_px": sorted_fs[0] if sorted_fs else 0.0,
+            "font_size_median_px": median_fs,
+            "font_size_max_px": sorted_fs[-1] if sorted_fs else 0.0,
+        },
     }
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Static SVG PPT-compat, math, nav-consistency & overflow auditor (v1.2)")
+    parser = argparse.ArgumentParser(description="Static SVG PPT-compat, math, two-level nav & overflow auditor")
     parser.add_argument("--slides", type=Path, required=True, help="Directory containing slide_*.svg")
     parser.add_argument("--theme", required=True)
     parser.add_argument("--strict-audience", action="store_true", help="Also block SciencePlots/Bento Grid meta-terms")
@@ -257,7 +373,7 @@ def main() -> None:
 
     results = [audit_single_svg(p, theme, strict_audience=args.strict_audience) for p in svg_files]
 
-    # Cross-slide top navigation consistency check
+    # Cross-slide top navigation consistency check (Level 1: chapters)
     canonical_nav: list[str] | None = None
     canonical_file = ""
     for r in results:
@@ -273,6 +389,23 @@ def main() -> None:
             )
             r["status"] = "FAIL"
 
+    # Cross-slide sub-navigation consistency check (Level 2: per-chapter sub-tabs)
+    canonical_sub_by_ch: dict[str, tuple[str, list[str]]] = {}
+    for r in results:
+        sub_items = r.get("nav_sub_items") or []
+        if len(sub_items) < 2:
+            continue
+        ch_key = r.get("nav_sub_chapter") or "__default__"
+        if ch_key not in canonical_sub_by_ch:
+            canonical_sub_by_ch[ch_key] = (r["file"], sub_items)
+        else:
+            ref_file, ref_subs = canonical_sub_by_ch[ch_key]
+            if sub_items != ref_subs:
+                r["errors"].append(
+                    f"[nav-sub-consistency] Chapter '{ch_key}' sub-nav {sub_items} differs from {ref_file} {ref_subs}"
+                )
+                r["status"] = "FAIL"
+
     failed = sum(1 for r in results if r["status"] == "FAIL")
     warned = sum(1 for r in results if r["status"] == "WARN")
     report = {
@@ -281,6 +414,7 @@ def main() -> None:
         "failed": failed,
         "warned": warned,
         "nav_chapters": canonical_nav or [],
+        "nav_sub_chapters": {k: v[1] for k, v in canonical_sub_by_ch.items()},
         "overall": "FAIL" if failed else ("WARN" if warned else "PASS"),
         "slides": results,
     }
@@ -296,9 +430,12 @@ def main() -> None:
         for w in r["warnings"]:
             print(f"   WARN:  {w}")
     if canonical_nav:
-        print(f"\nTop Nav Consistency: PASS ({' · '.join(canonical_nav)})" if not any(
-            "[nav-consistency]" in e for r in results for e in r["errors"]
-        ) else "\nTop Nav Consistency: FAIL")
+        top_ok = not any("[nav-consistency]" in e for r in results for e in r["errors"])
+        print(f"\nTop Nav Consistency: {'PASS' if top_ok else 'FAIL'} ({' · '.join(canonical_nav)})")
+    if canonical_sub_by_ch:
+        sub_ok = not any("[nav-sub-consistency]" in e for r in results for e in r["errors"])
+        sub_summary = " | ".join(f"{ch}: {' / '.join(subs)}" for ch, (_, subs) in canonical_sub_by_ch.items())
+        print(f"Sub Nav Consistency: {'PASS' if sub_ok else 'FAIL'} ({sub_summary})")
 
     print(f"\nStatic SVG Audit Overall: {report['overall']} ({len(results)} slides, {failed} fail, {warned} warn)")
     if failed:

@@ -1,0 +1,654 @@
+{
+  "theme": "academic-nature",
+  "browser": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "scale_factor": 1.5,
+  "overall": "PASS",
+  "slide_count": 6,
+  "asset_count": 3,
+  "slides": [
+    {
+      "image": "examples\\academic_nature_demo\\rendered\\slide_01.png",
+      "theme": "academic-nature",
+      "mode": "light",
+      "expected_bg": "#FAFBFC",
+      "harmony_score": 96.8,
+      "weighted_delta_e": 1.24,
+      "edge_delta_e": 26.05,
+      "polarity_clash_ratio": 0.0,
+      "status": "PASS",
+      "issues": [],
+      "dominant_colors": [
+        {
+          "hex": "#FAFBFC",
+          "weight": 0.5,
+          "nearest_token": "token:canvas_bg",
+          "delta_e": 0.0,
+          "luminance": 250.8
+        },
+        {
+          "hex": "#FFFFFF",
+          "weight": 0.1931,
+          "nearest_token": "token:card_bg",
+          "delta_e": 0.0,
+          "luminance": 255.0
+        },
+        {
+          "hex": "#9DB3C2",
+          "weight": 0.155,
+          "nearest_token": "tint:accent_primary@0.35",
+          "delta_e": 7.21,
+          "luminance": 174.1
+        },
+        {
+          "hex": "#F8FBFB",
+          "weight": 0.0881,
+          "nearest_token": "token:canvas_bg",
+          "delta_e": 0.89,
+          "luminance": 250.1
+        },
+        {
+          "hex": "#FDFDFE",
+          "weight": 0.048,
+          "nearest_token": "token:card_bg",
+          "delta_e": 0.84,
+          "luminance": 253.1
+        },
+        {
+          "hex": "#FBFBFC",
+          "weight": 0.0152,
+          "nearest_token": "token:canvas_bg",
+          "delta_e": 0.36,
+          "luminance": 251.1
+        },
+        {
+          "hex": "#FAFBFB",
+          "weight": 0.0006,
+          "nearest_token": "token:canvas_bg",
+          "delta_e": 0.51,
+          "luminance": 250.7
+        },
+        {
+          "hex": "#FAFBFD",
+          "weight": 0.0,
+          "nearest_token": "token:canvas_bg",
+          "delta_e": 0.51,
+          "luminance": 250.9
+        }
+      ],
+      "visual_coverage_pct": 20.0,
+      "blank_canvas_pct": 80.0
+    },
+    {
+      "image": "examples\\academic_nature_demo\\rendered\\slide_02.png",
+      "theme": "academic-nature",
+      "mode": "light",
+      "expected_bg": "#FAFBFC",
+      "harmony_score": 100.0,
+      "weighted_delta_e": 0.59,
+      "edge_delta_e": 1.22,
+      "polarity_clash_ratio": 0.0,
+      "status": "PASS",
+      "issues": [],
+      "dominant_colors": [
+        {
+          "hex": "#E8F0F8",
+          "weight": 0.3095,
+          "nearest_token": "token:accent_soft",
+          "delta_e": 0.0,
+          "luminance": 238.5
+        },
+        {
+          "hex": "#FAFBFC",
+          "weight": 0.2773,
+          "nearest_token": "token:canvas_bg",
+          "delta_e": 0.0,
+          "luminance": 250.8
+        },
+        {
+          "hex": "#FFFFFF",
+          "weight": 0.2208,
+          "nearest_token": "token:card_bg",
+          "delta_e": 0.0,
+          "luminance": 255.0
+        },
+        {
+          "hex": "#9AACC0",
+          "weight": 0.0679,
+          "nearest_token": "tint:accent_primary@0.35",
+          "delta_e": 7.88,
+          "luminance": 168.9
+        },
+        {
+          "hex": "#F2F6F9",
+          "weight": 0.0474,
+          "nearest_token": "token:card_alt_bg",
+          "delta_e": 0.61,
+          "luminance": 245.1
+        },
+        {
+          "hex": "#FBFBFC",
+          "weight": 0.0382,
+          "nearest_token": "token:canvas_bg",
+          "delta_e": 0.36,
+          "luminance": 251.1
+        },
+        {
+          "hex": "#E7F0F8",
+          "weight": 0.031,
+          "nearest_token": "token:accent_soft",
+          "delta_e": 0.35,
+          "luminance": 238.2
+        },
+        {
+          "hex": "#F9FBFC",
+          "weight": 0.0079,
+          "nearest_token": "token:canvas_bg",
+          "delta_e": 0.36,
+          "luminance": 250.5
+        }
+      ],
+      "visual_coverage_pct": 40.9,
+      "blank_canvas_pct": 59.1
+    },
+    {
+      "image": "examples\\academic_nature_demo\\rendered\\slide_03.png",
+      "theme": "academic-nature",
+      "mode": "light",
+      "expected_bg": "#FAFBFC",
+      "harmony_score": 96.5,
+      "weighted_delta_e": 2.59,
+      "edge_delta_e": 26.76,
+      "polarity_clash_ratio": 0.0,
+      "status": "PASS",
+      "issues": [],
+      "dominant_colors": [
+        {
+          "hex": "#FFFFFF",
+          "weight": 0.2748,
+          "nearest_token": "token:card_bg",
+          "delta_e": 0.0,
+          "luminance": 255.0
+        },
+        {
+          "hex": "#FBFCFC",
+          "weight": 0.2389,
+          "nearest_token": "token:canvas_bg",
+          "delta_e": 0.6,
+          "luminance": 251.7
+        },
+        {
+          "hex": "#F1F5FA",
+          "weight": 0.1579,
+          "nearest_token": "token:card_alt_bg",
+          "delta_e": 0.51,
+          "luminance": 244.4
+        },
+        {
+          "hex": "#B5BFC8",
+          "weight": 0.1195,
+          "nearest_token": "tint:text_secondary@0.35",
+          "delta_e": 6.07,
+          "luminance": 189.0
+        },
+        {
+          "hex": "#336092",
+          "weight": 0.1086,
+          "nearest_token": "token:accent_tertiary",
+          "delta_e": 13.35,
+          "luminance": 88.2
+        },
+        {
+          "hex": "#E4E9EE",
+          "weight": 0.0658,
+          "nearest_token": "neutral@0.10",
+          "delta_e": 2.62,
+          "luminance": 232.1
+        },
+        {
+          "hex": "#FFFEFE",
+          "weight": 0.0281,
+          "nearest_token": "token:card_bg",
+          "delta_e": 0.44,
+          "luminance": 254.3
+        },
+        {
+          "hex": "#FFFFFE",
+          "weight": 0.0064,
+          "nearest_token": "token:card_bg",
+          "delta_e": 0.51,
+          "luminance": 254.9
+        }
+      ],
+      "visual_coverage_pct": 37.0,
+      "blank_canvas_pct": 63.0
+    },
+    {
+      "image": "examples\\academic_nature_demo\\rendered\\slide_04.png",
+      "theme": "academic-nature",
+      "mode": "light",
+      "expected_bg": "#FAFBFC",
+      "harmony_score": 96.5,
+      "weighted_delta_e": 2.68,
+      "edge_delta_e": 26.76,
+      "polarity_clash_ratio": 0.0,
+      "status": "PASS",
+      "issues": [],
+      "dominant_colors": [
+        {
+          "hex": "#FAFBFC",
+          "weight": 0.2134,
+          "nearest_token": "token:canvas_bg",
+          "delta_e": 0.0,
+          "luminance": 250.8
+        },
+        {
+          "hex": "#ECF1F7",
+          "weight": 0.1802,
+          "nearest_token": "token:card_highlight_bg",
+          "delta_e": 1.24,
+          "luminance": 240.2
+        },
+        {
+          "hex": "#F2F6FA",
+          "weight": 0.1702,
+          "nearest_token": "token:card_alt_bg",
+          "delta_e": 0.35,
+          "luminance": 245.3
+        },
+        {
+          "hex": "#B9C1CC",
+          "weight": 0.1265,
+          "nearest_token": "neutral@0.25",
+          "delta_e": 6.21,
+          "luminance": 191.9
+        },
+        {
+          "hex": "#FEFEFE",
+          "weight": 0.1212,
+          "nearest_token": "token:card_bg",
+          "delta_e": 0.35,
+          "luminance": 254.0
+        },
+        {
+          "hex": "#3C6394",
+          "weight": 0.1051,
+          "nearest_token": "token:accent_tertiary",
+          "delta_e": 13.28,
+          "luminance": 92.9
+        },
+        {
+          "hex": "#E4EBF1",
+          "weight": 0.0759,
+          "nearest_token": "token:accent_soft",
+          "delta_e": 2.03,
+          "luminance": 233.6
+        },
+        {
+          "hex": "#F5FBFE",
+          "weight": 0.0076,
+          "nearest_token": "token:canvas_bg",
+          "delta_e": 2.02,
+          "luminance": 249.5
+        }
+      ],
+      "visual_coverage_pct": 48.6,
+      "blank_canvas_pct": 51.4
+    },
+    {
+      "image": "examples\\academic_nature_demo\\rendered\\slide_05.png",
+      "theme": "academic-nature",
+      "mode": "light",
+      "expected_bg": "#FAFBFC",
+      "harmony_score": 96.5,
+      "weighted_delta_e": 2.24,
+      "edge_delta_e": 26.76,
+      "polarity_clash_ratio": 0.0,
+      "status": "PASS",
+      "issues": [],
+      "dominant_colors": [
+        {
+          "hex": "#FFFFFF",
+          "weight": 0.3061,
+          "nearest_token": "token:card_bg",
+          "delta_e": 0.0,
+          "luminance": 255.0
+        },
+        {
+          "hex": "#FBFCFD",
+          "weight": 0.1885,
+          "nearest_token": "token:canvas_bg",
+          "delta_e": 0.35,
+          "luminance": 251.8
+        },
+        {
+          "hex": "#658CA9",
+          "weight": 0.18,
+          "nearest_token": "tint:accent_primary@0.65",
+          "delta_e": 9.35,
+          "luminance": 131.6
+        },
+        {
+          "hex": "#E4ECF2",
+          "weight": 0.1201,
+          "nearest_token": "token:accent_soft",
+          "delta_e": 1.77,
+          "luminance": 234.3
+        },
+        {
+          "hex": "#F5F8FA",
+          "weight": 0.1094,
+          "nearest_token": "token:canvas_bg",
+          "delta_e": 1.44,
+          "luminance": 247.3
+        },
+        {
+          "hex": "#F8FCFB",
+          "weight": 0.0648,
+          "nearest_token": "token:canvas_bg",
+          "delta_e": 1.47,
+          "luminance": 250.7
+        },
+        {
+          "hex": "#FFFEFF",
+          "weight": 0.0242,
+          "nearest_token": "token:card_bg",
+          "delta_e": 0.67,
+          "luminance": 254.4
+        },
+        {
+          "hex": "#FFFFFE",
+          "weight": 0.0069,
+          "nearest_token": "token:card_bg",
+          "delta_e": 0.51,
+          "luminance": 254.9
+        }
+      ],
+      "visual_coverage_pct": 36.0,
+      "blank_canvas_pct": 64.0
+    },
+    {
+      "image": "examples\\academic_nature_demo\\rendered\\slide_06.png",
+      "theme": "academic-nature",
+      "mode": "light",
+      "expected_bg": "#FAFBFC",
+      "harmony_score": 96.5,
+      "weighted_delta_e": 2.1,
+      "edge_delta_e": 26.76,
+      "polarity_clash_ratio": 0.0,
+      "status": "PASS",
+      "issues": [],
+      "dominant_colors": [
+        {
+          "hex": "#FFFFFF",
+          "weight": 0.2521,
+          "nearest_token": "token:card_bg",
+          "delta_e": 0.0,
+          "luminance": 255.0
+        },
+        {
+          "hex": "#FAFBFC",
+          "weight": 0.2333,
+          "nearest_token": "token:canvas_bg",
+          "delta_e": 0.0,
+          "luminance": 250.8
+        },
+        {
+          "hex": "#ECF1F5",
+          "weight": 0.1921,
+          "nearest_token": "token:card_alt_bg",
+          "delta_e": 1.51,
+          "luminance": 240.0
+        },
+        {
+          "hex": "#6686A3",
+          "weight": 0.1829,
+          "nearest_token": "tint:accent_primary@0.65",
+          "delta_e": 9.36,
+          "luminance": 127.7
+        },
+        {
+          "hex": "#F8FBFC",
+          "weight": 0.0834,
+          "nearest_token": "token:canvas_bg",
+          "delta_e": 0.71,
+          "luminance": 250.2
+        },
+        {
+          "hex": "#FDFDFE",
+          "weight": 0.0264,
+          "nearest_token": "token:card_bg",
+          "delta_e": 0.84,
+          "luminance": 253.1
+        },
+        {
+          "hex": "#FCFCFD",
+          "weight": 0.0207,
+          "nearest_token": "token:canvas_bg",
+          "delta_e": 0.55,
+          "luminance": 252.1
+        },
+        {
+          "hex": "#FEFFFF",
+          "weight": 0.0092,
+          "nearest_token": "token:card_bg",
+          "delta_e": 0.36,
+          "luminance": 254.7
+        }
+      ],
+      "visual_coverage_pct": 33.5,
+      "blank_canvas_pct": 66.5
+    }
+  ],
+  "assets": [
+    {
+      "image": "examples\\academic_nature_demo\\assets\\chart_phm_rmse.png",
+      "theme": "academic-nature",
+      "mode": "light",
+      "expected_bg": "#FFFFFF",
+      "harmony_score": 100.0,
+      "weighted_delta_e": 0.64,
+      "edge_delta_e": 0.0,
+      "polarity_clash_ratio": 0.0,
+      "status": "PASS",
+      "issues": [],
+      "dominant_colors": [
+        {
+          "hex": "#FFFFFF",
+          "weight": 0.6512,
+          "nearest_token": "token:card_bg",
+          "delta_e": 0.0,
+          "luminance": 255.0
+        },
+        {
+          "hex": "#8BCF8B",
+          "weight": 0.1284,
+          "nearest_token": "chart:1",
+          "delta_e": 0.0,
+          "luminance": 178.9
+        },
+        {
+          "hex": "#0F4D92",
+          "weight": 0.0862,
+          "nearest_token": "token:border_accent",
+          "delta_e": 0.0,
+          "luminance": 66.3
+        },
+        {
+          "hex": "#FCFCFD",
+          "weight": 0.0513,
+          "nearest_token": "token:canvas_bg",
+          "delta_e": 0.55,
+          "luminance": 252.1
+        },
+        {
+          "hex": "#D1E4D5",
+          "weight": 0.0382,
+          "nearest_token": "tint:accent_secondary@0.15",
+          "delta_e": 10.0,
+          "luminance": 220.6
+        },
+        {
+          "hex": "#88ABA4",
+          "weight": 0.0192,
+          "nearest_token": "tint:accent_secondary@0.65",
+          "delta_e": 10.12,
+          "luminance": 159.7
+        },
+        {
+          "hex": "#FEFFFE",
+          "weight": 0.0134,
+          "nearest_token": "token:card_bg",
+          "delta_e": 0.63,
+          "luminance": 254.6
+        },
+        {
+          "hex": "#0A4990",
+          "weight": 0.0121,
+          "nearest_token": "token:border_accent",
+          "delta_e": 2.4,
+          "luminance": 62.3
+        }
+      ]
+    },
+    {
+      "image": "examples\\academic_nature_demo\\assets\\math_pemfc_voltage.png",
+      "theme": "academic-nature",
+      "mode": "light",
+      "expected_bg": "#FFFFFF",
+      "harmony_score": 100.0,
+      "weighted_delta_e": 1.21,
+      "edge_delta_e": 0.44,
+      "polarity_clash_ratio": 0.0,
+      "status": "PASS",
+      "issues": [],
+      "dominant_colors": [
+        {
+          "hex": "#FFFFFF",
+          "weight": 0.5901,
+          "nearest_token": "token:card_bg",
+          "delta_e": 0.0,
+          "luminance": 255.0
+        },
+        {
+          "hex": "#5682B2",
+          "weight": 0.0846,
+          "nearest_token": "tint:accent_primary@0.65",
+          "delta_e": 4.13,
+          "luminance": 122.3
+        },
+        {
+          "hex": "#D6E1ED",
+          "weight": 0.0731,
+          "nearest_token": "tint:accent_primary@0.15",
+          "delta_e": 1.45,
+          "luminance": 223.1
+        },
+        {
+          "hex": "#F1F4F9",
+          "weight": 0.0667,
+          "nearest_token": "token:card_alt_bg",
+          "delta_e": 0.67,
+          "luminance": 243.7
+        },
+        {
+          "hex": "#91AECD",
+          "weight": 0.0644,
+          "nearest_token": "tint:accent_primary@0.35",
+          "delta_e": 8.5,
+          "luminance": 168.9
+        },
+        {
+          "hex": "#B2C6DC",
+          "weight": 0.0615,
+          "nearest_token": "tint:accent_primary@0.35",
+          "delta_e": 2.28,
+          "luminance": 194.5
+        },
+        {
+          "hex": "#FBFCFD",
+          "weight": 0.0413,
+          "nearest_token": "token:canvas_bg",
+          "delta_e": 0.35,
+          "luminance": 251.8
+        },
+        {
+          "hex": "#FEFFFF",
+          "weight": 0.0183,
+          "nearest_token": "token:card_bg",
+          "delta_e": 0.36,
+          "luminance": 254.7
+        }
+      ]
+    },
+    {
+      "image": "examples\\academic_nature_demo\\assets\\pemfc_cover_hero.png",
+      "theme": "academic-nature",
+      "mode": "light",
+      "expected_bg": "#FFFFFF",
+      "harmony_score": 100.0,
+      "weighted_delta_e": 2.55,
+      "edge_delta_e": 0.15,
+      "polarity_clash_ratio": 0.0,
+      "status": "PASS",
+      "issues": [],
+      "dominant_colors": [
+        {
+          "hex": "#FFFFFF",
+          "weight": 0.6549,
+          "nearest_token": "token:card_bg",
+          "delta_e": 0.0,
+          "luminance": 255.0
+        },
+        {
+          "hex": "#0F4A7C",
+          "weight": 0.104,
+          "nearest_token": "token:border_accent",
+          "delta_e": 12.35,
+          "luminance": 62.1
+        },
+        {
+          "hex": "#AEC3C6",
+          "weight": 0.0628,
+          "nearest_token": "neutral@0.25",
+          "delta_e": 7.57,
+          "luminance": 189.1
+        },
+        {
+          "hex": "#D5DDE5",
+          "weight": 0.0566,
+          "nearest_token": "token:border",
+          "delta_e": 1.83,
+          "luminance": 219.5
+        },
+        {
+          "hex": "#45829B",
+          "weight": 0.0498,
+          "nearest_token": "token:accent_secondary",
+          "delta_e": 12.78,
+          "luminance": 114.6
+        },
+        {
+          "hex": "#EFF3F6",
+          "weight": 0.0333,
+          "nearest_token": "token:card_alt_bg",
+          "delta_e": 0.88,
+          "luminance": 242.1
+        },
+        {
+          "hex": "#FFFFFE",
+          "weight": 0.0207,
+          "nearest_token": "token:card_bg",
+          "delta_e": 0.51,
+          "luminance": 254.9
+        },
+        {
+          "hex": "#FEFFFE",
+          "weight": 0.0178,
+          "nearest_token": "token:card_bg",
+          "delta_e": 0.63,
+          "luminance": 254.6
+        }
+      ]
+    }
+  ]
+}

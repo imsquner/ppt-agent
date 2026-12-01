@@ -9,6 +9,7 @@
     "锁色与公式",
     "编译与交付"
   ],
+  "nav_sub_chapters": {},
   "overall": "PASS",
   "slides": [
     {
@@ -16,7 +17,12 @@
       "status": "PASS",
       "errors": [],
       "warnings": [],
-      "nav_items": []
+      "nav_items": [],
+      "active_chapters": [],
+      "nav_sub_items": [],
+      "active_sub_items": [],
+      "nav_sub_chapter": "",
+      "nav_subtitle": ""
     },
     {
       "file": "slide_02.svg",
@@ -28,7 +34,12 @@
         "五阶流水线",
         "锁色与公式",
         "编译与交付"
-      ]
+      ],
+      "active_chapters": [],
+      "nav_sub_items": [],
+      "active_sub_items": [],
+      "nav_sub_chapter": "",
+      "nav_subtitle": ""
     },
     {
       "file": "slide_03.svg",
@@ -40,7 +51,12 @@
         "五阶流水线",
         "锁色与公式",
         "编译与交付"
-      ]
+      ],
+      "active_chapters": [],
+      "nav_sub_items": [],
+      "active_sub_items": [],
+      "nav_sub_chapter": "",
+      "nav_subtitle": ""
     },
     {
       "file": "slide_04.svg",
@@ -52,7 +68,12 @@
         "五阶流水线",
         "锁色与公式",
         "编译与交付"
-      ]
+      ],
+      "active_chapters": [],
+      "nav_sub_items": [],
+      "active_sub_items": [],
+      "nav_sub_chapter": "",
+      "nav_subtitle": ""
     },
     {
       "file": "slide_05.svg",
@@ -64,7 +85,12 @@
         "五阶流水线",
         "锁色与公式",
         "编译与交付"
-      ]
+      ],
+      "active_chapters": [],
+      "nav_sub_items": [],
+      "active_sub_items": [],
+      "nav_sub_chapter": "",
+      "nav_subtitle": ""
     },
     {
       "file": "slide_06.svg",
@@ -76,7 +102,12 @@
         "五阶流水线",
         "锁色与公式",
         "编译与交付"
-      ]
+      ],
+      "active_chapters": [],
+      "nav_sub_items": [],
+      "active_sub_items": [],
+      "nav_sub_chapter": "",
+      "nav_subtitle": ""
     }
   ]
 }

@@ -41,6 +41,7 @@ Stage 5: 主题锁色 + 视觉设计 + 闭环质检 ──▶ 05_design_tokens.j
 2. 若用户未给出完整约束，**仅追问会实质影响结构的 3–5 个关键问题**（目标受众、演示目的/核心结论、建议页数、主题风格、交付侧重“PPT 可编辑”或“HTML 直接路演”）。若用户已给全或明确要求全自动跑通，则公开声明默认假设并继续。
 3. 选定 1 套主题预设（见 `references/design-tokens.md`）：
    - `tech-dark`（科技暗黑 · Paul Tol Vibrant）
+   - `contest-blue`（竞赛深蓝 · 挑战杯 / 互联网+ 路演）
    - `apple-minimal`（苹果极简 · Paul Tol Bright）
    - `mckinsey-consulting`（麦肯锡咨询 · Paul Tol High-Contrast）
    - `academic-nature`（学术汇报 · Nature × SciencePlots）
@@ -133,35 +134,41 @@ Stage 5: 主题锁色 + 视觉设计 + 闭环质检 ──▶ 05_design_tokens.j
 - **画布与红线**：`viewBox="0 0 1280 720"`，卡片间距 `>= 20px`；禁止 `<foreignObject>`、CSS 变量 `var(--*)`、`feGaussianBlur`；所有 `<image>` 必须声明 `xmlns:xlink` + `xlink:href="data:image/png;base64,..."`。
 - **正式 STIX 数学排版（硬约束）**：凡涉及上下分式、状态矩阵、带帽/带点变量（$\hat{\mathbf{x}}, \dot{\mathbf{e}}$）或逆矩阵，**严禁**使用 `1/(0.08s+1)`、ASCII 堆叠方括号矩阵或 `dx_hat/dt` 代码写法；必须通过 `scripts/render_math.py` 导出 300 DPI STIX 透明公式图嵌入。
 - **零元话术与纯净底栏（硬约束）**：幻灯片标题、胶囊与页脚面向观众，**严禁泄露** `可双击改数`、`左右翻转`、`破节奏`、`无框开放`、`提示词`、`实跑结果` 等内部过程术语（对外汇报可加 `--strict-audience` 同时拦截 `SciencePlots`/`Bento Grid`/`原生可编辑`）；核心论证页优先用底部通栏结论金句条收束，禁止页脚堆砌“补充说明”。
-- **PPTX 原生编辑语义**：连续正文标 `data-flow="paragraph" data-box-w="<卡片内宽>"`（编译后自动合并回流无硬回车）；常规柱状/折线图在 `<image>` 上附 `data-chart-spec="assets/<spec>.json"`（编译后直接生成可双击改数据的原生 SciencePlots 配色 Chart）；顶部章节导航文本标 `data-role="nav-item"` 自动校验跨页一致性。
+- **PPTX 原生编辑语义与组件复用**：优先调用 `scripts/deck_kit.py`（内置两级页眉导航 `nav_header`、四段式 `kpi_card`、行内关键词高亮 `rich_text`、虚线痛点卡 `bento_card(style="pain")`、`upgrade_arrow`、`takeaway_banner`、`three_line_table`、`math_img`、`chart_slot`）。连续正文标 `data-flow="paragraph" data-box-w="<卡片内宽>"`；常规柱状/折线图在 `<image>` 上附 `data-chart-spec="assets/<spec>.json"`；一级章节导航标 `data-role="nav-item"`，二级子页签标 `data-role="nav-sub"`，由 `audit_svg.py` 跨页自动校验。
 
-### 5.3 自动质检闭环（未通过禁止交付）
+### 5.3 预览阶段两轮大模型视觉微调闭环 → 最终转换与真机兜底（未通过禁止交付）
 
-依次执行以下 5 步，**全部通过且目视复核最终成品无遮挡溢出后才交付**：
+**核心原则**：脚本负责守硬红线与产出客观遥测，**美学饱满度与投影字号体感由多模态大模型在预览阶段连调 2 轮收敛**，美观定稿后再一次性转换 PPTX 并做 COM 真机兜底（详规见 `references/visual-critique-rubric.md`）：
 
 ```bash
-# 1. 静态红线 + 文本防溢出 + 色板一致性审计
+# Step 1. 静态红线 + 客观字号/字数遥测
 python scripts/audit_svg.py --slides slides/ --theme <theme-id> --out qa_static.json
 
-# 2. 无头浏览器渲染 1920x1080 PNG + 全页与配图色板和谐度审计
+# Step 2. 无头浏览器渲染 1920x1080 预览图 + 色板和谐度与像素覆盖率遥测
 python scripts/render_and_qa.py --slides slides/ --assets assets/ --theme <theme-id> --out-dir rendered/ --report qa_report.json
 
-# 3. 编译开箱即改的原生 PPTX（框字合一胶囊 + 自动回流段落 + 原生可改数据图表）与离线 HTML 预览
+# Step 3. 【核心美学闭环 · 预览阶段微调 2 轮】（先调美观，暂不转 PPTX）
+#   - Round 1：将 rendered/slide_*.png + qa_static.json / qa_report.json 交给独立视角的 Visual Critic
+#     （可派发只读 research 子代理）按 references/visual-critique-rubric.md 逐页挑刺（字号、饱满度、重心、图文平衡）
+#     → 主 Agent 定向微调 SVG → 重跑 Step 1 & Step 2 刷新预览图；
+#   - Round 2：将更新后的 rendered/slide_*.png 再次交 Visual Critic 二轮精修（抠孤字、对齐、比例、节奏）
+#     → 主 Agent 收口微调 → 重跑 Step 1 & Step 2 确认全绿且美观达标。
+
+# Step 4. 【最终一次性转换】预览美观定稿后，编译开箱即改原生 PPTX 与离线 HTML 演播器
 python scripts/build_pptx.py --slides slides/ --tokens 05_design_tokens.json --outline 02_outline.json --out deck.pptx
 python scripts/build_preview.py --slides slides/ --tokens 05_design_tokens.json --wireframe 04_storyboard_wireframe.html --out preview.html
 
-# 4. 真实 PPTX 渲染验收（通过本机 WPS/PowerPoint COM 导出真实成品图，消除 SVG 与 PPTX 渲染差异盲区）
+# Step 5. 【真机兼容兜底】调用本机 PowerPoint/WPS COM 导出最终成品图，并用 read_file 复核跨端零偏移/零截断
 python scripts/verify_pptx_visual.py --pptx deck.pptx --theme <theme-id> --out-dir rendered_pptx/ --report qa_pptx.json
-
-# 5. 视觉逐页检查：使用 read_file 逐张查看 rendered_pptx/slide_*.png（或 rendered/slide_*.png），修复任何偏移、截断、重叠或观感瑕疵
 ```
 
 ---
 
 ## 参考文档（按需加载）
 
-- 6 套主题 Design Token 与 SciencePlots 融合规范：[references/design-tokens.md](references/design-tokens.md)
+- 7 套主题 Design Token 与 SciencePlots 融合规范：[references/design-tokens.md](references/design-tokens.md)
 - Bento Grid 1280×720 坐标食谱与信息密度控制：[references/bento-grid-guide.md](references/bento-grid-guide.md)
 - 答辩与竞赛汇报版式规范（顶栏导航 / 目录 / 底部金句条 / 三线表 / 双轨仿真图）：[references/defense-deck-patterns.md](references/defense-deck-patterns.md)
 - PowerPoint/WPS 兼容 SVG 白名单与中文折行估算：[references/svg-ppt-compat.md](references/svg-ppt-compat.md)
 - 配图/图表严格配色锁定与和谐度审计规范：[references/image-palette-rules.md](references/image-palette-rules.md)
+- 多模态预览视觉评审与两轮微调闭环规范：[references/visual-critique-rubric.md](references/visual-critique-rubric.md)

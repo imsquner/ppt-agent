@@ -1,19 +1,19 @@
 #!/usr/bin/env python3
-"""Compile 1280x720 PPT-compatible Bento Grid SVGs into 16:9 .pptx decks (v1.1).
+"""Compile 1280x720 PPT-compatible Bento Grid SVGs into native editable 16:9 .pptx decks.
 
-v1.1 Native Pro-Editing Upgrades (--mode native, DEFAULT):
+Native Editing Capabilities (--mode native, DEFAULT):
   1. Unified Pill / Badge Shapes (框字合一):
-     Centered single-line <text> inside a small <rect> (h <= 56px) or marked data-role="pill"
-     is written directly into the shape's own text_frame — dragging moves box + text together!
+     Centered single-line <text> inside a small <rect> (h <= 58px) or marked data-role="pill"
+     is written directly into the shape's own text_frame — dragging moves box + text together.
   2. Reflowable Paragraphs (无硬回车自动重排):
      <text data-flow="paragraph" data-box-w="..."> joins SVG <tspan> wraps back into ONE
      continuous paragraph with word_wrap=True and real card inner width.
-  3. Inline Multi-Run Rich Text (关键词加粗高亮):
-     Supports nested/adjacent inline <tspan> runs on the same visual line (e.g. bold colored
-     keyword + regular short explanation) compiled into native multi-run PPTX paragraphs.
-  4. Native Editable SciencePlots PPTX Charts (双击改数据):
-     <image data-chart-spec="assets/chart_spec.json" ...> compiles into a TRUE native
-     PowerPoint/WPS Chart styled with the active theme's SciencePlots colors & dark/light tokens!
+  3. Inline Multi-Run Rich Text (关键词加粗高亮 & 混合字号 KPI):
+     Supports sibling and nested inline <tspan> runs (colored keywords, bold spans, mixed-size
+     KPI prefix/value/unit) compiled into native multi-run PPTX paragraphs.
+  4. Native Dashed Borders & SciencePlots PPTX Charts:
+     Supports SVG stroke-dasharray borders and compiles <image data-chart-spec="..."> into
+     native PowerPoint/WPS Charts styled with the active theme's SciencePlots tokens.
   5. East Asian Font Lock:
      Sets BOTH <a:latin> and <a:ea typeface="Microsoft YaHei"/> so WPS never falls back to 宋体.
 
@@ -290,6 +290,22 @@ def apply_linear_gradient(shape: Any, grad_def: dict[str, Any]) -> None:
         sp_pr.append(grad_fill)
 
 
+def apply_stroke_dasharray(ln_elem: etree._Element | None, dasharray: str | None) -> None:
+    if ln_elem is None or not dasharray:
+        return
+    da = dasharray.strip().lower()
+    if not da or da == "none":
+        return
+    nums = [float(x) for x in re.findall(r"\d+(?:\.\d+)?", da)]
+    if not nums:
+        return
+    preset = "sysDot" if nums[0] <= 2.5 else ("lgDash" if nums[0] >= 10.0 else "dash")
+    old = ln_elem.find(f"{{{NS_A}}}prstDash")
+    if old is not None:
+        ln_elem.remove(old)
+    etree.SubElement(ln_elem, f"{{{NS_A}}}prstDash", val=preset)
+
+
 def apply_fill_and_stroke(shape: Any, elem: etree._Element, grads: dict[str, dict[str, Any]]) -> None:
     shape.shadow.inherit = False
     fill_attr = (elem.attrib.get("fill") or "").strip()
@@ -317,9 +333,11 @@ def apply_fill_and_stroke(shape: Any, elem: etree._Element, grads: dict[str, dic
     if stroke_rgb is not None and stroke_w > 0:
         shape.line.color.rgb = stroke_rgb
         shape.line.width = Pt(stroke_w * PX_TO_PT)
-        if stroke_opacity < 0.999:
-            srgb = shape._element.spPr.find(f"{{{NS_A}}}ln/{{{NS_A}}}solidFill/{{{NS_A}}}srgbClr")
+        ln_elem = shape._element.spPr.find(f"{{{NS_A}}}ln")
+        if stroke_opacity < 0.999 and ln_elem is not None:
+            srgb = ln_elem.find(f"{{{NS_A}}}solidFill/{{{NS_A}}}srgbClr")
             set_xml_alpha(srgb, stroke_opacity)
+        apply_stroke_dasharray(ln_elem, elem.attrib.get("stroke-dasharray"))
     else:
         shape.line.fill.background()
 
@@ -529,70 +547,87 @@ def add_native_scienceplots_chart(
     return True
 
 
+def _clean_svg_run_text(raw: str | None) -> str:
+    """Preserve meaningful inline spaces while ignoring XML pretty-print newlines/indentation."""
+    if not raw:
+        return ""
+    if "\n" not in raw and "\r" not in raw:
+        return raw if raw.strip() or raw == " " else ""
+    collapsed = re.sub(r"[\r\n]+\s*", "", raw)
+    return collapsed
+
+
 def extract_text_lines(elem: etree._Element) -> list[list[dict[str, Any]]]:
-    """Extract logical lines, each containing one or more inline styled runs (supports inline bold/color tspans)."""
-    base_fs = parse_float(elem.attrib.get("font-size"), 14.0)
-    base_bold = is_bold_weight(elem.attrib.get("font-weight"))
-    base_rgb = parse_hex_rgb(elem.attrib.get("fill")) or RGBColor(255, 255, 255)
-    base_latin, base_ea = primary_font_name(elem.attrib.get("font-family"))
+    """Extract logical lines, each containing one or more inline styled runs.
+    Supports both sibling and nested inline <tspan> runs (colored keywords, bold spans, mixed-size KPIs)."""
+    base_style = {
+        "fs": parse_float(elem.attrib.get("font-size"), 14.0),
+        "bold": is_bold_weight(elem.attrib.get("font-weight")),
+        "rgb": parse_hex_rgb(elem.attrib.get("fill")) or RGBColor(255, 255, 255),
+        "latin": primary_font_name(elem.attrib.get("font-family"))[0],
+        "ea": primary_font_name(elem.attrib.get("font-family"))[1],
+    }
 
     lines: list[list[dict[str, Any]]] = []
-    if elem.text and elem.text.strip():
-        lines.append(
-            [
-                {
-                    "text": elem.text,
-                    "fs": base_fs,
-                    "bold": base_bold,
-                    "rgb": base_rgb,
-                    "latin": base_latin,
-                    "ea": base_ea,
-                    "dy": 0.0,
-                }
-            ]
-        )
+    pending_dy: list[float] = [0.0]
 
-    for child in elem:
-        if not (isinstance(child.tag, str) and child.tag.split("}")[-1] == "tspan"):
-            continue
-        ct = child.text or ""
-        if not ct:
-            continue
-        cfs = parse_float(child.attrib.get("font-size"), base_fs)
-        cbold = is_bold_weight(child.attrib.get("font-weight")) if "font-weight" in child.attrib else base_bold
-        crgb = parse_hex_rgb(child.attrib.get("fill")) or base_rgb
-        clatin, cea = primary_font_name(child.attrib.get("font-family")) if "font-family" in child.attrib else (base_latin, base_ea)
-        has_new_line = ("dy" in child.attrib and parse_float(child.attrib.get("dy"), 0.0) != 0.0) or (
-            "x" in child.attrib and len(lines) > 0 and "dy" in child.attrib
-        )
+    def append_run(txt: str, style: dict[str, Any], new_line: bool = False) -> None:
+        cleaned = _clean_svg_run_text(txt)
+        if not cleaned:
+            return
+        if not lines or new_line:
+            lines.append([])
+        run_dy = pending_dy[0] if not lines[-1] else 0.0
+        if not lines[-1]:
+            pending_dy[0] = 0.0
         run_obj = {
-            "text": ct,
-            "fs": cfs,
-            "bold": cbold,
-            "rgb": crgb,
-            "latin": clatin,
-            "ea": cea,
-            "dy": parse_float(child.attrib.get("dy"), 0.0),
+            "text": cleaned,
+            "fs": style["fs"],
+            "bold": style["bold"],
+            "rgb": style["rgb"],
+            "latin": style["latin"],
+            "ea": style["ea"],
+            "dy": run_dy,
         }
-        if not lines or has_new_line:
-            lines.append([run_obj])
-        else:
-            lines[-1].append(run_obj)
-        # Handle tail text after an inline <tspan> (e.g., <tspan bold>Key:</tspan> rest of line)
-        if child.tail and child.tail.strip():
-            lines[-1].append(
-                {
-                    "text": child.tail,
-                    "fs": base_fs,
-                    "bold": base_bold,
-                    "rgb": base_rgb,
-                    "latin": base_latin,
-                    "ea": base_ea,
-                    "dy": 0.0,
-                }
-            )
+        lines[-1].append(run_obj)
 
-    return lines
+    def walk(node: etree._Element, parent_style: dict[str, Any], is_root: bool = False) -> None:
+        if is_root:
+            style = parent_style
+            starts_new_line = False
+        else:
+            dy_val = parse_float(node.attrib.get("dy"), 0.0)
+            style = {
+                "fs": parse_float(node.attrib.get("font-size"), parent_style["fs"]),
+                "bold": is_bold_weight(node.attrib.get("font-weight")) if "font-weight" in node.attrib else parent_style["bold"],
+                "rgb": parse_hex_rgb(node.attrib.get("fill")) or parent_style["rgb"],
+                "latin": primary_font_name(node.attrib.get("font-family"))[0] if "font-family" in node.attrib else parent_style["latin"],
+                "ea": primary_font_name(node.attrib.get("font-family"))[1] if "font-family" in node.attrib else parent_style["ea"],
+            }
+            starts_new_line = (
+                ("dy" in node.attrib and dy_val != 0.0)
+                or ("x" in node.attrib and "dy" in node.attrib and len(lines) > 0)
+            )
+            if starts_new_line:
+                lines.append([])
+                pending_dy[0] = dy_val
+
+        if node.text:
+            append_run(node.text, style, new_line=False)
+
+        for child in node:
+            if not (isinstance(child.tag, str) and child.tag.split("}")[-1] == "tspan"):
+                continue
+            walk(child, style, is_root=False)
+            if child.tail:
+                append_run(child.tail, style, new_line=False)
+
+        if not is_root and starts_new_line and lines and not lines[-1]:
+            lines.pop()
+            pending_dy[0] = 0.0
+
+    walk(elem, base_style, is_root=True)
+    return [ln for ln in lines if ln]
 
 
 def detect_pill_pairs(elements: list[etree._Element]) -> dict[int, int]:
@@ -737,6 +772,8 @@ def build_native_slide_from_svg(
             if stroke_rgb is not None:
                 conn.line.color.rgb = stroke_rgb
                 conn.line.width = Pt(stroke_w * PX_TO_PT)
+                ln_elem = conn._element.spPr.find(f"{{{NS_A}}}ln")
+                apply_stroke_dasharray(ln_elem, elem.attrib.get("stroke-dasharray"))
             stats["shapes"] += 1
 
         elif tag == "polygon":
@@ -798,8 +835,10 @@ def build_native_slide_from_svg(
                 for ln in lines
             ]
             max_w = max(line_widths) if line_widths else 60.0
-            line_step = lines[1][0]["dy"] if len(lines) > 1 and lines[1][0]["dy"] > 0 else fs * 1.45
-            box_h = max(fs * 1.45, (len(lines) - 1) * line_step + fs * 1.5)
+            first_line_fs = max((r["fs"] for r in lines[0]), default=fs)
+            last_line_fs = max((r["fs"] for r in lines[-1]), default=fs)
+            line_step = lines[1][0]["dy"] if len(lines) > 1 and lines[1][0]["dy"] > 0 else first_line_fs * 1.45
+            box_h = max(first_line_fs * 1.45, (len(lines) - 1) * line_step + last_line_fs * 1.5)
             box_w = explicit_w if explicit_w > 0 else min(SLIDE_W_PX - 16.0, max(max_w + 28.0, 56.0))
 
             if anchor == "middle":
@@ -814,7 +853,7 @@ def build_native_slide_from_svg(
             if left + box_w > SLIDE_W_PX - 4.0:
                 box_w = max(24.0, SLIDE_W_PX - 4.0 - left)
 
-            top = max(2.0, ty - fs * 0.96)
+            top = max(2.0, ty - first_line_fs * 0.96)
             tb = slide.shapes.add_textbox(px_in(left), px_in(top), px_in(box_w), px_in(box_h))
             tf = tb.text_frame
             tf.margin_left = tf.margin_right = tf.margin_top = tf.margin_bottom = 0
@@ -924,7 +963,7 @@ def attach_svg_blip(slide: Any, pic: Any, svg_bytes: bytes, idx: int) -> None:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Build 16:9 editable PPTX from 1280x720 slide SVGs (v1.1)")
+    parser = argparse.ArgumentParser(description="Build 16:9 editable PPTX from 1280x720 slide SVGs")
     parser.add_argument("--slides", type=Path, required=True)
     parser.add_argument("--tokens", type=Path, default=None, help="05_design_tokens.json for native chart styling")
     parser.add_argument("--rendered", type=Path, default=None, help="Rendered PNG dir (required only for --mode svg)")
@@ -982,7 +1021,7 @@ def main() -> None:
 
     if args.mode == "native":
         print(
-            f"Built NATIVE EDITABLE PPTX v1.1 -> {args.out} | slides={slide_count} | "
+            f"Built NATIVE EDITABLE PPTX -> {args.out} | slides={slide_count} | "
             f"shapes={totals['shapes']} | unified_pills={totals['unified_pills']} | "
             f"textboxes={totals['textboxes']} | native_charts={totals['native_charts']} | "
             f"pictures={totals['pictures']}"

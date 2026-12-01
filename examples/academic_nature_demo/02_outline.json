@@ -1,0 +1,70 @@
+{
+  "deck_title": "面向变载工况的 PEMFC 电压衰退精准预测与寿命评估",
+  "theme": "academic-nature",
+  "cover": {
+    "title": "PEMFC 电压衰退预测与寿命评估",
+    "sub_title": "面向变载工况的电化学机理与多尺度时序融合框架",
+    "meta": "能源与控制课题组 ｜ 学术汇报样例"
+  },
+  "table_of_contents": {
+    "title": "目录",
+    "items": [
+      "研究背景：车用寿命目标与在线预测挑战",
+      "机理建模：痛点拆解与极化衰退耦合方程",
+      "实验对比：IEEE PHM 2014 基准评测与误差分析",
+      "结论展望：核心收益与车载边缘部署路线"
+    ]
+  },
+  "parts": [
+    {
+      "part_title": "01 研究背景",
+      "pages": [
+        {
+          "page_no": 3,
+          "title": "车用燃料电池寿命目标与公开评测基准",
+          "sub_tab": "应用挑战",
+          "takeaway": "车用重卡 25,000 小时寿命目标与 10% 压降红线，迫切需要高精度在线电压衰退预测",
+          "layout_archetype": "top-kpi-2col",
+          "visual_asset": "none",
+          "key_points": [
+            "US DOE 轻型车 8,000 h、重卡 25,000 h（终极 30,000 h）耐久性目标与 10% 压降 EOL 判据",
+            "IEEE PHM 2014 公开老化基准：5 片串联、100 cm²、70 A 稳态（FC1）与 5 kHz 纹波动态（FC2）"
+          ]
+        },
+        {
+          "page_no": 4,
+          "title": "可逆恢复干扰与机理—数据融合建模",
+          "sub_tab": "机理建模",
+          "takeaway": "以极化过电势方程约束趋势基线，叠加多尺度注意力分离可逆恢复与不可逆老化",
+          "layout_archetype": "problem-solution-split",
+          "visual_asset": "stix-math",
+          "key_points": [
+            "三大痛点：可逆电压恢复尖峰、变载纹波非平稳噪声、长周期预测误差累积",
+            "融合方案：电化学极化方程锚定长期趋势 + 信号分解/注意力机制追踪动态波动"
+          ]
+        }
+      ]
+    },
+    {
+      "part_title": "03 实验对比",
+      "pages": [
+        {
+          "page_no": 5,
+          "title": "IEEE PHM 2014 基准多模型预测精度对比",
+          "sub_tab": "基准评测",
+          "takeaway": "相比单一循环网络，机理约束与注意力融合框架在长周期变载预测中显著抑制漂移",
+          "layout_archetype": "table-chart-combo",
+          "visual_asset": "scienceplots-chart",
+          "key_points": [
+            "原生学术三线表对比 LSTM、GRU、Bi-LSTM+ESN 与注意力/机理融合框架特性与公开文献误差量级",
+            "SciencePlots 原生可改数柱状图直观呈现典型相对误差降幅"
+          ]
+        }
+      ]
+    }
+  ],
+  "end_page": {
+    "title": "核心结论与车载边缘部署路径",
+    "takeaway": "从机理锚定到边缘轻量化部署，为 PEMFC 全生命周期健康管理提供可靠底座"
+  }
+}

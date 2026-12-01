@@ -8,11 +8,12 @@
 
 ---
 
-## 6 套预设主题速查表
+## 7 套预设主题速查表
 
 | Theme ID | 中文风格 | 模式 | 融合 SciencePlots 色轮 | 适用场景 | 核心色（Canvas / Card / Accent1 / Accent2） |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | `tech-dark` | 科技暗黑 · 极客发布会 | Dark | `vibrant` (Paul Tol) | AI 架构、产品发布、硬核技术 | `#0B1020` / `#131B2E` / `#33BBEE` / `#EE7733` |
+| `contest-blue` | 竞赛深蓝 · 挑战杯 / 互联网+ | Dark | `vibrant` (Paul Tol) | 挑战杯/国创路演、工程竞赛、高对比大屏 | `#071A40` / `#0D2759` / `#22D3EE` / `#FFC83D` |
 | `apple-minimal` | 苹果极简 · 现代产品 | Light | `bright` (Paul Tol) | 产品介绍、年度复盘、极简路演 | `#F5F5F7` / `#FFFFFF` / `#0077BB` / `#4477AA` |
 | `mckinsey-consulting` | 麦肯锡咨询 · 战略决策 | Light | `high-contrast` (Paul Tol) | 商业计划、行业研究、管理层汇报 | `#FFFFFF` / `#F5F7FA` / `#004488` / `#DDAA33` |
 | `academic-nature` | 学术汇报 · Nature×SciencePlots | Light | `nature-semantic` | 论文答辩、组会、科研结题、竞赛 | `#FAFBFC` / `#FFFFFF` / `#0F4D92` / `#42949E` |

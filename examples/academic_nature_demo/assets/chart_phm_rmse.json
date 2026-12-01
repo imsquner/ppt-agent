@@ -1,0 +1,37 @@
+{
+  "type": "grouped_bar",
+  "title": "",
+  "native_show_title": false,
+  "categories": [
+    "LSTM",
+    "GRU",
+    "混合循环",
+    "机理+注意力"
+  ],
+  "series": [
+    {
+      "label": "FC1 稳态 (70 A)",
+      "values": [
+        28.4,
+        24.8,
+        16.5,
+        6.2
+      ]
+    },
+    {
+      "label": "FC2 纹波动态 (5 kHz)",
+      "values": [
+        36.2,
+        31.5,
+        22.8,
+        8.9
+      ]
+    }
+  ],
+  "ylabel": "预测均方根误差 RMSE (mV)",
+  "ylim": [
+    0,
+    46
+  ],
+  "annotate": true
+}

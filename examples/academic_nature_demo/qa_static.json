@@ -1,0 +1,191 @@
+{
+  "theme": "academic-nature",
+  "total_slides": 6,
+  "failed": 0,
+  "warned": 0,
+  "nav_chapters": [
+    "研究背景",
+    "机理建模",
+    "实验对比",
+    "结论展望"
+  ],
+  "nav_sub_chapters": {
+    "研究背景": [
+      "应用挑战",
+      "痛点拆解"
+    ],
+    "实验对比": [
+      "基准评测",
+      "误差分析"
+    ],
+    "结论展望": [
+      "核心结论",
+      "工程落地"
+    ]
+  },
+  "overall": "PASS",
+  "slides": [
+    {
+      "file": "slide_01.svg",
+      "status": "PASS",
+      "errors": [],
+      "warnings": [],
+      "nav_items": [],
+      "active_chapters": [],
+      "nav_sub_items": [],
+      "active_sub_items": [],
+      "nav_sub_chapter": "",
+      "nav_subtitle": "",
+      "telemetry": {
+        "char_count": 137,
+        "text_blocks": 7,
+        "font_size_min_px": 17.0,
+        "font_size_median_px": 22.0,
+        "font_size_max_px": 56.0
+      }
+    },
+    {
+      "file": "slide_02.svg",
+      "status": "PASS",
+      "errors": [],
+      "warnings": [],
+      "nav_items": [],
+      "active_chapters": [],
+      "nav_sub_items": [],
+      "active_sub_items": [],
+      "nav_sub_chapter": "",
+      "nav_subtitle": "",
+      "telemetry": {
+        "char_count": 190,
+        "text_blocks": 19,
+        "font_size_min_px": 15.0,
+        "font_size_median_px": 24.0,
+        "font_size_max_px": 60.0
+      }
+    },
+    {
+      "file": "slide_03.svg",
+      "status": "PASS",
+      "errors": [],
+      "warnings": [],
+      "nav_items": [
+        "研究背景",
+        "机理建模",
+        "实验对比",
+        "结论展望"
+      ],
+      "active_chapters": [
+        "研究背景"
+      ],
+      "nav_sub_items": [
+        "应用挑战",
+        "痛点拆解"
+      ],
+      "active_sub_items": [
+        "应用挑战"
+      ],
+      "nav_sub_chapter": "研究背景",
+      "nav_subtitle": "",
+      "telemetry": {
+        "char_count": 537,
+        "text_blocks": 34,
+        "font_size_min_px": 14.0,
+        "font_size_median_px": 20.0,
+        "font_size_max_px": 26.0
+      }
+    },
+    {
+      "file": "slide_04.svg",
+      "status": "PASS",
+      "errors": [],
+      "warnings": [],
+      "nav_items": [
+        "研究背景",
+        "机理建模",
+        "实验对比",
+        "结论展望"
+      ],
+      "active_chapters": [
+        "研究背景"
+      ],
+      "nav_sub_items": [
+        "应用挑战",
+        "痛点拆解"
+      ],
+      "active_sub_items": [
+        "痛点拆解"
+      ],
+      "nav_sub_chapter": "研究背景",
+      "nav_subtitle": "",
+      "telemetry": {
+        "char_count": 362,
+        "text_blocks": 23,
+        "font_size_min_px": 14.0,
+        "font_size_median_px": 20.0,
+        "font_size_max_px": 26.0
+      }
+    },
+    {
+      "file": "slide_05.svg",
+      "status": "PASS",
+      "errors": [],
+      "warnings": [],
+      "nav_items": [
+        "研究背景",
+        "机理建模",
+        "实验对比",
+        "结论展望"
+      ],
+      "active_chapters": [
+        "实验对比"
+      ],
+      "nav_sub_items": [
+        "基准评测",
+        "误差分析"
+      ],
+      "active_sub_items": [
+        "基准评测"
+      ],
+      "nav_sub_chapter": "实验对比",
+      "nav_subtitle": "",
+      "telemetry": {
+        "char_count": 329,
+        "text_blocks": 34,
+        "font_size_min_px": 14.0,
+        "font_size_median_px": 18.0,
+        "font_size_max_px": 26.0
+      }
+    },
+    {
+      "file": "slide_06.svg",
+      "status": "PASS",
+      "errors": [],
+      "warnings": [],
+      "nav_items": [
+        "研究背景",
+        "机理建模",
+        "实验对比",
+        "结论展望"
+      ],
+      "active_chapters": [
+        "结论展望"
+      ],
+      "nav_sub_items": [
+        "核心结论",
+        "工程落地"
+      ],
+      "active_sub_items": [
+        "核心结论"
+      ],
+      "nav_sub_chapter": "结论展望",
+      "nav_subtitle": "",
+      "telemetry": {
+        "char_count": 360,
+        "text_blocks": 29,
+        "font_size_min_px": 14.0,
+        "font_size_median_px": 20.0,
+        "font_size_max_px": 34.0
+      }
+    }
+  ]
+}

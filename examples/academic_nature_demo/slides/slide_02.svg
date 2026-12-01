@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1280 720" width="1280" height="720">
+  <rect x="0" y="0" width="1280" height="720" fill="#FAFBFC"/>
+  <polygon points="0,0 390,0 456,720 0,720" fill="#E8F0F8"/>
+  <rect x="52" y="206" width="60" height="6" rx="3" fill="#0F4D92"/>
+  <text x="52" y="280" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="60" font-weight="700" fill="#0F4D92">目录</text>
+  <text x="52" y="328" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="26" font-weight="700" fill="#42949E">CONTENTS</text>
+  <text x="52" y="392" data-flow="paragraph" data-box-w="324" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="20" fill="#4D4D4D"><tspan x="52" dy="0">聚焦</tspan><tspan fill="#0F4D92" font-weight="700">变载电压衰退预测</tspan><tspan>，打通电化</tspan><tspan x="52" dy="32">学机理约束到全寿命评估闭环。</tspan></text>
+  <rect x="496" y="116" width="724" height="104" rx="16" fill="#FFFFFF" stroke="#D8DEE9" stroke-width="1.3"/>
+  <rect x="514" y="136" width="64" height="64" rx="14" fill="#0F4D92"/>
+  <text x="546" y="177" text-anchor="middle" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="24" font-weight="700" fill="#FFFFFF">01</text>
+  <text x="602" y="162" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="25" font-weight="700" fill="#272727">研究背景</text>
+  <text x="602" y="194" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="19" fill="#4D4D4D">US DOE 车用寿命目标与 PHM 2014 评测协议</text>
+  <rect x="1063" y="151" width="137" height="34" rx="17" fill="#E8F0F8" stroke="#D8DEE9" stroke-width="1.2"/>
+  <text x="1131" y="173" text-anchor="middle" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#0F4D92">P03 · 应用挑战</text>
+  <rect x="496" y="244" width="724" height="104" rx="16" fill="#FFFFFF" stroke="#D8DEE9" stroke-width="1.3"/>
+  <rect x="514" y="264" width="64" height="64" rx="14" fill="#0F4D92"/>
+  <text x="546" y="305" text-anchor="middle" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="24" font-weight="700" fill="#FFFFFF">02</text>
+  <text x="602" y="290" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="25" font-weight="700" fill="#272727">机理建模</text>
+  <text x="602" y="322" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="19" fill="#4D4D4D">可逆恢复痛点拆解与极化衰退耦合建模</text>
+  <rect x="1063" y="279" width="137" height="34" rx="17" fill="#E8F0F8" stroke="#D8DEE9" stroke-width="1.2"/>
+  <text x="1131" y="301" text-anchor="middle" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#0F4D92">P04 · 痛点拆解</text>
+  <rect x="496" y="372" width="724" height="104" rx="16" fill="#FFFFFF" stroke="#D8DEE9" stroke-width="1.3"/>
+  <rect x="514" y="392" width="64" height="64" rx="14" fill="#0F4D92"/>
+  <text x="546" y="433" text-anchor="middle" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="24" font-weight="700" fill="#FFFFFF">03</text>
+  <text x="602" y="418" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="25" font-weight="700" fill="#272727">实验对比</text>
+  <text x="602" y="450" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="19" fill="#4D4D4D">稳态 FC1 与纹波动态 FC2 多模型误差评测</text>
+  <rect x="1063" y="407" width="137" height="34" rx="17" fill="#E8F0F8" stroke="#D8DEE9" stroke-width="1.2"/>
+  <text x="1131" y="429" text-anchor="middle" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#0F4D92">P05 · 基准评测</text>
+  <rect x="496" y="500" width="724" height="104" rx="16" fill="#FFFFFF" stroke="#D8DEE9" stroke-width="1.3"/>
+  <rect x="514" y="520" width="64" height="64" rx="14" fill="#0F4D92"/>
+  <text x="546" y="561" text-anchor="middle" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="24" font-weight="700" fill="#FFFFFF">04</text>
+  <text x="602" y="546" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="25" font-weight="700" fill="#272727">结论展望</text>
+  <text x="602" y="578" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="19" fill="#4D4D4D">核心量化收益与车载边缘轻量化部署路线</text>
+  <rect x="1063" y="535" width="137" height="34" rx="17" fill="#E8F0F8" stroke="#D8DEE9" stroke-width="1.2"/>
+  <text x="1131" y="557" text-anchor="middle" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#0F4D92">P06 · 工程落地</text>
+</svg>

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1280 720" width="1280" height="720">
+  <rect x="0" y="0" width="1280" height="720" fill="#FAFBFC"/>
+  <rect x="48" y="18" width="6" height="30" rx="3" fill="#0F4D92"/>
+  <text x="64" y="44" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="26" font-weight="700" fill="#42949E">01</text>
+  <text x="104" y="44" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="26" font-weight="700" fill="#0F4D92">车用寿命目标与公开评测基准</text>
+  <rect x="762" y="17" width="110" height="32" rx="16" fill="#0F4D92"/>
+  <text x="817" y="38" text-anchor="middle" data-role="nav-item" data-active="true" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">研究背景</text>
+  <text x="937" y="38" text-anchor="middle" data-role="nav-item" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#767676">机理建模</text>
+  <text x="1057" y="38" text-anchor="middle" data-role="nav-item" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#767676">实验对比</text>
+  <text x="1177" y="38" text-anchor="middle" data-role="nav-item" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#767676">结论展望</text>
+  <line x1="48" y1="60" x2="1232" y2="60" stroke="#0F4D92" stroke-width="1.6"/>
+  <text x="64" y="85" data-role="nav-sub" data-active="true" data-chapter="研究背景" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#0F4D92">应用挑战</text>
+  <rect x="64" y="91" width="61" height="3" rx="1.5" fill="#0F4D92"/>
+  <text x="141" y="85" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="14" fill="#D8DEE9">|</text>
+  <text x="161" y="85" data-role="nav-sub" data-chapter="研究背景" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="15" font-weight="400" fill="#767676">痛点拆解</text>
+  <line x1="48" y1="96" x2="1232" y2="96" stroke="#D8DEE9" stroke-width="1.0" stroke-opacity="0.6"/>
+  <rect x="48" y="118" width="376" height="184" rx="12" fill="#EBF2FA" stroke="#0F4D92" stroke-width="1.3"/>
+  <rect x="66" y="118" width="340" height="4" rx="2" fill="#0F4D92"/>
+  <text x="236" y="208" text-anchor="middle" data-role="kpi" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="54" font-weight="700" fill="#0F4D92"><tspan font-size="20" font-weight="700" fill="#4D4D4D">重卡目标 </tspan><tspan font-size="54" font-weight="700" fill="#0F4D92">25,000</tspan><tspan font-size="20" font-weight="700" fill="#4D4D4D"> h</tspan></text>
+  <text x="236" y="242" text-anchor="middle" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="20" font-weight="700" fill="#272727">US DOE 重型商用车寿命</text>
+  <text x="236" y="269" text-anchor="middle" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="16" fill="#4D4D4D">轻型乘用车 8,000 h / 终极 30,000 h</text>
+  <rect x="452" y="118" width="376" height="184" rx="12" fill="#FFFFFF" stroke="#D8DEE9" stroke-width="1.3"/>
+  <rect x="470" y="118" width="340" height="4" rx="2" fill="#B64342"/>
+  <text x="640" y="208" text-anchor="middle" data-role="kpi" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="54" font-weight="700" fill="#B64342"><tspan font-size="20" font-weight="700" fill="#4D4D4D">压降红线 </tspan><tspan font-size="54" font-weight="700" fill="#B64342">10%</tspan></text>
+  <text x="640" y="242" text-anchor="middle" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="20" font-weight="700" fill="#272727">电堆寿命终点 (EOL) 判据</text>
+  <text x="640" y="269" text-anchor="middle" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="16" fill="#4D4D4D">额定电流下电压衰减 10% 即失效</text>
+  <rect x="856" y="118" width="376" height="184" rx="12" fill="#FFFFFF" stroke="#D8DEE9" stroke-width="1.3"/>
+  <rect x="874" y="118" width="340" height="4" rx="2" fill="#42949E"/>
+  <text x="1044" y="208" text-anchor="middle" data-role="kpi" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="54" font-weight="700" fill="#42949E"><tspan font-size="20" font-weight="700" fill="#4D4D4D">连续老化 </tspan><tspan font-size="54" font-weight="700" fill="#42949E">1,000+</tspan><tspan font-size="20" font-weight="700" fill="#4D4D4D"> h</tspan></text>
+  <text x="1044" y="242" text-anchor="middle" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="20" font-weight="700" fill="#272727">IEEE PHM 2014 公开基准</text>
+  <text x="1044" y="269" text-anchor="middle" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="16" fill="#4D4D4D">5 片串联 · 100 cm² · 70 A 稳态/纹波</text>
+  <rect x="48" y="324" width="578" height="308" rx="12" fill="#FFFFFF" stroke="#D8DEE9" stroke-width="1.2"/>
+  <text x="72" y="364" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="23" font-weight="700" fill="#272727">商业化寿命瓶颈与预警刚需</text>
+  <rect x="514" y="340" width="92" height="32" rx="16" fill="#E8F0F8" stroke="#0F4D92" stroke-width="1.2"/>
+  <text x="560" y="361" text-anchor="middle" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#0F4D92">US DOE</text>
+  <text x="72" y="396" data-flow="paragraph" data-box-w="526" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="20" fill="#4D4D4D"><tspan x="72" dy="0">重卡燃料电池需跨越</tspan><tspan fill="#0F4D92" font-weight="700">25,000 小时</tspan><tspan>耐久性门槛，电堆电压降</tspan><tspan x="72" dy="32">超</tspan><tspan fill="#B64342" font-weight="700">10%</tspan><tspan>即引发爬坡功率不足与效率骤降。</tspan></text>
+  <text x="72" y="478" data-flow="paragraph" data-box-w="526" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="20" fill="#4D4D4D"><tspan x="72" dy="0">提前数百小时预估</tspan><tspan fill="#0F4D92" font-weight="700">电压衰退轨迹</tspan><tspan>，是实现主动水热控制与</tspan><tspan x="72" dy="32">预防性维保的核心前提。</tspan></text>
+  <rect x="72" y="556" width="530" height="56" rx="10" fill="#EBF2FA" stroke="#D8DEE9" stroke-width="1.0"/>
+  <text x="158" y="590" text-anchor="middle" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="16" font-weight="700" fill="#4D4D4D">乘用车 8,000 h</text>
+  <text x="242" y="590" text-anchor="middle" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="16" font-weight="700" fill="#0F4D92">→</text>
+  <text x="336" y="590" text-anchor="middle" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="17" font-weight="700" fill="#0F4D92">重卡 25,000 h</text>
+  <text x="430" y="590" text-anchor="middle" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="16" font-weight="700" fill="#0F4D92">→</text>
+  <text x="518" y="590" text-anchor="middle" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="16" font-weight="700" fill="#2E8B57">终极 30,000 h</text>
+  <rect x="654" y="324" width="578" height="308" rx="12" fill="#FFFFFF" stroke="#D8DEE9" stroke-width="1.2"/>
+  <text x="678" y="364" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="23" font-weight="700" fill="#272727">IEEE PHM 2014 国际双工况基准</text>
+  <rect x="1120" y="340" width="92" height="32" rx="16" fill="#E8F0F8" stroke="#0F4D92" stroke-width="1.2"/>
+  <text x="1166" y="361" text-anchor="middle" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#0F4D92">FCLAB</text>
+  <text x="678" y="396" data-flow="paragraph" data-box-w="526" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="20" fill="#4D4D4D"><tspan x="678" dy="0" fill="#0F4D92" font-weight="700">FC1 稳态</tspan><tspan>：70 A 恒流老化超 1,000 h，叠加周期标定导致</tspan><tspan x="678" dy="32">的</tspan><tspan fill="#0F4D92" font-weight="700">可逆电压恢复</tspan><tspan>，考验长期趋势拟合。</tspan></text>
+  <text x="678" y="478" data-flow="paragraph" data-box-w="526" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="20" fill="#4D4D4D"><tspan x="678" dy="0" fill="#0F4D92" font-weight="700">FC2 动态</tspan><tspan>：70 A 叠加 ±10%（5 kHz）三角波纹波，伴随强</tspan><tspan x="678" dy="32">非平稳波动，最贴近车载变载环境。</tspan></text>
+  <rect x="678" y="556" width="256" height="56" rx="10" fill="#F1F5F9" stroke="#D8DEE9" stroke-width="1.0"/>
+  <text x="806" y="590" text-anchor="middle" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="16" font-weight="700" fill="#0F4D92">FC1：70 A 恒流 · 稳态基准</text>
+  <rect x="952" y="556" width="256" height="56" rx="10" fill="#F1F5F9" stroke="#42949E" stroke-width="1.0"/>
+  <text x="1080" y="590" text-anchor="middle" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="16" font-weight="700" fill="#42949E">FC2：70±7 A · 5 kHz 纹波</text>
+  <rect x="0" y="656" width="1280" height="64" fill="#0F4D92"/>
+  <text x="640" y="696" text-anchor="middle" data-role="takeaway-banner" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="21" font-weight="700" fill="#FFFFFF"><tspan fill="#FFFFFF" font-weight="700">面对重卡</tspan><tspan fill="#F2C94C" font-weight="700">25,000 小时</tspan><tspan fill="#FFFFFF" font-weight="700">寿命目标与</tspan><tspan fill="#F2C94C" font-weight="700">10% 压降</tspan><tspan fill="#FFFFFF" font-weight="700">红线，高精度在线电压预测势在必行</tspan></text>
+</svg>

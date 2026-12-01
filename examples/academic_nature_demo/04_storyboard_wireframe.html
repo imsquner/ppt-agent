@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<title>Stage 4 黑白线框策划稿 · PEMFC 电压衰退预测</title>
+<style>
+  body { font-family: "Microsoft YaHei", sans-serif; background: #f2f2f2; color: #222; margin: 24px; }
+  h1 { font-size: 22px; margin-bottom: 6px; }
+  p.meta { color: #666; font-size: 13px; margin-top: 0; margin-bottom: 20px; }
+  .grid { display: grid; grid-template-columns: repeat(2, 640px); gap: 20px; }
+  .slide { width: 640px; height: 360px; background: #fff; border: 2px solid #333; box-sizing: border-box; padding: 14px; position: relative; }
+  .tag { font-size: 11px; font-weight: 700; color: #555; border: 1px solid #999; display: inline-block; padding: 2px 6px; margin-bottom: 8px; }
+  .box { border: 1.5px dashed #666; padding: 8px; margin: 6px 0; font-size: 12px; background: #fafafa; }
+  .row { display: flex; gap: 10px; }
+  .col { flex: 1; }
+  .bar { position: absolute; left: 0; right: 0; bottom: 0; background: #333; color: #fff; font-size: 11px; text-align: center; padding: 6px; }
+</style>
+</head>
+<body>
+  <h1>Stage 4 黑白线框策划稿（1280×720 → 1:2 预览）</h1>
+  <p class="meta">主题：academic-nature ｜ 6 页架构 ｜ 锁定每页版式、字数上限与资产槽位坐标</p>
+  <div class="grid">
+    <div class="slide">
+      <div class="tag">P01 · open-cover（无框开放封面）</div>
+      <div class="row" style="height:280px;">
+        <div class="col" style="flex:1.15;">
+          <div class="box">主标题：PEMFC 电压衰退预测与寿命评估<br/>副标题：电化学机理约束 × 多尺度时序学习<br/>简介（≤45字）+ 2 枚赛道/主题胶囊</div>
+        </div>
+        <div class="col">
+          <div class="box" style="height:240px;">[AI 锁色科研配图槽位]<br/>x=740, y=108, w=480, h=480<br/>assets/pemfc_cover_hero.png<br/>纯白无缝底 + Nature 蓝绿</div>
+        </div>
+      </div>
+    </div>
+    <div class="slide">
+      <div class="tag">P02 · toc-banner（左斜切锚点目录）</div>
+      <div class="row" style="height:280px;">
+        <div class="col" style="flex:0.55;"><div class="box" style="height:240px;">左斜切多边形<br/>目录 / CONTENTS<br/>一句话导语</div></div>
+        <div class="col"><div class="box">01 研究背景</div><div class="box">02 机理建模</div><div class="box">03 实验对比</div><div class="box">04 结论展望</div></div>
+      </div>
+    </div>
+    <div class="slide">
+      <div class="tag">P03 · top-kpi-2col（两级页眉：研究背景 | 应用挑战）</div>
+      <div class="row"><div class="box col">KPI 1: 25,000 h（DOE 重卡）</div><div class="box col">KPI 2: 10% 压降（EOL 红线）</div><div class="box col">KPI 3: >1,000 h（PHM 2014）</div></div>
+      <div class="row"><div class="box col" style="height:140px;">左卡：DOE 寿命目标与车用挑战（行内蓝/红关键词）</div><div class="box col" style="height:140px;">右卡：IEEE PHM 2014 FC1/FC2 基准协议</div></div>
+      <div class="bar">底部通栏金句条：重卡 25,000 小时寿命目标与 10% 压降红线</div>
+    </div>
+    <div class="slide">
+      <div class="tag">P04 · problem-solution-split（两级页眉：研究背景 | 机理建模）</div>
+      <div class="row" style="height:250px;">
+        <div class="box col" style="flex:0.85;">左虚线痛点卡：可逆恢复尖峰 / 5kHz 纹波噪声 / 长程误差累积</div>
+        <div class="box col" style="flex:1.15;">右实线解法卡：STIX 极化衰退公式 + 机理—注意力解耦框架</div>
+      </div>
+      <div class="bar">底部通栏金句条：极化方程锚定长期趋势，注意力分离可逆恢复</div>
+    </div>
+    <div class="slide">
+      <div class="tag">P05 · table-chart-combo（两级页眉：实验对比 | 基准评测）</div>
+      <div class="row" style="height:250px;">
+        <div class="box col">左：原生学术三线表（LSTM / GRU / 混合循环 / 机理-注意力融合）</div>
+        <div class="box col">右：SciencePlots 原生可改数柱状图（assets/chart_phm_rmse.json）</div>
+      </div>
+      <div class="bar">底部通栏金句条：长周期变载预测误差显著收敛，尾段漂移受控</div>
+    </div>
+    <div class="slide">
+      <div class="tag">P06 · keynote-closing（两级页眉：结论展望 | 核心结论）</div>
+      <div class="box">顶部总结句 + 3 枚核心量化锚点</div>
+      <div class="row"><div class="box col">01 在线轻量化推理</div><div class="box col">02 变载工况鲁棒泛化</div><div class="box col">03 寿命预警与运维闭环</div></div>
+      <div class="bar">底部通栏收束条：机理约束 × 时序学习，护航燃料电池全生命周期</div>
+    </div>
+  </div>
+</body>
+</html>

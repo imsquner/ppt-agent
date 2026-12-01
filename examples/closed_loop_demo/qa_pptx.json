@@ -1,5 +1,5 @@
 {
-  "pptx": "C:\\Users\\高子明\\.gemini\\antigravity\\scratch\\ppt-agent\\examples\\closed_loop_demo\\demo_deck.pptx",
+  "pptx": "examples\\closed_loop_demo\\demo_deck.pptx",
   "theme": "tech-dark",
   "backend": "PowerPoint COM",
   "overall": "PASS",
@@ -25,7 +25,7 @@
         },
         {
           "hex": "#111A2C",
-          "weight": 0.182,
+          "weight": 0.1819,
           "nearest_token": "token:card_bg",
           "delta_e": 1.01,
           "luminance": 25.4
@@ -46,7 +46,7 @@
         },
         {
           "hex": "#0B1021",
-          "weight": 0.0269,
+          "weight": 0.0268,
           "nearest_token": "token:canvas_bg",
           "delta_e": 0.78,
           "luminance": 16.4
@@ -80,7 +80,7 @@
       "mode": "dark",
       "expected_bg": "#0B1020",
       "harmony_score": 100.0,
-      "weighted_delta_e": 1.09,
+      "weighted_delta_e": 1.13,
       "edge_delta_e": 1.97,
       "polarity_clash_ratio": 0.0,
       "status": "PASS",
@@ -88,45 +88,38 @@
       "dominant_colors": [
         {
           "hex": "#141B2E",
-          "weight": 0.3826,
+          "weight": 0.3677,
           "nearest_token": "token:card_bg",
           "delta_e": 0.35,
           "luminance": 27.1
         },
         {
           "hex": "#0B1020",
-          "weight": 0.3451,
+          "weight": 0.3584,
           "nearest_token": "token:canvas_bg",
           "delta_e": 0.0,
           "luminance": 16.3
         },
         {
-          "hex": "#324659",
-          "weight": 0.1448,
+          "hex": "#314559",
+          "weight": 0.1526,
           "nearest_token": "tint:text_primary@0.15",
-          "delta_e": 5.68,
-          "luminance": 66.2
+          "delta_e": 5.6,
+          "luminance": 65.3
         },
         {
           "hex": "#0A0E1E",
-          "weight": 0.0413,
+          "weight": 0.041,
           "nearest_token": "token:canvas_bg",
           "delta_e": 0.86,
           "luminance": 14.6
         },
         {
-          "hex": "#0F1525",
-          "weight": 0.0318,
+          "hex": "#101525",
+          "weight": 0.0356,
           "nearest_token": "token:canvas_bg",
-          "delta_e": 2.14,
-          "luminance": 21.0
-        },
-        {
-          "hex": "#0A1020",
-          "weight": 0.0308,
-          "nearest_token": "token:canvas_bg",
-          "delta_e": 0.29,
-          "luminance": 16.0
+          "delta_e": 2.21,
+          "luminance": 21.3
         },
         {
           "hex": "#0B101F",
@@ -136,8 +129,15 @@
           "luminance": 16.2
         },
         {
+          "hex": "#0A1020",
+          "weight": 0.0179,
+          "nearest_token": "token:canvas_bg",
+          "delta_e": 0.29,
+          "luminance": 16.0
+        },
+        {
           "hex": "#0B1122",
-          "weight": 0.0037,
+          "weight": 0.0069,
           "nearest_token": "token:canvas_bg",
           "delta_e": 1.05,
           "luminance": 17.1

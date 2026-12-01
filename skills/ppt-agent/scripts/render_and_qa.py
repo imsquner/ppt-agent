@@ -16,7 +16,25 @@ import tempfile
 from pathlib import Path
 from typing import Any
 
-from palette_engine import audit_image_harmony, get_theme
+from PIL import Image
+
+from palette_engine import audit_image_harmony, get_theme, hex_to_rgb
+
+
+def measure_visual_coverage(png_path: Path, canvas_bg_hex: str) -> dict[str, float]:
+    """Compute objective non-background visual coverage (%) for Visual Critic telemetry (no hard fail)."""
+    bg_r, bg_g, bg_b = hex_to_rgb(canvas_bg_hex)
+    with Image.open(png_path) as im:
+        small = im.convert("RGB").resize((320, 180), Image.Resampling.BILINEAR)
+        pixels = list(small.getdata())
+    total = max(len(pixels), 1)
+    non_bg = sum(
+        1
+        for r, g, b in pixels
+        if (abs(r - bg_r) + abs(g - bg_g) + abs(b - bg_b)) > 24
+    )
+    cov = round(non_bg * 100.0 / total, 1)
+    return {"visual_coverage_pct": cov, "blank_canvas_pct": round(100.0 - cov, 1)}
 
 
 def find_browser() -> Path:
@@ -108,10 +126,12 @@ def main() -> None:
         png_out = args.out_dir / f"{svg_file.stem}.png"
         render_svg_to_png(browser, svg_file, png_out, scale_factor=args.scale)
         audit = audit_image_harmony(png_out, theme, slot_bg=theme["tokens"]["canvas_bg"])
+        audit.update(measure_visual_coverage(png_out, theme["tokens"]["canvas_bg"]))
         slide_audits.append(audit)
         print(
             f"  Rendered & audited {svg_file.name} -> {png_out.name} | "
-            f"[{audit['status']}] harmony={audit['harmony_score']}/100 (ΔE={audit['weighted_delta_e']})"
+            f"[{audit['status']}] harmony={audit['harmony_score']}/100 (ΔE={audit['weighted_delta_e']}, "
+            f"coverage={audit['visual_coverage_pct']}%)"
         )
 
     asset_audits: list[dict[str, Any]] = []

@@ -658,6 +658,82 @@
         ],
         "harmony_max_delta_e": 36.0
       }
+    },
+    "contest-blue": {
+      "id": "contest-blue",
+      "name": "竞赛深蓝 · 挑战杯 / 互联网+ 路演",
+      "mode": "dark",
+      "best_for": [
+        "挑战杯 / 互联网+ 国赛路演",
+        "工程创新竞赛答辩",
+        "硬核科技项目融资路演",
+        "高对比大屏展示"
+      ],
+      "scienceplots_cycle": "vibrant",
+      "tokens": {
+        "canvas_bg": "#071A40",
+        "card_bg": "#0D2759",
+        "card_alt_bg": "#133473",
+        "card_highlight_bg": "#103B75",
+        "border": "#255094",
+        "border_accent": "#22D3EE",
+        "text_primary": "#F4F8FF",
+        "text_secondary": "#C4D7F2",
+        "text_muted": "#7EA0CE",
+        "accent_primary": "#22D3EE",
+        "accent_secondary": "#FFC83D",
+        "accent_tertiary": "#38BDF8",
+        "accent_soft": "#123E78",
+        "semantic_positive": "#34D399",
+        "semantic_warning": "#FFC83D",
+        "semantic_negative": "#F87171"
+      },
+      "chart_cycle": [
+        "#22D3EE",
+        "#FFC83D",
+        "#38BDF8",
+        "#34D399",
+        "#F87171",
+        "#A78BFA",
+        "#94A3B8"
+      ],
+      "typography": {
+        "font_sans": "'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', 'Segoe UI', Arial, sans-serif",
+        "font_mono": "'Consolas', 'Source Code Pro', monospace",
+        "cover_title": 52,
+        "page_title": 30,
+        "section_eyebrow": 14,
+        "card_title": 22,
+        "body": 18,
+        "caption": 14,
+        "kpi_number": 52
+      },
+      "geometry": {
+        "viewbox_w": 1280,
+        "viewbox_h": 720,
+        "margin_x": 48,
+        "header_y": 34,
+        "content_top": 112,
+        "content_bottom": 656,
+        "gutter": 20,
+        "card_radius": 14
+      },
+      "image_policy": {
+        "seamless_bg_hex": "#0D2759",
+        "canvas_bg_hex": "#071A40",
+        "primary_hex": "#22D3EE",
+        "secondary_hex": "#FFC83D",
+        "tertiary_hex": "#38BDF8",
+        "style_directive": "Deep royal competition navy studio aesthetic (#071A40 / #0D2759 seamless background), luminous electric cyan (#22D3EE) structural highlights and warm competition gold (#FFC83D) focal accents, sleek architectural 3D hardware render, clean negative space, zero text inside image",
+        "forbidden_elements": [
+          "white rectangular background",
+          "pure #FFFFFF backdrop",
+          "garish rainbow gradients",
+          "cluttered text inside image",
+          "watermarks"
+        ],
+        "harmony_max_delta_e": 38.0
+      }
     }
   }
 }
