@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1280 720" width="1280" height="720">
+  <rect x="0" y="0" width="1280" height="720" fill="#FAFBFC"/>
+  <rect x="48" y="18" width="6" height="30" rx="3" fill="#0F4D92"/>
+  <text x="64" y="44" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="26" font-weight="700" fill="#42949E">04</text>
+  <text x="104" y="44" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="26" font-weight="700" fill="#0F4D92">全链路闭环达成搬运目标，迈向实机传感与具身协同</text>
+  <text x="817" y="38" text-anchor="middle" data-role="nav-item" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#767676">研究背景</text>
+  <text x="937" y="38" text-anchor="middle" data-role="nav-item" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#767676">系统架构</text>
+  <text x="1057" y="38" text-anchor="middle" data-role="nav-item" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#767676">协同控制</text>
+  <rect x="1122" y="17" width="110" height="32" rx="16" fill="#0F4D92"/>
+  <text x="1177" y="38" text-anchor="middle" data-role="nav-item" data-active="true" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">实验验证</text>
+  <line x1="48" y1="60" x2="1232" y2="60" stroke="#0F4D92" stroke-width="1.6"/>
+  <text x="64" y="85" data-role="nav-sub" data-chapter="实验验证" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="15" font-weight="400" fill="#767676">01 仿真基准对比</text>
+  <text x="193" y="85" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="14" fill="#D8DEE9">|</text>
+  <text x="213" y="85" data-role="nav-sub" data-active="true" data-chapter="实验验证" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#0F4D92">02 总结与展望</text>
+  <rect x="213" y="91" width="98" height="3" rx="1.5" fill="#0F4D92"/>
+  <line x1="48" y1="96" x2="1232" y2="96" stroke="#D8DEE9" stroke-width="1.0" stroke-opacity="0.6"/>
+  <rect x="48" y="114" width="572" height="520" rx="12" fill="#EBF2FA" stroke="#0F4D92" stroke-width="1.6"/>
+  <rect x="64" y="114" width="540" height="4" rx="2" fill="#0F4D92"/>
+  <text x="72" y="154" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="23" font-weight="700" fill="#272727">三大设计成果闭环总结</text>
+  <rect x="478" y="130" width="122" height="32" rx="16" fill="#E8F0F8" stroke="#0F4D92" stroke-width="1.2"/>
+  <text x="539" y="151" text-anchor="middle" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#0F4D92">仿真验证通过</text>
+  <rect x="74" y="186" width="152" height="32" rx="16" fill="#FFFFFF" stroke="#0F4D92" stroke-width="1.2"/>
+  <text x="150" y="207" text-anchor="middle" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#0F4D92">[0.35, 0.48] m</text>
+  <text x="74" y="240" data-flow="paragraph" data-box-w="520" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="19" fill="#4D4D4D"><tspan x="74" dy="0" fill="#0F4D92" font-weight="700">1. 工作空间锚定停靠分析：</tspan><tspan> 由 5,200 组采样推导出核心抓</tspan><tspan x="74" dy="29">取区与 0.22 m 硬限，串联双位姿无碰撞逆解与 98% 覆盖门控。</tspan></text>
+  <rect x="74" y="332" width="166" height="32" rx="16" fill="#FFFFFF" stroke="#42949E" stroke-width="1.2"/>
+  <text x="157" y="353" text-anchor="middle" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#42949E">158.79 s · 5/5 核验</text>
+  <text x="74" y="386" data-flow="paragraph" data-box-w="520" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="19" fill="#4D4D4D"><tspan x="74" dy="0" fill="#0F4D92" font-weight="700">2. 多阶段平滑交接控制链：</tspan><tspan> 在 [0.50, 0.85] m 核验零速</tspan><tspan x="74" dy="29">与时效后移交 50 Hz 近场对接，顺利完成 5 件搬运与核验。</tspan></text>
+  <rect x="74" y="478" width="168" height="32" rx="16" fill="#E8F5EE" stroke="#2E8B57" stroke-width="1.2"/>
+  <text x="158" y="499" text-anchor="middle" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#2E8B57">C3 完成率 87.5%</text>
+  <text x="74" y="532" data-flow="paragraph" data-box-w="520" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="19" fill="#4D4D4D"><tspan x="74" dy="0" fill="#0F4D92" font-weight="700">3. 大规模多批次量化评估：</tspan><tspan> 基于 15 批 288 轮仿真（509 </tspan><tspan x="74" dy="29">项中位 33.4 s），证明 C3 配置兼顾效率与避碰余量。</tspan></text>
+  <rect x="640" y="114" width="592" height="520" rx="12" fill="#FFFFFF" stroke="#D8DEE9" stroke-width="1.2"/>
+  <text x="664" y="154" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="23" font-weight="700" fill="#272727">Sim-to-Real 实机迁移三步补全</text>
+  <rect x="1075" y="130" width="137" height="32" rx="16" fill="#E8F0F8" stroke="#0F4D92" stroke-width="1.2"/>
+  <text x="1143" y="151" text-anchor="middle" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#0F4D92">下一步演进路线</text>
+  <rect x="664" y="182" width="544" height="122" rx="10" fill="#F1F5F9" stroke="#0F4D92" stroke-width="1.2"/>
+  <rect x="682" y="198" width="134" height="30" rx="15" fill="#0F4D92" stroke="#0F4D92" stroke-width="1.2"/>
+  <text x="749" y="218" text-anchor="middle" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">01 抓得住</text>
+  <text x="682" y="248" data-flow="paragraph" data-box-w="508" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="18" fill="#4D4D4D"><tspan x="682" dy="0">以 </tspan><tspan fill="#0F4D92" font-weight="700">真实夹爪开度/电流与滑移检测</tspan><tspan> 替代仿真刚体绑定，统计</tspan><tspan x="682" dy="27">真实夹持成功与滑落率。</tspan></text>
+  <rect x="664" y="324" width="544" height="122" rx="10" fill="#F1F5F9" stroke="#42949E" stroke-width="1.2"/>
+  <rect x="682" y="340" width="134" height="30" rx="15" fill="#42949E" stroke="#42949E" stroke-width="1.2"/>
+  <text x="749" y="360" text-anchor="middle" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">02 验得出</text>
+  <text x="682" y="390" data-flow="paragraph" data-box-w="508" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="18" fill="#4D4D4D"><tspan x="682" dy="0">用 </tspan><tspan fill="#0F4D92" font-weight="700">槽位在线视觉/传感观测</tspan><tspan> 替代仿真模型真值判定，配合配</tspan><tspan x="682" dy="27">对试验测量端到端制动余量。</tspan></text>
+  <rect x="664" y="466" width="544" height="122" rx="10" fill="#F1F5F9" stroke="#2E8B57" stroke-width="1.2"/>
+  <rect x="682" y="482" width="134" height="30" rx="15" fill="#2E8B57" stroke="#2E8B57" stroke-width="1.2"/>
+  <text x="749" y="502" text-anchor="middle" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">03 看得稳</text>
+  <text x="682" y="532" data-flow="paragraph" data-box-w="508" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="18" fill="#4D4D4D"><tspan x="682" dy="0">完成实体 </tspan><tspan fill="#0F4D92" font-weight="700">手眼标定与跨光照/遮挡深度滤波测试</tspan><tspan>，降低背景</tspan><tspan x="682" dy="27">深度混叠并探索具身协同。</tspan></text>
+  <rect x="0" y="658" width="1280" height="62" fill="#0F4D92"/>
+  <text x="640" y="697" text-anchor="middle" data-role="takeaway-banner" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="21" font-weight="700" fill="#FFFFFF"><tspan fill="#FFFFFF" font-weight="700">感谢各位老师聆听 · 敬请批评指正</tspan></text>
+</svg>

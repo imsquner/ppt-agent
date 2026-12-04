@@ -1,0 +1,154 @@
+{
+  "theme": "academic-nature",
+  "browser": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "scale_factor": 1.5,
+  "overall": "PASS",
+  "slide_count": 1,
+  "asset_count": 1,
+  "slides": [
+    {
+      "image": "examples\\pemfc_paper_figure\\rendered\\slide_01.png",
+      "theme": "academic-nature",
+      "mode": "light",
+      "expected_bg": "#FAFBFC",
+      "harmony_score": 97.8,
+      "weighted_delta_e": 2.33,
+      "edge_delta_e": 23.48,
+      "polarity_clash_ratio": 0.0,
+      "status": "PASS",
+      "issues": [],
+      "dominant_colors": [
+        {
+          "hex": "#FFFFFF",
+          "weight": 0.2631,
+          "nearest_token": "token:card_bg",
+          "delta_e": 0.0,
+          "luminance": 255.0
+        },
+        {
+          "hex": "#FAFBFC",
+          "weight": 0.1949,
+          "nearest_token": "token:canvas_bg",
+          "delta_e": 0.0,
+          "luminance": 250.8
+        },
+        {
+          "hex": "#C5D3DD",
+          "weight": 0.1512,
+          "nearest_token": "token:border",
+          "delta_e": 5.34,
+          "luminance": 208.0
+        },
+        {
+          "hex": "#EFF2F5",
+          "weight": 0.1278,
+          "nearest_token": "token:card_alt_bg",
+          "delta_e": 1.17,
+          "luminance": 241.4
+        },
+        {
+          "hex": "#DCE8EB",
+          "weight": 0.1193,
+          "nearest_token": "tint:accent_secondary@0.15",
+          "delta_e": 2.62,
+          "luminance": 228.8
+        },
+        {
+          "hex": "#6F89A2",
+          "weight": 0.0878,
+          "nearest_token": "tint:accent_primary@0.65",
+          "delta_e": 11.72,
+          "luminance": 132.1
+        },
+        {
+          "hex": "#FFFEFF",
+          "weight": 0.0369,
+          "nearest_token": "token:card_bg",
+          "delta_e": 0.67,
+          "luminance": 254.4
+        },
+        {
+          "hex": "#FFFFFE",
+          "weight": 0.019,
+          "nearest_token": "token:card_bg",
+          "delta_e": 0.51,
+          "luminance": 254.9
+        }
+      ],
+      "visual_coverage_pct": 39.0,
+      "blank_canvas_pct": 61.0
+    }
+  ],
+  "assets": [
+    {
+      "image": "examples\\pemfc_paper_figure\\assets\\math_pemfc_polar.png",
+      "theme": "academic-nature",
+      "mode": "light",
+      "expected_bg": "#FFFFFF",
+      "harmony_score": 100.0,
+      "weighted_delta_e": 1.21,
+      "edge_delta_e": 0.44,
+      "polarity_clash_ratio": 0.0,
+      "status": "PASS",
+      "issues": [],
+      "dominant_colors": [
+        {
+          "hex": "#FFFFFF",
+          "weight": 0.5901,
+          "nearest_token": "token:card_bg",
+          "delta_e": 0.0,
+          "luminance": 255.0
+        },
+        {
+          "hex": "#5682B2",
+          "weight": 0.0846,
+          "nearest_token": "tint:accent_primary@0.65",
+          "delta_e": 4.13,
+          "luminance": 122.3
+        },
+        {
+          "hex": "#D6E1ED",
+          "weight": 0.0731,
+          "nearest_token": "tint:accent_primary@0.15",
+          "delta_e": 1.45,
+          "luminance": 223.1
+        },
+        {
+          "hex": "#F1F4F9",
+          "weight": 0.0667,
+          "nearest_token": "token:card_alt_bg",
+          "delta_e": 0.67,
+          "luminance": 243.7
+        },
+        {
+          "hex": "#91AECD",
+          "weight": 0.0644,
+          "nearest_token": "tint:accent_primary@0.35",
+          "delta_e": 8.5,
+          "luminance": 168.9
+        },
+        {
+          "hex": "#B2C6DC",
+          "weight": 0.0615,
+          "nearest_token": "tint:accent_primary@0.35",
+          "delta_e": 2.28,
+          "luminance": 194.5
+        },
+        {
+          "hex": "#FBFCFD",
+          "weight": 0.0413,
+          "nearest_token": "token:canvas_bg",
+          "delta_e": 0.35,
+          "luminance": 251.8
+        },
+        {
+          "hex": "#FEFFFF",
+          "weight": 0.0183,
+          "nearest_token": "token:card_bg",
+          "delta_e": 0.36,
+          "luminance": 254.7
+        }
+      ]
+    }
+  ]
+}

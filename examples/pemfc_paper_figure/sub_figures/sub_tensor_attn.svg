@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 626 302" width="626" height="302">
+  <defs>
+    <marker id="arr-primary" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#0F4D92"/>
+    </marker>
+    <marker id="arr-secondary" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#42949E"/>
+    </marker>
+    <marker id="arr-tertiary" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#3775BA"/>
+    </marker>
+    <marker id="arr-positive" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#2E8B57"/>
+    </marker>
+    <marker id="arr-warning" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#D49B27"/>
+    </marker>
+    <marker id="arr-negative" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#B64342"/>
+    </marker>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#767676"/>
+    </marker>
+    <marker id="arr-text" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#272727"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="626" height="302" fill="#FAFBFC"/>
+  <rect x="0.0" y="0.0" width="626.0" height="302.0" rx="14" fill="#FFFFFF" stroke="#42949E" stroke-width="1.8" stroke-dasharray="7,4"/>
+  <rect x="16.0" y="12.0" width="5" height="22" rx="2.5" fill="#42949E"/>
+  <text x="28.0" y="29.0" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="17" font-weight="700" fill="#42949E">多尺度时序张量与注意力解耦分支</text>
+  <rect x="528" y="10" width="84" height="26" rx="13" fill="#E3EFF0" stroke="#42949E" stroke-width="1.2"/>
+  <text x="570" y="28" text-anchor="middle" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#42949E">双轨分离</text>
+  <rect x="22.0" y="86.0" width="56.0" height="118.0" rx="3" fill="#DBE4EF" fill-opacity="0.90" stroke="#0F4D92" stroke-width="1.2"/>
+  <rect x="28.0" y="91.0" width="56.0" height="118.0" rx="3" fill="#DBE4EF" fill-opacity="0.90" stroke="#0F4D92" stroke-width="1.2"/>
+  <rect x="34.0" y="96.0" width="56.0" height="118.0" rx="3" fill="#DBE4EF" fill-opacity="0.90" stroke="#0F4D92" stroke-width="1.2"/>
+  <rect x="40.0" y="101.0" width="56.0" height="118.0" rx="3" fill="#DBE4EF" fill-opacity="0.90" stroke="#0F4D92" stroke-width="1.2"/>
+  <rect x="46.0" y="106.0" width="56.0" height="118.0" rx="3" fill="#ABC1D9" fill-opacity="0.90" stroke="#0F4D92" stroke-width="1.2"/>
+  <text x="62.0" y="76.0" text-anchor="middle" font-family="'Consolas', 'Source Code Pro', monospace" font-size="14" font-weight="700" fill="#0F4D92">L × 64</text>
+  <text x="62" y="254" text-anchor="middle" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#272727">多尺度卷积</text>
+  <text x="62" y="274" text-anchor="middle" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="13" fill="#4D4D4D">纹波局部特征</text>
+  <line x1="106.0" y1="154.0" x2="144.0" y2="154.0" stroke="#0F4D92" stroke-width="2.2" marker-end="url(#arr-primary)" data-arrow="end"/>
+  <rect x="146.0" y="94.0" width="48.0" height="102.0" rx="3" fill="#E3EFF0" fill-opacity="0.90" stroke="#42949E" stroke-width="1.2"/>
+  <rect x="152.0" y="99.0" width="48.0" height="102.0" rx="3" fill="#E3EFF0" fill-opacity="0.90" stroke="#42949E" stroke-width="1.2"/>
+  <rect x="158.0" y="104.0" width="48.0" height="102.0" rx="3" fill="#E3EFF0" fill-opacity="0.90" stroke="#42949E" stroke-width="1.2"/>
+  <rect x="164.0" y="109.0" width="48.0" height="102.0" rx="3" fill="#E3EFF0" fill-opacity="0.90" stroke="#42949E" stroke-width="1.2"/>
+  <rect x="170.0" y="114.0" width="48.0" height="102.0" rx="3" fill="#BDDADD" fill-opacity="0.90" stroke="#42949E" stroke-width="1.2"/>
+  <text x="182.0" y="84.0" text-anchor="middle" font-family="'Consolas', 'Source Code Pro', monospace" font-size="14" font-weight="700" fill="#42949E">L/2 × 128</text>
+  <text x="182" y="254" text-anchor="middle" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#272727">时序降维块</text>
+  <text x="182" y="274" text-anchor="middle" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="13" fill="#4D4D4D">长程退化表征</text>
+  <line x1="222.0" y1="154.0" x2="266.0" y2="154.0" stroke="#42949E" stroke-width="2.2" marker-end="url(#arr-secondary)" data-arrow="end"/>
+  <line x1="296.0" y1="102.0" x2="354.0" y2="108.0" stroke="#767676" stroke-width="1.0" stroke-opacity="0.55"/>
+  <line x1="296.0" y1="102.0" x2="354.0" y2="139.3" stroke="#767676" stroke-width="1.0" stroke-opacity="0.55"/>
+  <line x1="296.0" y1="102.0" x2="354.0" y2="170.7" stroke="#767676" stroke-width="1.0" stroke-opacity="0.55"/>
+  <line x1="296.0" y1="102.0" x2="354.0" y2="202.0" stroke="#767676" stroke-width="1.0" stroke-opacity="0.55"/>
+  <line x1="296.0" y1="128.5" x2="354.0" y2="108.0" stroke="#767676" stroke-width="1.0" stroke-opacity="0.55"/>
+  <line x1="296.0" y1="128.5" x2="354.0" y2="139.3" stroke="#767676" stroke-width="1.0" stroke-opacity="0.55"/>
+  <line x1="296.0" y1="128.5" x2="354.0" y2="170.7" stroke="#767676" stroke-width="1.0" stroke-opacity="0.55"/>
+  <line x1="296.0" y1="128.5" x2="354.0" y2="202.0" stroke="#767676" stroke-width="1.0" stroke-opacity="0.55"/>
+  <line x1="296.0" y1="155.0" x2="354.0" y2="108.0" stroke="#767676" stroke-width="1.0" stroke-opacity="0.55"/>
+  <line x1="296.0" y1="155.0" x2="354.0" y2="139.3" stroke="#767676" stroke-width="1.0" stroke-opacity="0.55"/>
+  <line x1="296.0" y1="155.0" x2="354.0" y2="170.7" stroke="#767676" stroke-width="1.0" stroke-opacity="0.55"/>
+  <line x1="296.0" y1="155.0" x2="354.0" y2="202.0" stroke="#767676" stroke-width="1.0" stroke-opacity="0.55"/>
+  <line x1="296.0" y1="181.5" x2="354.0" y2="108.0" stroke="#767676" stroke-width="1.0" stroke-opacity="0.55"/>
+  <line x1="296.0" y1="181.5" x2="354.0" y2="139.3" stroke="#767676" stroke-width="1.0" stroke-opacity="0.55"/>
+  <line x1="296.0" y1="181.5" x2="354.0" y2="170.7" stroke="#767676" stroke-width="1.0" stroke-opacity="0.55"/>
+  <line x1="296.0" y1="181.5" x2="354.0" y2="202.0" stroke="#767676" stroke-width="1.0" stroke-opacity="0.55"/>
+  <line x1="296.0" y1="208.0" x2="354.0" y2="108.0" stroke="#767676" stroke-width="1.0" stroke-opacity="0.55"/>
+  <line x1="296.0" y1="208.0" x2="354.0" y2="139.3" stroke="#767676" stroke-width="1.0" stroke-opacity="0.55"/>
+  <line x1="296.0" y1="208.0" x2="354.0" y2="170.7" stroke="#767676" stroke-width="1.0" stroke-opacity="0.55"/>
+  <line x1="296.0" y1="208.0" x2="354.0" y2="202.0" stroke="#767676" stroke-width="1.0" stroke-opacity="0.55"/>
+  <rect x="268.0" y="86.0" width="28.0" height="138.0" rx="14.0" fill="#FFFFFF" stroke="#0F4D92" stroke-width="1.5"/>
+  <circle cx="282.0" cy="102.0" r="7.5" fill="#ABC1D9" stroke="#0F4D92" stroke-width="1.2"/>
+  <circle cx="282.0" cy="128.5" r="7.5" fill="#ABC1D9" stroke="#0F4D92" stroke-width="1.2"/>
+  <circle cx="282.0" cy="155.0" r="7.5" fill="#ABC1D9" stroke="#0F4D92" stroke-width="1.2"/>
+  <circle cx="282.0" cy="181.5" r="7.5" fill="#ABC1D9" stroke="#0F4D92" stroke-width="1.2"/>
+  <circle cx="282.0" cy="208.0" r="7.5" fill="#ABC1D9" stroke="#0F4D92" stroke-width="1.2"/>
+  <text x="282.0" y="76.0" text-anchor="middle" font-family="'Consolas', 'Source Code Pro', monospace" font-size="14" font-weight="700" fill="#0F4D92">Q·Kᵀ</text>
+  <text x="282" y="254" text-anchor="middle" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#272727">注意力权重</text>
+  <text x="282" y="274" text-anchor="middle" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="13" fill="#4D4D4D">时间步加权</text>
+  <rect x="354.0" y="92.0" width="28.0" height="126.0" rx="14.0" fill="#FFFFFF" stroke="#42949E" stroke-width="1.5"/>
+  <circle cx="368.0" cy="108.0" r="7.5" fill="#BDDADD" stroke="#42949E" stroke-width="1.2"/>
+  <circle cx="368.0" cy="139.3" r="7.5" fill="#BDDADD" stroke="#42949E" stroke-width="1.2"/>
+  <circle cx="368.0" cy="170.7" r="7.5" fill="#BDDADD" stroke="#42949E" stroke-width="1.2"/>
+  <circle cx="368.0" cy="202.0" r="7.5" fill="#BDDADD" stroke="#42949E" stroke-width="1.2"/>
+  <text x="368.0" y="82.0" text-anchor="middle" font-family="'Consolas', 'Source Code Pro', monospace" font-size="14" font-weight="700" fill="#42949E">Mask</text>
+  <text x="368" y="254" text-anchor="middle" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#272727">解耦投影</text>
+  <text x="368" y="274" text-anchor="middle" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="13" fill="#4D4D4D">趋势 / 恢复</text>
+  <polyline points="382.0,130.0 424.0,130.0 424.0,102.0 458.0,102.0" fill="none" stroke="#0F4D92" stroke-width="2.0" marker-end="url(#arr-primary)" data-arrow="end"/>
+  <polyline points="382.0,180.0 424.0,180.0 424.0,214.0 458.0,214.0" fill="none" stroke="#B64342" stroke-width="2.0" stroke-dasharray="6,4" marker-end="url(#arr-negative)" data-arrow="end"/>
+  <rect x="460.0" y="68.0" width="148.0" height="68.0" rx="10" fill="#DBE4EF" stroke="#0F4D92" stroke-width="1.4"/>
+  <text x="534.0" y="100.9" text-anchor="middle" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#272727">不可逆老化残差</text>
+  <text x="534.0" y="121.7" text-anchor="middle" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="13" fill="#4D4D4D">催化剂 / 膜退化主导</text>
+  <rect x="460.0" y="180.0" width="148.0" height="68.0" rx="10" fill="#F4E3E3" stroke="#B64342" stroke-width="1.4"/>
+  <text x="534.0" y="212.9" text-anchor="middle" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#272727">可逆恢复尖峰</text>
+  <text x="534.0" y="233.7" text-anchor="middle" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="13" fill="#4D4D4D">水合 / 启停波动隔离</text>
+</svg>

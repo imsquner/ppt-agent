@@ -1,0 +1,143 @@
+{
+  "deck_title": "动态仓储移动机械臂的导航与抓取协同控制",
+  "theme": "academic-nature",
+  "input_mode": "document",
+  "cover": {
+    "title": "动态仓储移动机械臂的导航与抓取协同控制",
+    "sub_title": "ROS 2 Humble × Nav2 MPPI × RGB-D 三重校验 × 闭环落点核验",
+    "meta": "高子明 · 武汉理工大学人工智能学院（自动化2403） | 指导教师：罗晶、唐必伟"
+  },
+  "table_of_contents": {
+    "title": "汇报目录",
+    "items": [
+      "01 研究背景与耦合痛点",
+      "02 四层闭环与运动学可达域",
+      "03 任务调度、避障与视觉抓取",
+      "04 仿真实验与未来演进方向"
+    ]
+  },
+  "parts": [
+    {
+      "part_title": "研究背景",
+      "pages": [
+        {
+          "page_no": 3,
+          "sub_tab": "01 三重耦合难题",
+          "title": "动态仓储搬运受制于停靠可达性、控制交接与动态避障三重耦合",
+          "takeaway": "把底盘停靠约束、平滑交接窗口与可恢复状态核验串联成闭环，是突破多物块搬运瓶颈的关键。",
+          "layout_archetype": "asymmetric-2col",
+          "visual_asset": "svg-diagram",
+          "key_points": [
+            "底盘停靠偏差决定六轴臂逆解可行性（[0.35, 0.48] m 核心抓取带）",
+            "Nav2 导航与近场精对接若直接硬切换易引发过冲或震荡",
+            "双往复移动障碍与贪心取物排序叠加，显著拉高跨区空载与阻塞风险"
+          ]
+        }
+      ]
+    },
+    {
+      "part_title": "系统架构",
+      "pages": [
+        {
+          "page_no": 4,
+          "sub_tab": "02 协同总架构",
+          "title": "ROS 2 四层协同控制架构打通“任务调度—避障对接—视觉抓取—核验反馈”",
+          "takeaway": "以独立子图模块化组装总架构，并通过 Topic/Service/Action 分层接口实现单件失败可回退与动态重规划。",
+          "layout_archetype": "single-focus",
+          "visual_asset": "paper-figure",
+          "key_points": [
+            "task_dp：语义解析 + 57 节点 DP 排序 + 12 方位环形选位",
+            "nav_dock：20 Hz Nav2 MPPI + 碰撞监视 + 50 Hz 近场精对接",
+            "vision_grasp：20 Hz RGB-D 定位 + 预抓取三重校验 + MoveIt 2 笛卡尔下探",
+            "verify_loop：0.25 s 稳态边界核验 + 代价地图回写闭环反馈"
+          ]
+        },
+        {
+          "page_no": 5,
+          "sub_tab": "03 运动学可达域",
+          "title": "改进 D-H、球腕逆解与末端可达域量化锚定 [0.35, 0.48] m 停靠窗口",
+          "takeaway": "0.35 m 名义停靠半径与 0.22 m 过近保护阈值均来自机械臂真实可达包络与 Yoshikawa 可操作度分析。",
+          "layout_archetype": "asymmetric-2col",
+          "visual_asset": "pdf-figure",
+          "pdf_figure": "assets/pdf_figs/p13_img01.png",
+          "key_points": [
+            "二连杆主臂可达圆环域 |L2−L4|=0.140 m ≤ r ≤ L2+L4=0.420 m",
+            "结合 Z−(−Y)−Z 球腕欧拉角求解与 Yoshikawa 可操作度避开奇异位形",
+            "5,200 组正运动学采样锁定 [0.35, 0.48] m 地面核心抓取带，支撑近场放行判据"
+          ]
+        }
+      ]
+    },
+    {
+      "part_title": "协同控制",
+      "pages": [
+        {
+          "page_no": 6,
+          "sub_tab": "04 调度与选位",
+          "title": "记忆化动态规划排序与 12 方位净空筛选协同压缩跨区总耗时",
+          "takeaway": "全局 DP 序列规划与局部净空+估时双阶段停靠选位配合，有效消除贪心就近抓取导致的跨区折返损失。",
+          "layout_archetype": "asymmetric-2col",
+          "visual_asset": "pdf-figure",
+          "pdf_figure": "assets/pdf_figs/p18_img01.png",
+          "key_points": [
+            "57 个拓扑节点、503 条有向通行代价驱动的记忆化动态规划式 (3-2)",
+            "综合空载、带载、基准操作退离、货源空间风险与跨区切换五维代价",
+            "围绕目标物块 r_nom=0.35 m 按 30° 步长展开 12 方位候选，净空初筛后按 Nav2 估时排序"
+          ]
+        },
+        {
+          "page_no": 7,
+          "sub_tab": "05 避障与对接",
+          "title": "Nav2 MPPI 局部规划与 50 Hz 近场控制器分级交接保障通道安全通行",
+          "takeaway": "交接门控核验 0.10 s 零速与观测时效后再切换 50 Hz 比例对接律，实现高速通行与毫米级稳停兼顾。",
+          "layout_archetype": "mixed-bento",
+          "visual_asset": "pdf-figure",
+          "pdf_figure": "assets/pdf_figs/p23_img01.png",
+          "key_points": [
+            "MPPI 20 Hz 采样 1,000 条轨迹（56 步 / 2.8 s 预测窗口）配合碰撞监视器前瞻限速",
+            "交接窗口 [0.50, 0.85] m 内完成导航取消、零速保持与时间同步检查",
+            "50 Hz 四段式近场对接律：过近停(0.22 m) → 原地转向(0.20 rad) → 保持(0.04 m) → 稳停 0.60 s"
+          ]
+        },
+        {
+          "page_no": 8,
+          "sub_tab": "06 视觉与抓取",
+          "title": "眼在手上 RGB-D 中位深度定位与三重可行性校验确保零碰撞稳健夹持",
+          "takeaway": "先通过预抓取悬停与接触点双位姿碰撞 IK 校验，再以 ≥98% 覆盖率笛卡尔直线进给，杜绝无效或奇异抓取。",
+          "layout_archetype": "top-hero-grid",
+          "visual_asset": "pdf-figure",
+          "pdf_figure": "assets/pdf_figs/p20_img01.png",
+          "key_points": [
+            "20 Hz RGB-D HSV 轮廓分割 + 安全核中位深度滤波，按 tf2 时间戳变换至 arm_base_link",
+            "双位姿（0.100 m 悬停 / 0.003 m 接触）同向无碰撞 IK + 笛卡尔覆盖率 ≥ 98% 三重门禁",
+            "MoveIt 2 以 0.005 m 步长、≤0.15 rad 跳变阈值与 0.03 m/s 进给执行夹持并核验槽位四态"
+          ]
+        }
+      ]
+    },
+    {
+      "part_title": "实验验证",
+      "pages": [
+        {
+          "page_no": 9,
+          "sub_tab": "07 仿真基准对比",
+          "title": "15 批 288 轮仿真验证：C3 配置取得 171.1 s 最低中位耗时与 87.5% 完成率",
+          "takeaway": "在 288 轮跨批次压力与 C0–C3 避障消融实验中，C3 在保持 87.5% 高完成率的同时将主障碍重叠采样降至最低 1,351.3 次/千秒。",
+          "layout_archetype": "mixed-bento",
+          "visual_asset": "scienceplots-chart",
+          "key_points": [
+            "代表轮 5 件有序搬运 158.79 s 全部通过核验（B1/B2/A1/A2/A3）；509 项作业中位 33.4 s",
+            "C3（100/50 Hz, t_bc=1.2 s, v1=0.40 m/s）耗时中位 171.1 s（28/32 通过，87.5%）",
+            "主障碍重叠采样由基线 4,553.6 降至 1,351.3 次/1,000 s，最小间隙 ≥0.50 m 占比达 60.0%"
+          ]
+        }
+      ]
+    }
+  ],
+  "end_page": {
+    "page_no": 10,
+    "sub_tab": "08 总结与展望",
+    "title": "完整打通移动操作仿真闭环，下一步迈向真机感知反馈与具身协同",
+    "takeaway": "工程与科研价值兼备：既在仿真中跑通多物块协同搬运全链路，也为实机迁移与具身感知决策奠定可扩展基线。"
+  }
+}

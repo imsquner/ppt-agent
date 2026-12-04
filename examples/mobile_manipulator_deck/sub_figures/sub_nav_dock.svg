@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 592 228" width="592" height="228">
+  <defs>
+    <marker id="arr-primary" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#0F4D92"/>
+    </marker>
+    <marker id="arr-secondary" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#42949E"/>
+    </marker>
+    <marker id="arr-tertiary" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#3775BA"/>
+    </marker>
+    <marker id="arr-positive" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#2E8B57"/>
+    </marker>
+    <marker id="arr-warning" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#D49B27"/>
+    </marker>
+    <marker id="arr-negative" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#B64342"/>
+    </marker>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#767676"/>
+    </marker>
+    <marker id="arr-text" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#272727"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#9A4D8E"/>
+    </marker>
+    <marker id="arr-sage" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#8BCF8B"/>
+    </marker>
+    <marker id="arr-gold" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#D49B27"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="592" height="228" fill="#FAFBFC"/>
+  <rect x="0.0" y="0.0" width="592.0" height="228.0" rx="14" fill="#FFFFFF" stroke="#42949E" stroke-width="1.8" stroke-dasharray="7,4"/>
+  <rect x="16.0" y="12.0" width="5" height="22" rx="2.5" fill="#42949E"/>
+  <text x="28.0" y="29.0" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="17" font-weight="700" fill="#42949E">跨区动态避障与近场精对接</text>
+  <rect x="456" y="10" width="122" height="26" rx="13" fill="#E3EFF0" stroke="#42949E" stroke-width="1.2"/>
+  <text x="517" y="28" text-anchor="middle" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#42949E">Nav2 → 近场交接</text>
+  <rect x="14.0" y="48.0" width="134.0" height="118.0" rx="10" fill="#E3EFF0" stroke="#42949E" stroke-width="1.4"/>
+  <text x="81.0" y="73.0" text-anchor="middle" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#272727">Nav2 + MPPI</text>
+  <text x="81.0" y="97.0" text-anchor="middle" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="13" fill="#4D4D4D">20 Hz·1000 轨迹</text>
+  <text x="81.0" y="120.0" text-anchor="middle" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="13" fill="#4D4D4D">2.8 s 预测窗口</text>
+  <text x="81.0" y="143.0" text-anchor="middle" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="13" fill="#4D4D4D">双箱动态避障</text>
+  <line x1="148.0" y1="107.0" x2="162.0" y2="107.0" stroke="#0F4D92" stroke-width="2.0" marker-end="url(#arr-primary)" data-arrow="end"/>
+  <rect x="164.0" y="48.0" width="134.0" height="118.0" rx="10" fill="#DBE4EF" stroke="#0F4D92" stroke-width="1.4"/>
+  <text x="231.0" y="73.0" text-anchor="middle" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#272727">速度平滑与监视</text>
+  <text x="231.0" y="97.0" text-anchor="middle" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="13" fill="#4D4D4D">/cmd_vel 限幅</text>
+  <text x="231.0" y="120.0" text-anchor="middle" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="13" fill="#4D4D4D">TTC 前瞻估计</text>
+  <text x="231.0" y="143.0" text-anchor="middle" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="13" fill="#4D4D4D">动态降速安全滤波</text>
+  <line x1="298.0" y1="107.0" x2="312.0" y2="107.0" stroke="#D49B27" stroke-width="2.0" marker-end="url(#arr-warning)" data-arrow="end"/>
+  <rect x="314.0" y="48.0" width="110.0" height="118.0" rx="10" fill="#F9F0DF" stroke="#D49B27" stroke-width="1.4"/>
+  <text x="369.0" y="73.0" text-anchor="middle" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#272727">交接门控</text>
+  <text x="369.0" y="97.0" text-anchor="middle" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="13" fill="#4D4D4D">[0.50, 0.85] m</text>
+  <text x="369.0" y="120.0" text-anchor="middle" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="13" fill="#4D4D4D">取消活动导航</text>
+  <text x="369.0" y="143.0" text-anchor="middle" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="13" fill="#4D4D4D">0.10 s 零速核验</text>
+  <line x1="424.0" y1="107.0" x2="438.0" y2="107.0" stroke="#42949E" stroke-width="2.0" marker-end="url(#arr-secondary)" data-arrow="end"/>
+  <rect x="440.0" y="48.0" width="138.0" height="118.0" rx="10" fill="#E3EFF0" stroke="#42949E" stroke-width="2.1"/>
+  <rect x="446.0" y="48.0" width="126.0" height="4" rx="2" fill="#42949E"/>
+  <text x="509.0" y="73.0" text-anchor="middle" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#272727">50 Hz 近场对接</text>
+  <text x="509.0" y="97.0" text-anchor="middle" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="13" fill="#4D4D4D">r ∈ [0.35, 0.48] m</text>
+  <text x="509.0" y="120.0" text-anchor="middle" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="13" fill="#4D4D4D">防撞硬下限 0.22 m</text>
+  <text x="509.0" y="143.0" text-anchor="middle" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="13" fill="#4D4D4D">稳停保持 0.60 s</text>
+  <rect x="14" y="177" width="564" height="38" rx="8" fill="#F1F5F9" stroke="#D8DEE9" stroke-width="1.0"/>
+  <text x="296.0" y="201" text-anchor="middle" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#4D4D4D">AMCL 全局定位 · 25 Hz 足迹间隙探针 · 航向误差 ≤ 0.20 rad 终停放行</text>
+</svg>

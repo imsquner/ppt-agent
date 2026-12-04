@@ -1,0 +1,318 @@
+{
+  "theme": "academic-nature",
+  "total_slides": 10,
+  "failed": 0,
+  "warned": 0,
+  "nav_chapters": [
+    "研究背景",
+    "系统架构",
+    "协同控制",
+    "实验验证"
+  ],
+  "nav_sub_chapters": {
+    "系统架构": [
+      "01 协同总架构",
+      "02 运动学可达域"
+    ],
+    "协同控制": [
+      "01 调度与选位",
+      "02 避障与对接",
+      "03 视觉与抓取"
+    ],
+    "实验验证": [
+      "01 仿真基准对比",
+      "02 总结与展望"
+    ]
+  },
+  "overall": "PASS",
+  "slides": [
+    {
+      "file": "slide_01.svg",
+      "status": "PASS",
+      "errors": [],
+      "warnings": [],
+      "nav_items": [],
+      "active_chapters": [],
+      "nav_sub_items": [],
+      "active_sub_items": [],
+      "nav_sub_chapter": "",
+      "nav_subtitle": "",
+      "telemetry": {
+        "char_count": 319,
+        "text_blocks": 14,
+        "font_size_min_px": 15.0,
+        "font_size_median_px": 18.0,
+        "font_size_max_px": 44.0
+      }
+    },
+    {
+      "file": "slide_02.svg",
+      "status": "PASS",
+      "errors": [],
+      "warnings": [],
+      "nav_items": [],
+      "active_chapters": [],
+      "nav_sub_items": [],
+      "active_sub_items": [],
+      "nav_sub_chapter": "",
+      "nav_subtitle": "",
+      "telemetry": {
+        "char_count": 296,
+        "text_blocks": 19,
+        "font_size_min_px": 15.0,
+        "font_size_median_px": 20.0,
+        "font_size_max_px": 60.0
+      }
+    },
+    {
+      "file": "slide_03.svg",
+      "status": "PASS",
+      "errors": [],
+      "warnings": [],
+      "nav_items": [
+        "研究背景",
+        "系统架构",
+        "协同控制",
+        "实验验证"
+      ],
+      "active_chapters": [
+        "研究背景"
+      ],
+      "nav_sub_items": [
+        "01 三重耦合难题"
+      ],
+      "active_sub_items": [
+        "01 三重耦合难题"
+      ],
+      "nav_sub_chapter": "研究背景",
+      "nav_subtitle": "",
+      "telemetry": {
+        "char_count": 590,
+        "text_blocks": 27,
+        "font_size_min_px": 14.0,
+        "font_size_median_px": 18.0,
+        "font_size_max_px": 26.0
+      }
+    },
+    {
+      "file": "slide_04.svg",
+      "status": "PASS",
+      "errors": [],
+      "warnings": [],
+      "nav_items": [
+        "研究背景",
+        "系统架构",
+        "协同控制",
+        "实验验证"
+      ],
+      "active_chapters": [
+        "系统架构"
+      ],
+      "nav_sub_items": [
+        "01 协同总架构",
+        "02 运动学可达域"
+      ],
+      "active_sub_items": [
+        "01 协同总架构"
+      ],
+      "nav_sub_chapter": "系统架构",
+      "nav_subtitle": "",
+      "telemetry": {
+        "char_count": 965,
+        "text_blocks": 71,
+        "font_size_min_px": 13.0,
+        "font_size_median_px": 13.0,
+        "font_size_max_px": 26.0
+      }
+    },
+    {
+      "file": "slide_05.svg",
+      "status": "PASS",
+      "errors": [],
+      "warnings": [],
+      "nav_items": [
+        "研究背景",
+        "系统架构",
+        "协同控制",
+        "实验验证"
+      ],
+      "active_chapters": [
+        "系统架构"
+      ],
+      "nav_sub_items": [
+        "01 协同总架构",
+        "02 运动学可达域"
+      ],
+      "active_sub_items": [
+        "02 运动学可达域"
+      ],
+      "nav_sub_chapter": "系统架构",
+      "nav_subtitle": "",
+      "telemetry": {
+        "char_count": 520,
+        "text_blocks": 21,
+        "font_size_min_px": 14.0,
+        "font_size_median_px": 18.0,
+        "font_size_max_px": 26.0
+      }
+    },
+    {
+      "file": "slide_06.svg",
+      "status": "PASS",
+      "errors": [],
+      "warnings": [],
+      "nav_items": [
+        "研究背景",
+        "系统架构",
+        "协同控制",
+        "实验验证"
+      ],
+      "active_chapters": [
+        "协同控制"
+      ],
+      "nav_sub_items": [
+        "01 调度与选位",
+        "02 避障与对接",
+        "03 视觉与抓取"
+      ],
+      "active_sub_items": [
+        "01 调度与选位"
+      ],
+      "nav_sub_chapter": "协同控制",
+      "nav_subtitle": "",
+      "telemetry": {
+        "char_count": 432,
+        "text_blocks": 20,
+        "font_size_min_px": 14.0,
+        "font_size_median_px": 18.0,
+        "font_size_max_px": 26.0
+      }
+    },
+    {
+      "file": "slide_07.svg",
+      "status": "PASS",
+      "errors": [],
+      "warnings": [],
+      "nav_items": [
+        "研究背景",
+        "系统架构",
+        "协同控制",
+        "实验验证"
+      ],
+      "active_chapters": [
+        "协同控制"
+      ],
+      "nav_sub_items": [
+        "01 调度与选位",
+        "02 避障与对接",
+        "03 视觉与抓取"
+      ],
+      "active_sub_items": [
+        "02 避障与对接"
+      ],
+      "nav_sub_chapter": "协同控制",
+      "nav_subtitle": "",
+      "telemetry": {
+        "char_count": 567,
+        "text_blocks": 41,
+        "font_size_min_px": 13.0,
+        "font_size_median_px": 13.0,
+        "font_size_max_px": 26.0
+      }
+    },
+    {
+      "file": "slide_08.svg",
+      "status": "PASS",
+      "errors": [],
+      "warnings": [],
+      "nav_items": [
+        "研究背景",
+        "系统架构",
+        "协同控制",
+        "实验验证"
+      ],
+      "active_chapters": [
+        "协同控制"
+      ],
+      "nav_sub_items": [
+        "01 调度与选位",
+        "02 避障与对接",
+        "03 视觉与抓取"
+      ],
+      "active_sub_items": [
+        "03 视觉与抓取"
+      ],
+      "nav_sub_chapter": "协同控制",
+      "nav_subtitle": "",
+      "telemetry": {
+        "char_count": 544,
+        "text_blocks": 34,
+        "font_size_min_px": 14.0,
+        "font_size_median_px": 16.0,
+        "font_size_max_px": 26.0
+      }
+    },
+    {
+      "file": "slide_09.svg",
+      "status": "PASS",
+      "errors": [],
+      "warnings": [],
+      "nav_items": [
+        "研究背景",
+        "系统架构",
+        "协同控制",
+        "实验验证"
+      ],
+      "active_chapters": [
+        "实验验证"
+      ],
+      "nav_sub_items": [
+        "01 仿真基准对比",
+        "02 总结与展望"
+      ],
+      "active_sub_items": [
+        "01 仿真基准对比"
+      ],
+      "nav_sub_chapter": "实验验证",
+      "nav_subtitle": "",
+      "telemetry": {
+        "char_count": 625,
+        "text_blocks": 49,
+        "font_size_min_px": 14.0,
+        "font_size_median_px": 14.0,
+        "font_size_max_px": 26.0
+      }
+    },
+    {
+      "file": "slide_10.svg",
+      "status": "PASS",
+      "errors": [],
+      "warnings": [],
+      "nav_items": [
+        "研究背景",
+        "系统架构",
+        "协同控制",
+        "实验验证"
+      ],
+      "active_chapters": [
+        "实验验证"
+      ],
+      "nav_sub_items": [
+        "01 仿真基准对比",
+        "02 总结与展望"
+      ],
+      "active_sub_items": [
+        "02 总结与展望"
+      ],
+      "nav_sub_chapter": "实验验证",
+      "nav_subtitle": "",
+      "telemetry": {
+        "char_count": 499,
+        "text_blocks": 26,
+        "font_size_min_px": 14.0,
+        "font_size_median_px": 18.0,
+        "font_size_max_px": 26.0
+      }
+    }
+  ]
+}

@@ -125,13 +125,27 @@ def build_allowed_palette(theme: dict[str, Any], include_tints: bool = True) -> 
         bg_rgb = hex_to_rgb(tokens["canvas_bg"])
         card_rgb = hex_to_rgb(tokens["card_bg"])
         # Allow smooth gradients/anti-aliasing between card_bg and accent/text colors
-        anchor_keys = ["text_primary", "text_secondary", "accent_primary", "accent_secondary", "accent_tertiary"]
+        anchor_keys = [
+            "text_primary",
+            "text_secondary",
+            "accent_primary",
+            "accent_secondary",
+            "accent_tertiary",
+            "semantic_positive",
+            "semantic_warning",
+            "semantic_negative",
+        ]
         for k in anchor_keys:
             if k in tokens:
                 c_rgb = hex_to_rgb(tokens[k])
-                for alpha in (0.15, 0.35, 0.65):
+                for alpha in (0.15, 0.28, 0.35, 0.45, 0.65):
                     mix = tuple(int(round(card_rgb[i] * (1 - alpha) + c_rgb[i] * alpha)) for i in range(3))
                     add(f"tint:{k}@{alpha:.2f}", rgb_to_hex(mix))
+        for idx, c in enumerate(theme.get("chart_cycle", [])[:5]):
+            c_rgb = hex_to_rgb(c)
+            for alpha in (0.15, 0.35, 0.65):
+                mix = tuple(int(round(card_rgb[i] * (1 - alpha) + c_rgb[i] * alpha)) for i in range(3))
+                add(f"tint:chart{idx}@{alpha:.2f}", rgb_to_hex(mix))
         # Neutral bridge between canvas_bg and text_primary
         txt_rgb = hex_to_rgb(tokens["text_primary"])
         for alpha in (0.1, 0.25, 0.5, 0.75):

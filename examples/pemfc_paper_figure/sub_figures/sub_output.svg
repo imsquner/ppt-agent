@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 278 540" width="278" height="540">
+  <defs>
+    <marker id="arr-primary" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#0F4D92"/>
+    </marker>
+    <marker id="arr-secondary" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#42949E"/>
+    </marker>
+    <marker id="arr-tertiary" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#3775BA"/>
+    </marker>
+    <marker id="arr-positive" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#2E8B57"/>
+    </marker>
+    <marker id="arr-warning" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#D49B27"/>
+    </marker>
+    <marker id="arr-negative" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#B64342"/>
+    </marker>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#767676"/>
+    </marker>
+    <marker id="arr-text" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#272727"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="278" height="540" fill="#FAFBFC"/>
+  <rect x="0.0" y="0.0" width="278.0" height="540.0" rx="14" fill="#FFFFFF" stroke="#2E8B57" stroke-width="1.8"/>
+  <rect x="16.0" y="12.0" width="5" height="22" rx="2.5" fill="#2E8B57"/>
+  <text x="28.0" y="29.0" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="17" font-weight="700" fill="#2E8B57">双轨融合与寿命评估</text>
+  <rect x="18.0" y="54.0" width="242.0" height="66.0" rx="10" fill="#0F4D92" stroke="#0F4D92" stroke-width="1.4"/>
+  <text x="139.0" y="86.0" text-anchor="middle" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">门控融合与趋势外推</text>
+  <text x="139.0" y="106.2" text-anchor="middle" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="13" fill="#F1F5F9">V_pred = V_phy + ΔV_res</text>
+  <line x1="139.0" y1="120.0" x2="139.0" y2="150.0" stroke="#0F4D92" stroke-width="2.0" marker-end="url(#arr-primary)" data-arrow="end"/>
+  <rect x="18" y="152" width="242" height="156" rx="10" fill="#F1F5F9" stroke="#D8DEE9" stroke-width="1.2"/>
+  <text x="139.0" y="176" text-anchor="middle" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#272727">电压衰退轨迹外推与阈值预警</text>
+  <line x1="36" y1="276" x2="246" y2="276" stroke="#767676" stroke-width="1.2"/>
+  <line x1="36" y1="190" x2="36" y2="276" stroke="#767676" stroke-width="1.2"/>
+  <line x1="154" y1="192" x2="154" y2="276" stroke="#D8DEE9" stroke-width="1.2" stroke-dasharray="3,3"/>
+  <line x1="36" y1="254" x2="246" y2="254" stroke="#B64342" stroke-width="1.4" stroke-dasharray="5,3"/>
+  <text x="42" y="246" text-anchor="start" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#B64342">10% EOL 红线</text>
+  <polyline points="40,198 68,204 94,209 112,202 132,216 154,224" fill="none" stroke="#0F4D92" stroke-width="2.2"/>
+  <polyline points="154,224 184,234 214,246 242,264" fill="none" stroke="#2E8B57" stroke-width="2.4" stroke-dasharray="4,3"/>
+  <text x="95" y="297" text-anchor="middle" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="13" fill="#0F4D92">实测历史窗</text>
+  <text x="200" y="297" text-anchor="middle" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#2E8B57">长程预测窗</text>
+  <line x1="139.0" y1="308.0" x2="139.0" y2="338.0" stroke="#2E8B57" stroke-width="2.0" marker-end="url(#arr-positive)" data-arrow="end"/>
+  <rect x="18.0" y="340.0" width="242.0" height="180.0" rx="10" fill="#FFFFFF" stroke="#D8DEE9" stroke-width="1.2"/>
+  <text x="32.0" y="364.0" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#272727">综合健康状态置信评估</text>
+  <text x="32.0" y="404.7" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#4D4D4D">拟合精度</text>
+  <rect x="108.0" y="391.7" width="88.0" height="16" rx="4" fill="#F1F5F9"/>
+  <rect x="108.0" y="391.7" width="82.7" height="16" rx="4" fill="#0F4D92"/>
+  <text x="204.0" y="404.7" font-family="'Consolas', 'Source Code Pro', monospace" font-size="13" font-weight="700" fill="#0F4D92">94%</text>
+  <text x="32.0" y="448.0" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#4D4D4D">纹波鲁棒</text>
+  <rect x="108.0" y="435.0" width="88.0" height="16" rx="4" fill="#F1F5F9"/>
+  <rect x="108.0" y="435.0" width="78.3" height="16" rx="4" fill="#42949E"/>
+  <text x="204.0" y="448.0" font-family="'Consolas', 'Source Code Pro', monospace" font-size="13" font-weight="700" fill="#42949E">89%</text>
+  <text x="32.0" y="491.3" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#4D4D4D">EOL 预警</text>
+  <rect x="108.0" y="478.3" width="88.0" height="16" rx="4" fill="#F1F5F9"/>
+  <rect x="108.0" y="478.3" width="84.5" height="16" rx="4" fill="#2E8B57"/>
+  <text x="204.0" y="491.3" font-family="'Consolas', 'Source Code Pro', monospace" font-size="13" font-weight="700" fill="#2E8B57">96%</text>
+</svg>

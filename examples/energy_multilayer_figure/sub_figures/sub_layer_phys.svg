@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 804 162" width="804" height="162">
+  <defs>
+    <marker id="arr-primary" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#0F4D92"/>
+    </marker>
+    <marker id="arr-secondary" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#42949E"/>
+    </marker>
+    <marker id="arr-tertiary" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#3775BA"/>
+    </marker>
+    <marker id="arr-positive" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#2E8B57"/>
+    </marker>
+    <marker id="arr-warning" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#D49B27"/>
+    </marker>
+    <marker id="arr-negative" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#B64342"/>
+    </marker>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#767676"/>
+    </marker>
+    <marker id="arr-text" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#272727"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#9A4D8E"/>
+    </marker>
+    <marker id="arr-sage" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#8BCF8B"/>
+    </marker>
+    <marker id="arr-gold" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#D49B27"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="804" height="162" fill="#FAFBFC"/>
+  <polygon points="96.0,8.0 800.0,8.0 708.0,154.0 4.0,154.0" fill="#E0EEE6" stroke="#2E8B57" stroke-width="1.8" data-pptx-shape="parallelogram" data-x="4.0" data-y="8.0" data-w="796.0" data-h="146.0" data-skew="92.0"/>
+  <text x="690.0" y="140.0" text-anchor="end" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#272727">多源物理能源网络</text>
+  <line x1="154" y1="84" x2="517" y2="84" stroke="#0F4D92" stroke-width="2.2"/>
+  <line x1="154" y1="74" x2="154" y2="84" stroke="#0F4D92" stroke-width="1.6"/>
+  <line x1="271" y1="74" x2="271" y2="84" stroke="#42949E" stroke-width="1.6"/>
+  <line x1="394" y1="74" x2="394" y2="84" stroke="#0F4D92" stroke-width="1.6"/>
+  <line x1="517" y1="74" x2="517" y2="84" stroke="#3775BA" stroke-width="1.6"/>
+  <line x1="264" y1="84" x2="264" y2="104" stroke="#0F4D92" stroke-width="1.8"/>
+  <line x1="416" y1="84" x2="416" y2="104" stroke="#2E8B57" stroke-width="1.8"/>
+  <line x1="322" y1="121" x2="352" y2="121" stroke="#2E8B57" stroke-width="1.8"/>
+  <g data-pptx-group="true" id="icon_wind">
+    <rect x="145.8" y="54.2" width="16.4" height="3.3" rx="2" fill="#0F4D92"/>
+    <polygon points="152.2,28.8 155.8,28.8 157.5,54.2 150.6,54.2" fill="#C3D2E4" stroke="#0F4D92" stroke-width="1.2"/>
+    <polygon points="154.0,28.8 156.0,24.7 154.0,14.8 152.1,24.7" fill="#C3D2E4" stroke="#0F4D92" stroke-width="1.1"/>
+    <polygon points="154.0,28.8 156.6,32.5 166.1,35.7 158.6,29.1" fill="#C3D2E4" stroke="#0F4D92" stroke-width="1.1"/>
+    <polygon points="154.0,28.8 149.5,29.1 142.0,35.7 151.5,32.5" fill="#C3D2E4" stroke="#0F4D92" stroke-width="1.1"/>
+    <circle cx="154.0" cy="28.8" r="2.6" fill="#0F4D92"/>
+  </g>
+  <text x="154.0" y="68.1" text-anchor="middle" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#272727">风电基地</text>
+  <g data-pptx-group="true" id="icon_solar">
+    <polygon points="260.0,22.0 290.4,22.0 282.4,42.8 252.0,42.8" fill="#C6DFE2" stroke="#42949E" stroke-width="1.5"/>
+    <line x1="270.4" y1="22.0" x2="262.4" y2="42.8" stroke="#42949E" stroke-width="1.0"/>
+    <line x1="280.0" y1="22.0" x2="272.0" y2="42.8" stroke="#42949E" stroke-width="1.0"/>
+    <line x1="256.0" y1="32.4" x2="286.4" y2="32.4" stroke="#42949E" stroke-width="1.0"/>
+    <line x1="266.4" y1="42.8" x2="266.4" y2="51.6" stroke="#42949E" stroke-width="2.0"/>
+    <line x1="276.0" y1="42.8" x2="276.0" y2="51.6" stroke="#42949E" stroke-width="2.0"/>
+    <rect x="260.0" y="50.8" width="22.4" height="3.2" rx="2" fill="#42949E"/>
+  </g>
+  <text x="271.2" y="65.2" text-anchor="middle" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#272727">光伏阵列</text>
+  <g data-pptx-group="true" id="icon_tower">
+    <line x1="394.0" y1="17.3" x2="382.6" y2="54.2" stroke="#0F4D92" stroke-width="2.0"/>
+    <line x1="394.0" y1="17.3" x2="405.5" y2="54.2" stroke="#0F4D92" stroke-width="2.0"/>
+    <line x1="380.9" y1="27.1" x2="407.2" y2="27.1" stroke="#0F4D92" stroke-width="2.2"/>
+    <line x1="378.5" y1="37.0" x2="409.6" y2="37.0" stroke="#0F4D92" stroke-width="2.2"/>
+    <line x1="387.5" y1="37.0" x2="402.2" y2="48.4" stroke="#0F4D92" stroke-width="1.2"/>
+    <line x1="400.6" y1="37.0" x2="385.8" y2="48.4" stroke="#0F4D92" stroke-width="1.2"/>
+    <rect x="380.1" y="53.4" width="27.9" height="2.5" rx="1.5" fill="#0F4D92"/>
+  </g>
+  <text x="394.0" y="67.3" text-anchor="middle" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#272727">输电铁塔</text>
+  <g data-pptx-group="true" id="icon_fc">
+    <rect x="501.3" y="22.2" width="4.9" height="27.9" rx="2" fill="#3775BA"/>
+    <rect x="507.8" y="24.7" width="3.7" height="23.0" rx="1" fill="#CDDCEE" stroke="#3775BA" stroke-width="1.0"/>
+    <rect x="512.8" y="24.7" width="3.7" height="23.0" rx="1" fill="#CDDCEE" stroke="#3775BA" stroke-width="1.0"/>
+    <rect x="517.7" y="24.7" width="3.7" height="23.0" rx="1" fill="#CDDCEE" stroke="#3775BA" stroke-width="1.0"/>
+    <rect x="522.6" y="24.7" width="3.7" height="23.0" rx="1" fill="#CDDCEE" stroke="#3775BA" stroke-width="1.0"/>
+    <rect x="528.3" y="22.2" width="4.9" height="27.9" rx="2" fill="#3775BA"/>
+    <rect x="507.8" y="18.9" width="18.0" height="3.3" rx="1.5" fill="#3775BA"/>
+    <rect x="507.8" y="50.1" width="18.0" height="3.3" rx="1.5" fill="#3775BA"/>
+  </g>
+  <text x="517.3" y="66.5" text-anchor="middle" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#272727">氢能电堆</text>
+  <g data-pptx-group="true" id="icon_tree">
+    <rect x="627.9" y="41.9" width="4.9" height="13.1" rx="1.5" fill="#4D4D4D"/>
+    <circle cx="630.4" cy="35.3" r="9.8" fill="#A1CBB3" stroke="#2E8B57" stroke-width="1.2"/>
+    <circle cx="625.5" cy="32.0" r="7.0" fill="#CBE2D5" stroke="#2E8B57" stroke-width="1.1"/>
+    <circle cx="635.3" cy="32.0" r="7.0" fill="#CBE2D5" stroke="#2E8B57" stroke-width="1.1"/>
+    <circle cx="630.4" cy="25.5" r="7.8" fill="#CBE2D5" stroke="#2E8B57" stroke-width="1.2"/>
+  </g>
+  <text x="630.4" y="67.3" text-anchor="middle" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#272727">低碳生态</text>
+  <rect x="206.0" y="104.0" width="116.0" height="34.0" rx="8" fill="#FFFFFF" stroke="#0F4D92" stroke-width="1.4"/>
+  <text x="264.0" y="126.0" text-anchor="middle" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#272727">源端汇流母线</text>
+  <rect x="352.0" y="104.0" width="128.0" height="34.0" rx="8" fill="#FFFFFF" stroke="#2E8B57" stroke-width="1.4"/>
+  <text x="416.0" y="126.0" text-anchor="middle" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#272727">储能微网节点</text>
+</svg>

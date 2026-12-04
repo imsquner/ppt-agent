@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Storyboard Wireframe · 动态仓储移动机械臂答辩 PPT (10 Slides)</title>
+<style>
+  body { font-family: 'Microsoft YaHei', sans-serif; background: #FAFBFC; color: #272727; margin: 28px; }
+  h1 { color: #0F4D92; margin-bottom: 6px; }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(460px, 1fr)); gap: 18px; margin-top: 18px; }
+  .card { background: #FFF; border: 1px solid #D8DEE9; border-radius: 10px; padding: 14px 16px; }
+  .tag { display: inline-block; padding: 2px 8px; border-radius: 99px; font-size: 12px; font-weight: 700; background: #E8F0F8; color: #0F4D92; margin-right: 6px; }
+  .slot { border: 1px dashed #42949E; border-radius: 6px; padding: 8px 10px; margin-top: 8px; font-size: 13px; color: #4D4D4D; background: #F1F5F9; }
+</style>
+</head>
+<body>
+<h1>黑白线框策划稿 · 10 页 16:9 课程答辩文稿</h1>
+<p>主题：<code>academic-nature</code>（1280×720） · 双模式文档锚定 + 内置 <code>paper-figure</code> + PDF 真实仿真图 + SciencePlots 原生图表 + STIX 公式</p>
+<div class="grid">
+  <div class="card"><span class="tag">Slide 01 · 封面</span><strong>无框开放 2 列</strong><div class="slot">左列 (x=56..630)：主标题(42px)/副标题(20px)/作者与导师信息；右列 (x=656..1224)：<code>p08_img01.png</code> Gazebo World2 真实仿真场景</div></div>
+  <div class="card"><span class="tag">Slide 02 · 目录</span><strong>左色块锚点 + 右 4 章横条</strong><div class="slot">左卡 (x=48..376)：汇报主线；右 4 条 <code>toc_banner</code> (x=408..1232, h=110)</div></div>
+  <div class="card"><span class="tag">Slide 03 · 研究背景</span><strong>左痛点列表 + 右闭环破局图</strong><div class="slot"><code>nav_header</code>(0..82) | 左列三重耦合痛点(x=48..620) | 右列协同交接结构框图(x=650..1232) | 底部 <code>takeaway_banner</code>(646..698)</div></div>
+  <div class="card"><span class="tag">Slide 04 · 系统总架构 [paper-figure]</span><strong>4 独立子图嵌入正文区</strong><div class="slot"><code>nav_header</code>(0..82) | 内容区(y=96..634)：左 <code>sub_task_dp</code>(260×492) → 中上 <code>sub_nav_dock</code>(600×232) / 中下 <code>sub_vision_grasp</code>(600×232) → 右 <code>sub_verify_loop</code>(290×492) + 底部闭环反馈线(y=612) | <code>takeaway_banner</code>(646..698)</div></div>
+  <div class="card"><span class="tag">Slide 05 · 运动学可达域</span><strong>左方程理论卡 + 右真图锚定</strong><div class="slot">左列(x=48..540)：改进 D-H + 球腕逆解 + STIX 式(2-7) + `[0.35, 0.48] m` 停靠窗结论；右列(x=564..1232)：<code>p13_img01.png</code> 构型与 5,200 组采样图 | <code>takeaway_banner</code></div></div>
+  <div class="card"><span class="tag">Slide 06 · 调度与选位</span><strong>左 DP 公式卡 + 右环形选位真图</strong><div class="slot">左列(x=48..540)：STIX 式(3-2) 记忆化 DP + 五维代价卡片(57节点/503边)；右列(x=564..1232)：<code>p18_img01.png</code> 12 方位净空筛选与估时 | <code>takeaway_banner</code></div></div>
+  <div class="card"><span class="tag">Slide 07 · 避障与对接</span><strong>Bento 混排（上两卡 + 下右真图/三线表）</strong><div class="slot">左列(x=48..680)：MPPI(20Hz/1000轨迹/2.8s) + 50 Hz 近场四段律参数三线表 + 式(3-7)；右列(x=704..1232)：<code>p23_img01.png</code> 动态通道与局部代价地图 | <code>takeaway_banner</code></div></div>
+  <div class="card"><span class="tag">Slide 08 · 视觉与抓取</span><strong>上全景实图 + 下双轨校验与四态</strong><div class="slot">上部(x=48..1232, y=104..348)：<code>p20_img01.png</code> OpenCV 分割/预抓取/夹持实拍卡；左下(x=48..630)：RGB-D 式(3-6) + 三重校验参数；右下(x=654..1232)：MoveIt 2 参数 + 分组四态核验流 | <code>takeaway_banner</code></div></div>
+  <div class="card"><span class="tag">Slide 09 · 仿真基准对比</span><strong>顶 3 枚 KPI 卡 + 左原生图表 + 右三线表</strong><div class="slot">顶排 3 枚 <code>kpi_card</code>(158.79 s / 33.4 s / 87.5% & 171.1 s)；左下(x=48..650)：SciencePlots 原生分组柱状图 <code>chart_c0_c3.json</code>；右下(x=674..1232)：C0–C3 与全量基准三线表 | <code>takeaway_banner</code></div></div>
+  <div class="card"><span class="tag">Slide 10 · 总结与展望</span><strong>无框开放左成果 + 右实机三步演进</strong><div class="slot">左列(x=48..610)：三大设计成果收束；右列(x=640..1232)：Astra 校准后的 Sim-to-Real 三维路线（真机夹持反馈 / 实景槽位观测 / 复杂光照手眼标定）</div></div>
+</div>
+</body>
+</html>

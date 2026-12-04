@@ -1,0 +1,30 @@
+{
+  "theme": "academic-nature",
+  "total_slides": 1,
+  "failed": 0,
+  "warned": 0,
+  "nav_chapters": [],
+  "nav_sub_chapters": {},
+  "overall": "PASS",
+  "slides": [
+    {
+      "file": "slide_01.svg",
+      "status": "PASS",
+      "errors": [],
+      "warnings": [],
+      "nav_items": [],
+      "active_chapters": [],
+      "nav_sub_items": [],
+      "active_sub_items": [],
+      "nav_sub_chapter": "",
+      "nav_subtitle": "",
+      "telemetry": {
+        "char_count": 280,
+        "text_blocks": 38,
+        "font_size_min_px": 12.0,
+        "font_size_median_px": 13.0,
+        "font_size_max_px": 25.0
+      }
+    }
+  ]
+}

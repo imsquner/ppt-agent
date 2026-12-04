@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <marker id="arr-primary" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#0F4D92"/>
+    </marker>
+    <marker id="arr-secondary" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#42949E"/>
+    </marker>
+    <marker id="arr-tertiary" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#3775BA"/>
+    </marker>
+    <marker id="arr-positive" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#2E8B57"/>
+    </marker>
+    <marker id="arr-warning" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#D49B27"/>
+    </marker>
+    <marker id="arr-negative" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#B64342"/>
+    </marker>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#767676"/>
+    </marker>
+    <marker id="arr-text" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#272727"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#9A4D8E"/>
+    </marker>
+    <marker id="arr-sage" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#8BCF8B"/>
+    </marker>
+    <marker id="arr-gold" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#D49B27"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1280" height="720" fill="#FAFBFC"/>
+  <rect x="48" y="18" width="6" height="30" rx="3" fill="#0F4D92"/>
+  <text x="64" y="44" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="26" font-weight="700" fill="#42949E">01</text>
+  <text x="104" y="44" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="26" font-weight="700" fill="#0F4D92">动态仓储搬运面临停靠、交接与避障三重耦合约束</text>
+  <rect x="762" y="17" width="110" height="32" rx="16" fill="#0F4D92"/>
+  <text x="817" y="38" text-anchor="middle" data-role="nav-item" data-active="true" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">研究背景</text>
+  <text x="937" y="38" text-anchor="middle" data-role="nav-item" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#767676">系统架构</text>
+  <text x="1057" y="38" text-anchor="middle" data-role="nav-item" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#767676">协同控制</text>
+  <text x="1177" y="38" text-anchor="middle" data-role="nav-item" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#767676">实验验证</text>
+  <line x1="48" y1="60" x2="1232" y2="60" stroke="#0F4D92" stroke-width="1.6"/>
+  <text x="64" y="85" data-role="nav-sub" data-active="true" data-chapter="研究背景" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#0F4D92">01 三重耦合难题</text>
+  <rect x="64" y="91" width="113" height="3" rx="1.5" fill="#0F4D92"/>
+  <line x1="48" y1="96" x2="1232" y2="96" stroke="#D8DEE9" stroke-width="1.0" stroke-opacity="0.6"/>
+  <rect x="48" y="114" width="558" height="158" rx="12" fill="#F1F5F9" stroke="#B64342" stroke-width="1.6" stroke-dasharray="6,4"/>
+  <text x="72" y="154" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="23" font-weight="700" fill="#B64342">痛点一 · 停靠决定逆解可行性</text>
+  <rect x="480" y="130" width="106" height="32" rx="16" fill="#B64342" stroke="#B64342" stroke-width="1.2"/>
+  <text x="533" y="151" text-anchor="middle" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">可达域耦合</text>
+  <text x="72" y="188" data-flow="paragraph" data-box-w="510" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="19" fill="#4D4D4D"><tspan x="72" dy="0">常规导航终点容差无法保证夹爪落入核心工作空间；停偏 </tspan><tspan x="72" dy="29">&gt;0.48 m 易伸直奇异，&lt;0.22 m 则碰撞超限。</tspan></text>
+  <rect x="48" y="294" width="558" height="158" rx="12" fill="#F1F5F9" stroke="#B64342" stroke-width="1.6" stroke-dasharray="6,4"/>
+  <text x="72" y="334" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="23" font-weight="700" fill="#B64342">痛点二 · 导航与近场硬切换震荡</text>
+  <rect x="494" y="310" width="92" height="32" rx="16" fill="#B64342" stroke="#B64342" stroke-width="1.2"/>
+  <text x="540" y="331" text-anchor="middle" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">控制交接</text>
+  <text x="72" y="368" data-flow="paragraph" data-box-w="510" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="19" fill="#4D4D4D"><tspan x="72" dy="0">全局规划更新慢（20 Hz）且含采样扰动；未核验 0.10 s 零</tspan><tspan x="72" dy="29">速与观测时效直接抢权，极易引发过冲抖振。</tspan></text>
+  <rect x="48" y="474" width="558" height="160" rx="12" fill="#F1F5F9" stroke="#B64342" stroke-width="1.6" stroke-dasharray="6,4"/>
+  <text x="72" y="514" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="23" font-weight="700" fill="#B64342">痛点三 · 动态障碍与贪心取物低效</text>
+  <rect x="477" y="490" width="109" height="32" rx="16" fill="#B64342" stroke="#B64342" stroke-width="1.2"/>
+  <text x="531" y="511" text-anchor="middle" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">调度 × 避障</text>
+  <text x="72" y="548" data-flow="paragraph" data-box-w="510" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="19" fill="#4D4D4D"><tspan x="72" dy="0">通道双往复箱体持续压缩净空；贪心就近取物提前耗尽优位</tspan><tspan x="72" dy="29">货源，拉长跨区折返与反复避让停顿。</tspan></text>
+  <polygon points="618,357 649,357 649,344 672,367 649,390 649,377 618,377" fill="#0F4D92"/>
+  <text x="645" y="412" text-anchor="middle" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#0F4D92">协同破局</text>
+  <rect x="686" y="114" width="546" height="520" rx="12" fill="#EBF2FA" stroke="#0F4D92" stroke-width="1.6"/>
+  <rect x="702" y="114" width="514" height="4" rx="2" fill="#0F4D92"/>
+  <text x="710" y="154" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="23" font-weight="700" fill="#272727">本文定位：三约束显式闭环</text>
+  <rect x="1078" y="130" width="134" height="32" rx="16" fill="#E8F0F8" stroke="#0F4D92" stroke-width="1.2"/>
+  <text x="1145" y="151" text-anchor="middle" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#0F4D92">SOTA 边界对比</text>
+  <text x="710" y="190" data-flow="paragraph" data-box-w="498" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="18" fill="#4D4D4D"><tspan x="710" dy="0" fill="#0F4D92" font-weight="700">① 可达域转化（vs Reuleaux / ARMAR-6）：</tspan><tspan> 将六轴臂采</tspan><tspan x="710" dy="29">样约束转化为标称半径 0.35 m 环形停靠位与 [0.35, 0.48] m</tspan><tspan x="710" dy="29">放行区，</tspan><tspan fill="#0F4D92" font-weight="700">抓取期间底盘静止</tspan><tspan>。</tspan></text>
+  <text x="710" y="306" data-flow="paragraph" data-box-w="498" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="18" fill="#4D4D4D"><tspan x="710" dy="0" fill="#0F4D92" font-weight="700">② 分级交接（vs Go Fetch 开环抓取）：</tspan><tspan> 在 </tspan><tspan x="710" dy="29">[0.50, 0.85] m 门控核验 0.10 s 零速后切入 </tspan><tspan fill="#0F4D92" font-weight="700">50 Hz 比例对</tspan><tspan x="710" dy="29" fill="#0F4D92" font-weight="700">接</tspan><tspan>，并与抓前三重校验串联。</tspan></text>
+  <text x="710" y="422" data-flow="paragraph" data-box-w="498" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="18" fill="#4D4D4D"><tspan x="710" dy="0" fill="#0F4D92" font-weight="700">③ 闭环重规划：</tspan><tspan> MPPI（1,000 轨迹）配合碰撞前瞻限速；每</tspan><tspan x="710" dy="29">次释放经 0.25 s 边界核验后回写代价地图触发 DP 重算。</tspan></text>
+  <rect x="710" y="538" width="498" height="74" rx="10" fill="#FFFFFF" stroke="#D8DEE9" stroke-width="1.1"/>
+  <rect x="724" y="558" width="104" height="34" rx="17" fill="#E8F0F8" stroke="#0F4D92" stroke-width="1.2"/>
+  <text x="776" y="580" text-anchor="middle" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#0F4D92">DP 全局排序</text>
+  <line x1="828.0" y1="575.0" x2="848.0" y2="575.0" stroke="#0F4D92" stroke-width="2.0" marker-end="url(#arr-primary)" data-arrow="end"/>
+  <rect x="850" y="558" width="108" height="34" rx="17" fill="#E3EFF0" stroke="#42949E" stroke-width="1.2"/>
+  <text x="904" y="580" text-anchor="middle" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#42949E">交接+近场停稳</text>
+  <line x1="958.0" y1="575.0" x2="978.0" y2="575.0" stroke="#42949E" stroke-width="2.0" marker-end="url(#arr-secondary)" data-arrow="end"/>
+  <rect x="980" y="558" width="108" height="34" rx="17" fill="#E1EAF5" stroke="#3775BA" stroke-width="1.2"/>
+  <text x="1034" y="580" text-anchor="middle" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#3775BA">三重校验抓取</text>
+  <line x1="1088.0" y1="575.0" x2="1108.0" y2="575.0" stroke="#2E8B57" stroke-width="2.0" marker-end="url(#arr-positive)" data-arrow="end"/>
+  <rect x="1110" y="558" width="86" height="34" rx="17" fill="#2E8B57" stroke="#2E8B57" stroke-width="1.2"/>
+  <text x="1153" y="580" text-anchor="middle" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">四态核验</text>
+  <rect x="0" y="658" width="1280" height="62" fill="#0F4D92"/>
+  <text x="640" y="697" text-anchor="middle" data-role="takeaway-banner" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="21" font-weight="700" fill="#FFFFFF"><tspan fill="#FFFFFF" font-weight="700">将</tspan><tspan fill="#F2C94C" font-weight="700">末端可达约束</tspan><tspan fill="#FFFFFF" font-weight="700">、</tspan><tspan fill="#F2C94C" font-weight="700">分级交接门控</tspan><tspan fill="#FFFFFF" font-weight="700">与</tspan><tspan fill="#F2C94C" font-weight="700">四态落点核验</tspan><tspan fill="#FFFFFF" font-weight="700">串联闭环，系统性解耦多物块移动操作难题。</tspan></text>
+</svg>

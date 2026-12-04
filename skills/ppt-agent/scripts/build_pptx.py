@@ -306,6 +306,102 @@ def apply_stroke_dasharray(ln_elem: etree._Element | None, dasharray: str | None
     etree.SubElement(ln_elem, f"{{{NS_A}}}prstDash", val=preset)
 
 
+def parse_translate(transform_str: str | None) -> tuple[float, float]:
+    if not transform_str:
+        return 0.0, 0.0
+    m = re.search(r"translate\(\s*([-+]?\d*\.?\d+)(?:[\s,]+([-+]?\d*\.?\d+))?\s*\)", transform_str)
+    if not m:
+        return 0.0, 0.0
+    dx = float(m.group(1))
+    dy = float(m.group(2)) if m.group(2) is not None else 0.0
+    return dx, dy
+
+
+def resolve_arrow_flags(elem: etree._Element) -> tuple[bool, bool]:
+    da = (elem.attrib.get("data-arrow") or "").strip().lower()
+    has_start = da in ("start", "both") or bool((elem.attrib.get("marker-start") or "").strip() not in ("", "none"))
+    has_end = da in ("end", "both") or bool((elem.attrib.get("marker-end") or "").strip() not in ("", "none"))
+    return has_start, has_end
+
+
+def apply_line_arrows(ln_elem: etree._Element | None, has_start: bool, has_end: bool) -> None:
+    if ln_elem is None:
+        return
+    for tag in ("headEnd", "tailEnd"):
+        old = ln_elem.find(f"{{{NS_A}}}{tag}")
+        if old is not None:
+            ln_elem.remove(old)
+    if has_start:
+        etree.SubElement(ln_elem, f"{{{NS_A}}}headEnd", type="triangle", w="med", len="med")
+    if has_end:
+        etree.SubElement(ln_elem, f"{{{NS_A}}}tailEnd", type="triangle", w="med", len="med")
+
+
+def add_connector_segment(
+    target_shapes: Any,
+    x1: float,
+    y1: float,
+    x2: float,
+    y2: float,
+    elem: etree._Element,
+    has_start: bool = False,
+    has_end: bool = False,
+) -> None:
+    conn = target_shapes.add_connector(
+        MSO_CONNECTOR.STRAIGHT, px_in(x1), px_in(y1), px_in(x2), px_in(y2)
+    )
+    conn.shadow.inherit = False
+    stroke_rgb = parse_hex_rgb(elem.attrib.get("stroke"))
+    stroke_w = parse_float(elem.attrib.get("stroke-width"), 1.0)
+    stroke_opacity = parse_float(elem.attrib.get("stroke-opacity") or elem.attrib.get("opacity"), 1.0)
+    if stroke_rgb is not None and stroke_w > 0:
+        conn.line.color.rgb = stroke_rgb
+        conn.line.width = Pt(stroke_w * PX_TO_PT)
+        ln_elem = conn._element.spPr.find(f"{{{NS_A}}}ln")
+        if stroke_opacity < 0.999 and ln_elem is not None:
+            srgb = ln_elem.find(f"{{{NS_A}}}solidFill/{{{NS_A}}}srgbClr")
+            set_xml_alpha(srgb, stroke_opacity)
+        apply_stroke_dasharray(ln_elem, elem.attrib.get("stroke-dasharray"))
+        apply_line_arrows(ln_elem, has_start, has_end)
+    else:
+        conn.line.fill.background()
+
+
+def parse_simple_svg_path(d_str: str, ox: float, oy: float) -> tuple[list[tuple[float, float]], bool]:
+    """Parse absolute M/L/H/V/Z SVG path commands into polygon/polyline points."""
+    tokens = re.findall(r"[MLHVZmlhvz]|[-+]?\d*\.?\d+", d_str or "")
+    pts: list[tuple[float, float]] = []
+    closed = False
+    cx, cy = 0.0, 0.0
+    cmd = ""
+    i = 0
+    while i < len(tokens):
+        tk = tokens[i]
+        if re.match(r"^[MLHVZmlhvz]$", tk):
+            cmd = tk
+            i += 1
+            if cmd in ("Z", "z"):
+                closed = True
+            continue
+        if cmd in ("M", "L"):
+            cx, cy = float(tokens[i]), float(tokens[i + 1])
+            pts.append((cx + ox, cy + oy))
+            i += 2
+            if cmd == "M":
+                cmd = "L"
+        elif cmd == "H":
+            cx = float(tokens[i])
+            pts.append((cx + ox, cy + oy))
+            i += 1
+        elif cmd == "V":
+            cy = float(tokens[i])
+            pts.append((cx + ox, cy + oy))
+            i += 1
+        else:
+            i += 1
+    return pts, closed
+
+
 def apply_fill_and_stroke(shape: Any, elem: etree._Element, grads: dict[str, dict[str, Any]]) -> None:
     shape.shadow.inherit = False
     fill_attr = (elem.attrib.get("fill") or "").strip()
@@ -630,75 +726,62 @@ def extract_text_lines(elem: etree._Element) -> list[list[dict[str, Any]]]:
     return [ln for ln in lines if ln]
 
 
-def detect_pill_pairs(elements: list[etree._Element]) -> dict[int, int]:
+def detect_pill_pairs(elements: list[tuple[etree._Element, float, float]]) -> dict[int, int]:
     """Pair small badge/pill <rect> elements with their immediately following centered <text> so
     box + text compile into ONE unified native PowerPoint shape."""
     pairs: dict[int, int] = {}
     for i in range(len(elements) - 1):
-        r_el = elements[i]
-        t_el = elements[i + 1]
+        r_el, rox, roy = elements[i]
+        t_el, tox, toy = elements[i + 1]
         if not (isinstance(r_el.tag, str) and isinstance(t_el.tag, str)):
             continue
         if r_el.tag.split("}")[-1] != "rect" or t_el.tag.split("}")[-1] != "text":
             continue
         rw = parse_float(r_el.attrib.get("width"), 0.0)
         rh = parse_float(r_el.attrib.get("height"), 0.0)
-        rx = parse_float(r_el.attrib.get("x"), 0.0)
-        ry = parse_float(r_el.attrib.get("y"), 0.0)
+        rx = parse_float(r_el.attrib.get("x"), 0.0) + rox
+        ry = parse_float(r_el.attrib.get("y"), 0.0) + roy
         if rh <= 0 or rh > 58 or rw < 24 or rw > 520:
             continue
         anchor = (t_el.attrib.get("text-anchor") or "start").strip()
         if anchor != "middle":
             continue
-        tx = parse_float(t_el.attrib.get("x"), -999.0)
-        ty = parse_float(t_el.attrib.get("y"), -999.0)
+        tx = parse_float(t_el.attrib.get("x"), -999.0) + tox
+        ty = parse_float(t_el.attrib.get("y"), -999.0) + toy
         if abs(tx - (rx + rw / 2.0)) <= 4.0 and (ry <= ty <= ry + rh + 4.0):
             pairs[i] = i + 1
     return pairs
 
 
-def build_native_slide_from_svg(
+def render_elements_into_container(
+    target_shapes: Any,
+    elements: list[tuple[etree._Element, float, float]],
     slide: Any,
     svg_path: Path,
-    tokens: dict[str, Any] | None = None,
-) -> dict[str, int]:
-    root = etree.fromstring(svg_path.read_bytes())
-    clips, grads = parse_defs(root)
-    stats = {"shapes": 0, "unified_pills": 0, "textboxes": 0, "pictures": 0, "native_charts": 0}
+    tokens: dict[str, Any] | None,
+    clips: dict[str, float],
+    grads: dict[str, dict[str, Any]],
+    stats: dict[str, int],
+    is_root_slide: bool = True,
+) -> bool:
+    """Compile a flat list of (elem, ox, oy) items into either slide.shapes or grp.shapes."""
     bg_set = False
-
-    # Flatten top-level drawable elements in paint order (preserving <g> children in order)
-    flat: list[etree._Element] = []
-
-    def collect(parent: etree._Element) -> None:
-        for elem in parent:
-            if not isinstance(elem.tag, str):
-                continue
-            tag = elem.tag.split("}")[-1]
-            if tag in ("defs", "title", "desc", "metadata"):
-                continue
-            if tag == "g":
-                collect(elem)
-            else:
-                flat.append(elem)
-
-    collect(root)
-    pill_pairs = detect_pill_pairs(flat)
+    pill_pairs = detect_pill_pairs(elements)
     consumed_text_indices = set(pill_pairs.values())
 
-    for idx_el, elem in enumerate(flat):
+    for idx_el, (elem, ox, oy) in enumerate(elements):
         if idx_el in consumed_text_indices:
             continue
         tag = elem.tag.split("}")[-1]
 
         if tag == "rect":
-            x = parse_float(elem.attrib.get("x"), 0.0)
-            y = parse_float(elem.attrib.get("y"), 0.0)
+            x = parse_float(elem.attrib.get("x"), 0.0) + ox
+            y = parse_float(elem.attrib.get("y"), 0.0) + oy
             w = parse_float(elem.attrib.get("width"), 0.0)
             h = parse_float(elem.attrib.get("height"), 0.0)
             if w <= 0 or h <= 0:
                 continue
-            if not bg_set and abs(x) < 1 and abs(y) < 1 and w >= 1278 and h >= 718:
+            if is_root_slide and not bg_set and abs(x) < 1 and abs(y) < 1 and w >= 1278 and h >= 718:
                 bg_rgb = parse_hex_rgb(elem.attrib.get("fill"))
                 if bg_rgb is not None:
                     slide.background.fill.solid()
@@ -708,13 +791,13 @@ def build_native_slide_from_svg(
 
             rx = parse_float(elem.attrib.get("rx") or elem.attrib.get("ry"), 0.0)
             stype = MSO_SHAPE.ROUNDED_RECTANGLE if rx > 0.5 else MSO_SHAPE.RECTANGLE
-            shp = slide.shapes.add_shape(stype, px_in(x), px_in(y), px_in(w), px_in(h))
+            shp = target_shapes.add_shape(stype, px_in(x), px_in(y), px_in(w), px_in(h))
             if rx > 0.5:
                 shp.adjustments[0] = min(0.5, rx / max(min(w, h), 1.0))
             apply_fill_and_stroke(shp, elem, grads)
 
             if idx_el in pill_pairs:
-                t_el = flat[pill_pairs[idx_el]]
+                t_el, _, _ = elements[pill_pairs[idx_el]]
                 lines = extract_text_lines(t_el)
                 if lines:
                     tf = shp.text_frame
@@ -736,66 +819,126 @@ def build_native_slide_from_svg(
                 stats["shapes"] += 1
 
         elif tag == "circle":
-            cx = parse_float(elem.attrib.get("cx"), 0.0)
-            cy = parse_float(elem.attrib.get("cy"), 0.0)
+            cx = parse_float(elem.attrib.get("cx"), 0.0) + ox
+            cy = parse_float(elem.attrib.get("cy"), 0.0) + oy
             r = parse_float(elem.attrib.get("r"), 0.0)
             if r > 0:
-                shp = slide.shapes.add_shape(
+                shp = target_shapes.add_shape(
                     MSO_SHAPE.OVAL, px_in(cx - r), px_in(cy - r), px_in(2 * r), px_in(2 * r)
                 )
                 apply_fill_and_stroke(shp, elem, grads)
                 stats["shapes"] += 1
 
         elif tag == "ellipse":
-            cx = parse_float(elem.attrib.get("cx"), 0.0)
-            cy = parse_float(elem.attrib.get("cy"), 0.0)
+            cx = parse_float(elem.attrib.get("cx"), 0.0) + ox
+            cy = parse_float(elem.attrib.get("cy"), 0.0) + oy
             rx = parse_float(elem.attrib.get("rx"), 0.0)
             ry = parse_float(elem.attrib.get("ry"), 0.0)
             if rx > 0 and ry > 0:
-                shp = slide.shapes.add_shape(
+                shp = target_shapes.add_shape(
                     MSO_SHAPE.OVAL, px_in(cx - rx), px_in(cy - ry), px_in(2 * rx), px_in(2 * ry)
                 )
                 apply_fill_and_stroke(shp, elem, grads)
                 stats["shapes"] += 1
 
         elif tag == "line":
-            x1 = parse_float(elem.attrib.get("x1"), 0.0)
-            y1 = parse_float(elem.attrib.get("y1"), 0.0)
-            x2 = parse_float(elem.attrib.get("x2"), 0.0)
-            y2 = parse_float(elem.attrib.get("y2"), 0.0)
-            conn = slide.shapes.add_connector(
-                MSO_CONNECTOR.STRAIGHT, px_in(x1), px_in(y1), px_in(x2), px_in(y2)
-            )
-            conn.shadow.inherit = False
-            stroke_rgb = parse_hex_rgb(elem.attrib.get("stroke"))
-            stroke_w = parse_float(elem.attrib.get("stroke-width"), 1.0)
-            if stroke_rgb is not None:
-                conn.line.color.rgb = stroke_rgb
-                conn.line.width = Pt(stroke_w * PX_TO_PT)
-                ln_elem = conn._element.spPr.find(f"{{{NS_A}}}ln")
-                apply_stroke_dasharray(ln_elem, elem.attrib.get("stroke-dasharray"))
+            x1 = parse_float(elem.attrib.get("x1"), 0.0) + ox
+            y1 = parse_float(elem.attrib.get("y1"), 0.0) + oy
+            x2 = parse_float(elem.attrib.get("x2"), 0.0) + ox
+            y2 = parse_float(elem.attrib.get("y2"), 0.0) + oy
+            has_start, has_end = resolve_arrow_flags(elem)
+            add_connector_segment(target_shapes, x1, y1, x2, y2, elem, has_start=has_start, has_end=has_end)
             stats["shapes"] += 1
 
-        elif tag == "polygon":
+        elif tag == "polyline":
             pts_raw = (elem.attrib.get("points") or "").strip()
             pairs = re.findall(r"([-+]?\d*\.?\d+)\s*,\s*([-+]?\d*\.?\d+)", pts_raw)
-            pts = [(float(a), float(b)) for a, b in pairs]
+            pts = [(float(a) + ox, float(b) + oy) for a, b in pairs]
+            if len(pts) >= 2:
+                fill_rgb = parse_hex_rgb(elem.attrib.get("fill"))
+                if fill_rgb is not None and len(pts) >= 3:
+                    fb = target_shapes.build_freeform(px_in(pts[0][0]), px_in(pts[0][1]))
+                    fb.add_line_segments([(px_in(px), px_in(py)) for px, py in pts[1:]], close=False)
+                    shp = fb.convert_to_shape()
+                    apply_fill_and_stroke(shp, elem, grads)
+                    stats["shapes"] += 1
+                else:
+                    has_start, has_end = resolve_arrow_flags(elem)
+                    for seg_idx in range(len(pts) - 1):
+                        seg_start = has_start and (seg_idx == 0)
+                        seg_end = has_end and (seg_idx == len(pts) - 2)
+                        add_connector_segment(
+                            target_shapes,
+                            pts[seg_idx][0],
+                            pts[seg_idx][1],
+                            pts[seg_idx + 1][0],
+                            pts[seg_idx + 1][1],
+                            elem,
+                            has_start=seg_start,
+                            has_end=seg_end,
+                        )
+                        stats["shapes"] += 1
+
+        elif tag == "path":
+            pts, is_closed = parse_simple_svg_path(elem.attrib.get("d") or "", ox, oy)
+            if len(pts) >= 2:
+                fill_rgb = parse_hex_rgb(elem.attrib.get("fill"))
+                if (is_closed or fill_rgb is not None) and len(pts) >= 3:
+                    fb = target_shapes.build_freeform(px_in(pts[0][0]), px_in(pts[0][1]))
+                    fb.add_line_segments([(px_in(px), px_in(py)) for px, py in pts[1:]], close=is_closed)
+                    shp = fb.convert_to_shape()
+                    apply_fill_and_stroke(shp, elem, grads)
+                    stats["shapes"] += 1
+                else:
+                    has_start, has_end = resolve_arrow_flags(elem)
+                    for seg_idx in range(len(pts) - 1):
+                        seg_start = has_start and (seg_idx == 0)
+                        seg_end = has_end and (seg_idx == len(pts) - 2)
+                        add_connector_segment(
+                            target_shapes,
+                            pts[seg_idx][0],
+                            pts[seg_idx][1],
+                            pts[seg_idx + 1][0],
+                            pts[seg_idx + 1][1],
+                            elem,
+                            has_start=seg_start,
+                            has_end=seg_end,
+                        )
+                        stats["shapes"] += 1
+
+        elif tag == "polygon":
+            if (elem.attrib.get("data-pptx-shape") or "").strip().lower() == "parallelogram":
+                px = parse_float(elem.attrib.get("data-x"), 0.0) + ox
+                py = parse_float(elem.attrib.get("data-y"), 0.0) + oy
+                pw = parse_float(elem.attrib.get("data-w"), 0.0)
+                ph = parse_float(elem.attrib.get("data-h"), 0.0)
+                pskew = parse_float(elem.attrib.get("data-skew"), 0.0)
+                if pw > 0 and ph > 0:
+                    shp = target_shapes.add_shape(
+                        MSO_SHAPE.PARALLELOGRAM, px_in(px), px_in(py), px_in(pw), px_in(ph)
+                    )
+                    shp.adjustments[0] = max(0.0, min(1.0, pskew / max(min(pw, ph), 1.0)))
+                    apply_fill_and_stroke(shp, elem, grads)
+                    stats["shapes"] += 1
+                    continue
+            pts_raw = (elem.attrib.get("points") or "").strip()
+            pairs = re.findall(r"([-+]?\d*\.?\d+)\s*,\s*([-+]?\d*\.?\d+)", pts_raw)
+            pts = [(float(a) + ox, float(b) + oy) for a, b in pairs]
             if len(pts) >= 3:
-                fb = slide.shapes.build_freeform(px_in(pts[0][0]), px_in(pts[0][1]))
+                fb = target_shapes.build_freeform(px_in(pts[0][0]), px_in(pts[0][1]))
                 fb.add_line_segments([(px_in(px), px_in(py)) for px, py in pts[1:]], close=True)
                 shp = fb.convert_to_shape()
                 apply_fill_and_stroke(shp, elem, grads)
                 stats["shapes"] += 1
 
         elif tag == "image":
-            bx = parse_float(elem.attrib.get("x"), 0.0)
-            by = parse_float(elem.attrib.get("y"), 0.0)
+            bx = parse_float(elem.attrib.get("x"), 0.0) + ox
+            by = parse_float(elem.attrib.get("y"), 0.0) + oy
             bw = parse_float(elem.attrib.get("width"), 0.0)
             bh = parse_float(elem.attrib.get("height"), 0.0)
 
-            # Prefer true native editable PPTX Chart when data-chart-spec is declared!
             chart_spec_rel = elem.attrib.get("data-chart-spec")
-            if chart_spec_rel:
+            if chart_spec_rel and is_root_slide:
                 spec_path = (svg_path.parent.parent / chart_spec_rel).resolve()
                 if not spec_path.exists():
                     spec_path = (svg_path.parent / chart_spec_rel).resolve()
@@ -812,14 +955,14 @@ def build_native_slide_from_svg(
             cm = URL_REF_RE.search(elem.attrib.get("clip-path", ""))
             clip_rx = clips.get(cm.group(1), 0.0) if cm else 0.0
             png_bytes, fx, fy, fw, fh = fit_and_prepare_image(raw_img, bx, by, bw, bh, par, clip_rx)
-            slide.shapes.add_picture(
+            target_shapes.add_picture(
                 io.BytesIO(png_bytes), px_in(fx), px_in(fy), width=px_in(fw), height=px_in(fh)
             )
             stats["pictures"] += 1
 
         elif tag == "text":
-            tx = parse_float(elem.attrib.get("x"), 0.0)
-            ty = parse_float(elem.attrib.get("y"), 0.0)
+            tx = parse_float(elem.attrib.get("x"), 0.0) + ox
+            ty = parse_float(elem.attrib.get("y"), 0.0) + oy
             fs = parse_float(elem.attrib.get("font-size"), 14.0)
             anchor = (elem.attrib.get("text-anchor") or "start").strip()
             flow = (elem.attrib.get("data-flow") or "").strip().lower()
@@ -829,7 +972,6 @@ def build_native_slide_from_svg(
             if not lines:
                 continue
 
-            # Measure line widths before optional paragraph reflow merge
             line_widths = [
                 sum(estimate_text_width_px(r["text"], r["fs"]) for r in ln)
                 for ln in lines
@@ -854,13 +996,12 @@ def build_native_slide_from_svg(
                 box_w = max(24.0, SLIDE_W_PX - 4.0 - left)
 
             top = max(2.0, ty - first_line_fs * 0.96)
-            tb = slide.shapes.add_textbox(px_in(left), px_in(top), px_in(box_w), px_in(box_h))
+            tb = target_shapes.add_textbox(px_in(left), px_in(top), px_in(box_w), px_in(box_h))
             tf = tb.text_frame
             tf.margin_left = tf.margin_right = tf.margin_top = tf.margin_bottom = 0
             tf.vertical_anchor = MSO_ANCHOR.TOP
 
             if flow == "paragraph" and len(lines) > 1:
-                # Merge SVG wrapped lines back into ONE reflowable PowerPoint paragraph!
                 tf.word_wrap = True
                 p = tf.paragraphs[0]
                 p.alignment = align
@@ -894,6 +1035,109 @@ def build_native_slide_from_svg(
                         set_run_fonts(run, r_obj["latin"], r_obj["ea"])
 
             stats["textboxes"] += 1
+
+    return bg_set
+
+
+def sync_group_bounds(grp: Any) -> None:
+    """Ensure <p:grpSpPr><a:xfrm> covers all child shapes (python-pptx build_freeform skips updating group xfrm)."""
+    children = list(grp.shapes)
+    if not children:
+        return
+    min_x = min(s.left for s in children)
+    min_y = min(s.top for s in children)
+    max_x = max(s.left + s.width for s in children)
+    max_y = max(s.top + s.height for s in children)
+    w = max(1, max_x - min_x)
+    h = max(1, max_y - min_y)
+    xfrm = grp._element.grpSpPr.find(f"{{{NS_A}}}xfrm")
+    if xfrm is None:
+        return
+    for tag, xval, yval, wval, hval in (
+        ("off", min_x, min_y, None, None),
+        ("ext", None, None, w, h),
+        ("chOff", min_x, min_y, None, None),
+        ("chExt", None, None, w, h),
+    ):
+        el = xfrm.find(f"{{{NS_A}}}{tag}")
+        if el is None:
+            el = etree.SubElement(xfrm, f"{{{NS_A}}}{tag}")
+        if xval is not None:
+            el.set("x", str(int(xval)))
+            el.set("y", str(int(yval)))
+        if wval is not None:
+            el.set("cx", str(int(wval)))
+            el.set("cy", str(int(hval)))
+
+
+def build_native_slide_from_svg(
+    slide: Any,
+    svg_path: Path,
+    tokens: dict[str, Any] | None = None,
+) -> dict[str, int]:
+    root = etree.fromstring(svg_path.read_bytes())
+    clips, grads = parse_defs(root)
+    stats = {"shapes": 0, "groups": 0, "unified_pills": 0, "textboxes": 0, "pictures": 0, "native_charts": 0}
+
+    # Build paint-order blocks: either ("elem", (el, ox, oy)) or ("group", group_id, [(el, ox, oy), ...])
+    # Adjacent non-grouped elements are batched so detect_pill_pairs works seamlessly across top-level layers.
+    commands: list[tuple[Any, ...]] = []
+
+    def collect_group_leaves(parent: etree._Element, ox: float, oy: float, out: list[tuple[etree._Element, float, float]]) -> None:
+        for elem in parent:
+            if not isinstance(elem.tag, str):
+                continue
+            tag = elem.tag.split("}")[-1]
+            if tag in ("defs", "title", "desc", "metadata"):
+                continue
+            dx, dy = parse_translate(elem.attrib.get("transform"))
+            if tag == "g":
+                collect_group_leaves(elem, ox + dx, oy + dy, out)
+            else:
+                out.append((elem, ox + dx, oy + dy))
+
+    def collect_top(parent: etree._Element, ox: float = 0.0, oy: float = 0.0) -> None:
+        for elem in parent:
+            if not isinstance(elem.tag, str):
+                continue
+            tag = elem.tag.split("}")[-1]
+            if tag in ("defs", "title", "desc", "metadata"):
+                continue
+            dx, dy = parse_translate(elem.attrib.get("transform"))
+            nox, noy = ox + dx, oy + dy
+            if tag == "g":
+                if (elem.attrib.get("data-pptx-group") or "").strip().lower() == "true":
+                    leaves: list[tuple[etree._Element, float, float]] = []
+                    collect_group_leaves(elem, nox, noy, leaves)
+                    if leaves:
+                        commands.append(("group", elem.attrib.get("id") or "", leaves))
+                else:
+                    collect_top(elem, nox, noy)
+            else:
+                if commands and commands[-1][0] == "batch":
+                    commands[-1][1].append((elem, nox, noy))
+                else:
+                    commands.append(("batch", [(elem, nox, noy)]))
+
+    collect_top(root)
+    bg_done = False
+    for cmd in commands:
+        if cmd[0] == "batch":
+            used_bg = render_elements_into_container(
+                slide.shapes, cmd[1], slide, svg_path, tokens, clips, grads, stats, is_root_slide=(not bg_done)
+            )
+            if used_bg:
+                bg_done = True
+        else:
+            _, gid, leaves = cmd
+            grp = slide.shapes.add_group_shape()
+            if gid:
+                grp.name = gid
+            render_elements_into_container(
+                grp.shapes, leaves, slide, svg_path, tokens, clips, grads, stats, is_root_slide=False
+            )
+            sync_group_bounds(grp)
+            stats["groups"] += 1
 
     return stats
 
@@ -984,7 +1228,7 @@ def main() -> None:
     prs.slide_height = Inches(SLIDE_H_IN)
     blank_layout = prs.slide_layouts[6]
 
-    totals = {"shapes": 0, "unified_pills": 0, "textboxes": 0, "pictures": 0, "native_charts": 0}
+    totals = {"shapes": 0, "groups": 0, "unified_pills": 0, "textboxes": 0, "pictures": 0, "native_charts": 0}
     for idx, svg_file in enumerate(svg_files, start=1):
         slide = prs.slides.add_slide(blank_layout)
         if args.mode == "native":
@@ -1022,7 +1266,7 @@ def main() -> None:
     if args.mode == "native":
         print(
             f"Built NATIVE EDITABLE PPTX -> {args.out} | slides={slide_count} | "
-            f"shapes={totals['shapes']} | unified_pills={totals['unified_pills']} | "
+            f"shapes={totals['shapes']} | groups={totals['groups']} | unified_pills={totals['unified_pills']} | "
             f"textboxes={totals['textboxes']} | native_charts={totals['native_charts']} | "
             f"pictures={totals['pictures']}"
         )

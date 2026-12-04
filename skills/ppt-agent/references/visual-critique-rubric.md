@@ -4,21 +4,25 @@
 
 ---
 
-## 一、标准执行顺序（先预览微调 2 轮，再做最终转换）
+## 一、标准执行顺序（AGY Swarm 分层跨模型精修 → 最终转换）
 
 ```text
-SVG 初稿
-  ──▶ audit_svg.py + render_and_qa.py（导出 rendered/slide_*.png + 遥测）
-  ──▶ 【Round 1】多模态 Visual Critic 审阅 rendered/slide_*.png + 遥测 → 输出逐页微调清单 → 主 Agent 修改 SVG → 重跑预览
-  ──▶ 【Round 2】多模态 Visual Critic 二轮复审 rendered/slide_*.png → 精修细节收口 → 重跑预览确认全绿
+SVG 初稿（含 paper-figure 子图与全套幻灯片）
+  ──▶ audit_svg.py + render_and_qa.py（导出 rendered/sub_*.png + rendered/slide_*.png + 遥测）
+  ──▶ 【启动单一 Swarm】swarm(action="models", all=true) 动态选最强 Claude Opus
+      → swarm(action="title", ...) → swarm(action="add", name="opus-critic", model="<opus>", workspace="inherit", brief="...")
+  ──▶ 【Tier A · 论文主图精修（若含 paper-figure 页，最多 5 轮）】
+      opus-critic 审阅 rendered/sub_*.png + rendered/slide_XX.png → 定向修正子图与总图 → 达标 >= 4.8/5 收口
+  ──▶ 【Tier B · 全套 PPT 联审 Round 1】面板 @opus-critic 审阅全套 rendered/slide_*.png → 输出逐页微调清单 → 修改 SVG → 重跑预览
+  ──▶ 【Tier B · 全套 PPT 联审 Round 2】同一 @opus-critic 保留上下文复审（严禁中途 kill 重建）→ 精修收口 → 签发 ready_for_pptx: true
   ──▶ 【最终转换】build_pptx.py + build_preview.py（只转换一次定稿！）
-  ──▶ 【真机兜底】verify_pptx_visual.py（Office/WPS COM 实渲检查跨端一致性）
+  ──▶ 【真机兜底与清理】verify_pptx_visual.py（Office/WPS COM 全页实渲核验）→ swarm(action="kill", name="opus-critic")
 ```
 
-> **为什么在预览阶段连调 2 轮，而不是每次都转 PPTX？**
+> **为什么在预览阶段用 Swarm 拉起 Opus 连调 2 轮，而不是每次都转 PPTX？**
 > 1. SVG → Headless Chrome 预览只需数秒，高频迭代成本极低；
 > 2. 避免在版式和字号未定型前反复触发 Office COM 转换；
-> 3. 建议派发独立只读视角的 `Visual Critic` 子代理（如 `research` 子代理读取 `rendered/slide_*.png` 与 `qa_static.json` / `qa_report.json`），消除主作者“自己看自己顺眼”的盲区。
+> 3. 由 **Neon 编排代码、Claude Opus 专职审图**，消除主作者“自己看自己顺眼”与单模型同质化的盲区；仅在无 `swarm` 工具的环境或极速单模型模式下退回只读 `research` 子代理。
 
 ---
 

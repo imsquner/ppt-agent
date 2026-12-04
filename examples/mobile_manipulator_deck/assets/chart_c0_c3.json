@@ -1,0 +1,17 @@
+{
+  "type": "grouped_bar",
+  "title": "中位耗时与最大耗时 (s)",
+  "native_show_title": false,
+  "xlabel": "控制与障碍速度配置",
+  "ylabel": "执行时间 (s)",
+  "figsize": [5.4, 3.0],
+  "card_bg": "#FFFFFF",
+  "categories": ["C0 基线", "C1 (1.6s)", "C2 (1.2s)", "C3 定案"],
+  "series": [
+    {"label": "整轮中位耗时 (s)", "values": [202.0, 183.0, 178.0, 171.1], "color": "#0F4D92"},
+    {"label": "整轮最大耗时 (s)", "values": [229.0, 247.0, 283.0, 277.0], "color": "#42949E"}
+  ],
+  "value_fmt": "{:.1f}",
+  "ylim": [0, 385],
+  "legend_loc": "upper left"
+}

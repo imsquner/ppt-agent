@@ -1,0 +1,192 @@
+{
+  "pdf": "D:\\桌面\\动态仓储移动机械臂的导航与抓取协同控制_审阅稿.pdf",
+  "total_pages": 33,
+  "extracted_count": 16,
+  "filters": {
+    "min_width": 240,
+    "min_height": 160,
+    "max_images": 30,
+    "max_aspect_ratio": 6.0
+  },
+  "figures": [
+    {
+      "file": "p01_img01.png",
+      "path": "C:\\Users\\高子明\\.gemini\\antigravity\\scratch\\ppt-agent\\examples\\mobile_manipulator_deck\\assets\\pdf_figs\\p01_img01.png",
+      "page": 1,
+      "width": 1017,
+      "height": 236,
+      "aspect": 4.309,
+      "captions": []
+    },
+    {
+      "file": "p08_img01.png",
+      "path": "C:\\Users\\高子明\\.gemini\\antigravity\\scratch\\ppt-agent\\examples\\mobile_manipulator_deck\\assets\\pdf_figs\\p08_img01.png",
+      "page": 8,
+      "width": 2000,
+      "height": 918,
+      "aspect": 2.179,
+      "captions": [
+        "图2-1 World2 仓储仿真场景与轮式移动机械臂"
+      ]
+    },
+    {
+      "file": "p13_img01.png",
+      "path": "C:\\Users\\高子明\\.gemini\\antigravity\\scratch\\ppt-agent\\examples\\mobile_manipulator_deck\\assets\\pdf_figs\\p13_img01.png",
+      "page": 13,
+      "width": 1342,
+      "height": 640,
+      "aspect": 2.097,
+      "captions": [
+        "图2-2 a，矢状面中的零位、巡航和预抓取构型。b，简化正运动学模型的末端位置采样。浅色带标示"
+      ]
+    },
+    {
+      "file": "p14_img01.png",
+      "path": "C:\\Users\\高子明\\.gemini\\antigravity\\scratch\\ppt-agent\\examples\\mobile_manipulator_deck\\assets\\pdf_figs\\p14_img01.png",
+      "page": 14,
+      "width": 1334,
+      "height": 909,
+      "aspect": 1.468,
+      "captions": [
+        "图2-3 ROS 2 移动机械臂软件架构和控制反馈"
+      ]
+    },
+    {
+      "file": "p16_img01.png",
+      "path": "C:\\Users\\高子明\\.gemini\\antigravity\\scratch\\ppt-agent\\examples\\mobile_manipulator_deck\\assets\\pdf_figs\\p16_img01.png",
+      "page": 16,
+      "width": 1820,
+      "height": 401,
+      "aspect": 4.539,
+      "captions": [
+        "图3-1 语义任务生成、校验与版本接纳"
+      ]
+    },
+    {
+      "file": "p18_img01.png",
+      "path": "C:\\Users\\高子明\\.gemini\\antigravity\\scratch\\ppt-agent\\examples\\mobile_manipulator_deck\\assets\\pdf_figs\\p18_img01.png",
+      "page": 18,
+      "width": 1820,
+      "height": 834,
+      "aspect": 2.182,
+      "captions": [
+        "图3-2 环形接近候选、净空筛选与导航估时",
+        "图3-3 从Nav2 到近场对接的控制交接"
+      ]
+    },
+    {
+      "file": "p18_img02.png",
+      "path": "C:\\Users\\高子明\\.gemini\\antigravity\\scratch\\ppt-agent\\examples\\mobile_manipulator_deck\\assets\\pdf_figs\\p18_img02.png",
+      "page": 18,
+      "width": 1820,
+      "height": 846,
+      "aspect": 2.151,
+      "captions": [
+        "图3-2 环形接近候选、净空筛选与导航估时",
+        "图3-3 从Nav2 到近场对接的控制交接"
+      ]
+    },
+    {
+      "file": "p19_img01.png",
+      "path": "C:\\Users\\高子明\\.gemini\\antigravity\\scratch\\ppt-agent\\examples\\mobile_manipulator_deck\\assets\\pdf_figs\\p19_img01.png",
+      "page": 19,
+      "width": 2000,
+      "height": 631,
+      "aspect": 3.17,
+      "captions": [
+        "图3-4 RGB-D 目标定位与相机到臂基座坐标变换"
+      ]
+    },
+    {
+      "file": "p20_img01.png",
+      "path": "C:\\Users\\高子明\\.gemini\\antigravity\\scratch\\ppt-agent\\examples\\mobile_manipulator_deck\\assets\\pdf_figs\\p20_img01.png",
+      "page": 20,
+      "width": 1299,
+      "height": 358,
+      "aspect": 3.628,
+      "captions": [
+        "图3-5 Gazebo 中的目标分割、预抓取及带载抬升"
+      ]
+    },
+    {
+      "file": "p22_img01.png",
+      "path": "C:\\Users\\高子明\\.gemini\\antigravity\\scratch\\ppt-agent\\examples\\mobile_manipulator_deck\\assets\\pdf_figs\\p22_img01.png",
+      "page": 22,
+      "width": 1366,
+      "height": 587,
+      "aspect": 2.327,
+      "captions": [
+        "图3-6 目标放置区的槽位几何与多物块布局",
+        "图3-7 展示了障碍物接近时的仿真场景、代价地图和规划轨迹。"
+      ]
+    },
+    {
+      "file": "p23_img01.png",
+      "path": "C:\\Users\\高子明\\.gemini\\antigravity\\scratch\\ppt-agent\\examples\\mobile_manipulator_deck\\assets\\pdf_figs\\p23_img01.png",
+      "page": 23,
+      "width": 992,
+      "height": 909,
+      "aspect": 1.091,
+      "captions": [
+        "图3-7 动态通道中的障碍物、局部代价地图和规划轨迹"
+      ]
+    },
+    {
+      "file": "p24_img01.png",
+      "path": "C:\\Users\\高子明\\.gemini\\antigravity\\scratch\\ppt-agent\\examples\\mobile_manipulator_deck\\assets\\pdf_figs\\p24_img01.png",
+      "page": 24,
+      "width": 1366,
+      "height": 665,
+      "aspect": 2.054,
+      "captions": [
+        "图4-1 World2 仿真场景、货区及动态障碍物运动路径"
+      ]
+    },
+    {
+      "file": "p26_img01.png",
+      "path": "C:\\Users\\高子明\\.gemini\\antigravity\\scratch\\ppt-agent\\examples\\mobile_manipulator_deck\\assets\\pdf_figs\\p26_img01.png",
+      "page": 26,
+      "width": 1334,
+      "height": 600,
+      "aspect": 2.223,
+      "captions": [
+        "图4-2 a，编排器记录的累计落点核验进度。b，每件物块从尝试开始至区域核验的耗时。深蓝和赭黄"
+      ]
+    },
+    {
+      "file": "p27_img01.png",
+      "path": "C:\\Users\\高子明\\.gemini\\antigravity\\scratch\\ppt-agent\\examples\\mobile_manipulator_deck\\assets\\pdf_figs\\p27_img01.png",
+      "page": 27,
+      "width": 1342,
+      "height": 605,
+      "aspect": 2.218,
+      "captions": [
+        "图4-3 a，有效轮完成率，误差线为Wilson 95% 置信区间。b，整轮执行耗时中位数。c，主障碍物的"
+      ]
+    },
+    {
+      "file": "p29_img01.png",
+      "path": "C:\\Users\\高子明\\.gemini\\antigravity\\scratch\\ppt-agent\\examples\\mobile_manipulator_deck\\assets\\pdf_figs\\p29_img01.png",
+      "page": 29,
+      "width": 1342,
+      "height": 752,
+      "aspect": 1.785,
+      "captions": [
+        "图4-4 各阶段有效轮的整轮耗时。每个点代表一个有效轮，圆点表示完成，叉号表示未完成。箱体覆",
+        "图4-5 a，509 项成功作业的单件耗时。b，C0（50 项）和C3（160 项）成功作业中主障碍物最小足"
+      ]
+    },
+    {
+      "file": "p29_img02.png",
+      "path": "C:\\Users\\高子明\\.gemini\\antigravity\\scratch\\ppt-agent\\examples\\mobile_manipulator_deck\\assets\\pdf_figs\\p29_img02.png",
+      "page": 29,
+      "width": 1342,
+      "height": 646,
+      "aspect": 2.077,
+      "captions": [
+        "图4-4 各阶段有效轮的整轮耗时。每个点代表一个有效轮，圆点表示完成，叉号表示未完成。箱体覆",
+        "图4-5 a，509 项成功作业的单件耗时。b，C0（50 项）和C3（160 项）成功作业中主障碍物最小足"
+      ]
+    }
+  ]
+}

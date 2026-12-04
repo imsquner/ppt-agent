@@ -1,0 +1,83 @@
+{
+  "theme": "academic-nature",
+  "browser": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "scale_factor": 1.5,
+  "overall": "PASS",
+  "slide_count": 1,
+  "asset_count": 0,
+  "slides": [
+    {
+      "image": "examples\\neural_3d_figure\\rendered\\slide_01.png",
+      "theme": "academic-nature",
+      "mode": "light",
+      "expected_bg": "#FAFBFC",
+      "harmony_score": 97.8,
+      "weighted_delta_e": 1.53,
+      "edge_delta_e": 23.48,
+      "polarity_clash_ratio": 0.0,
+      "status": "PASS",
+      "issues": [],
+      "dominant_colors": [
+        {
+          "hex": "#FFFFFF",
+          "weight": 0.4298,
+          "nearest_token": "token:card_bg",
+          "delta_e": 0.0,
+          "luminance": 255.0
+        },
+        {
+          "hex": "#FBFCFC",
+          "weight": 0.1443,
+          "nearest_token": "token:canvas_bg",
+          "delta_e": 0.6,
+          "luminance": 251.7
+        },
+        {
+          "hex": "#CDD4D5",
+          "weight": 0.1281,
+          "nearest_token": "tint:text_secondary@0.28",
+          "delta_e": 3.25,
+          "luminance": 210.0
+        },
+        {
+          "hex": "#E1E9EE",
+          "weight": 0.1041,
+          "nearest_token": "token:accent_soft",
+          "delta_e": 2.96,
+          "luminance": 231.2
+        },
+        {
+          "hex": "#F5F5F5",
+          "weight": 0.0926,
+          "nearest_token": "token:canvas_bg",
+          "delta_e": 2.12,
+          "luminance": 245.0
+        },
+        {
+          "hex": "#A19EAC",
+          "weight": 0.0643,
+          "nearest_token": "tint:text_primary@0.45",
+          "delta_e": 7.89,
+          "luminance": 160.5
+        },
+        {
+          "hex": "#FFFEFE",
+          "weight": 0.0276,
+          "nearest_token": "token:card_bg",
+          "delta_e": 0.44,
+          "luminance": 254.3
+        },
+        {
+          "hex": "#FFFFFE",
+          "weight": 0.0092,
+          "nearest_token": "token:card_bg",
+          "delta_e": 0.51,
+          "luminance": 254.9
+        }
+      ],
+      "visual_coverage_pct": 30.4,
+      "blank_canvas_pct": 69.6
+    }
+  ],
+  "assets": []
+}

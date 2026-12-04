@@ -1,0 +1,78 @@
+{
+  "pptx": "C:\\Users\\高子明\\.gemini\\antigravity\\scratch\\ppt-agent\\examples\\mobile_manipulator_figure\\mobile_manipulator_figure1_editable.pptx",
+  "theme": "academic-nature",
+  "backend": "PowerPoint COM",
+  "overall": "PASS",
+  "slides": [
+    {
+      "image": "C:\\Users\\高子明\\.gemini\\antigravity\\scratch\\ppt-agent\\examples\\mobile_manipulator_figure\\rendered_pptx\\slide_01.png",
+      "theme": "academic-nature",
+      "mode": "light",
+      "expected_bg": "#FAFBFC",
+      "harmony_score": 97.8,
+      "weighted_delta_e": 2.88,
+      "edge_delta_e": 23.48,
+      "polarity_clash_ratio": 0.0,
+      "status": "PASS",
+      "issues": [],
+      "dominant_colors": [
+        {
+          "hex": "#FAFBFC",
+          "weight": 0.1526,
+          "nearest_token": "token:canvas_bg",
+          "delta_e": 0.0,
+          "luminance": 250.8
+        },
+        {
+          "hex": "#FFFFFF",
+          "weight": 0.1494,
+          "nearest_token": "token:card_bg",
+          "delta_e": 0.0,
+          "luminance": 255.0
+        },
+        {
+          "hex": "#F2F6F9",
+          "weight": 0.139,
+          "nearest_token": "token:card_alt_bg",
+          "delta_e": 0.61,
+          "luminance": 245.1
+        },
+        {
+          "hex": "#E7EEEE",
+          "weight": 0.1345,
+          "nearest_token": "tint:accent_secondary@0.15",
+          "delta_e": 1.79,
+          "luminance": 235.9
+        },
+        {
+          "hex": "#D4E3E5",
+          "weight": 0.1338,
+          "nearest_token": "tint:accent_secondary@0.28",
+          "delta_e": 3.02,
+          "luminance": 222.7
+        },
+        {
+          "hex": "#BCCDD3",
+          "weight": 0.11,
+          "nearest_token": "tint:accent_secondary@0.35",
+          "delta_e": 5.8,
+          "luminance": 200.6
+        },
+        {
+          "hex": "#737F99",
+          "weight": 0.109,
+          "nearest_token": "tint:accent_primary@0.65",
+          "delta_e": 13.31,
+          "luminance": 126.4
+        },
+        {
+          "hex": "#FDFDFE",
+          "weight": 0.0717,
+          "nearest_token": "token:card_bg",
+          "delta_e": 0.84,
+          "luminance": 253.1
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "id": "academic-nature",
+  "name": "学术汇报 · Nature × SciencePlots",
+  "mode": "light",
+  "best_for": [
+    "论文答辩",
+    "组会汇报",
+    "科研项目结题",
+    "工程竞赛技术评审"
+  ],
+  "scienceplots_cycle": "nature-semantic",
+  "tokens": {
+    "canvas_bg": "#FAFBFC",
+    "card_bg": "#FFFFFF",
+    "card_alt_bg": "#F1F5F9",
+    "card_highlight_bg": "#EBF2FA",
+    "border": "#D8DEE9",
+    "border_accent": "#0F4D92",
+    "text_primary": "#272727",
+    "text_secondary": "#4D4D4D",
+    "text_muted": "#767676",
+    "accent_primary": "#0F4D92",
+    "accent_secondary": "#42949E",
+    "accent_tertiary": "#3775BA",
+    "accent_soft": "#E8F0F8",
+    "semantic_positive": "#2E8B57",
+    "semantic_warning": "#D49B27",
+    "semantic_negative": "#B64342"
+  },
+  "chart_cycle": [
+    "#0F4D92",
+    "#8BCF8B",
+    "#B64342",
+    "#42949E",
+    "#9A4D8E",
+    "#3775BA",
+    "#767676"
+  ],
+  "typography": {
+    "font_sans": "'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif",
+    "font_mono": "'Consolas', 'Source Code Pro', monospace",
+    "cover_title": 48,
+    "page_title": 32,
+    "section_eyebrow": 14,
+    "card_title": 22,
+    "body": 18,
+    "caption": 14,
+    "kpi_number": 48
+  },
+  "geometry": {
+    "viewbox_w": 1280,
+    "viewbox_h": 720,
+    "margin_x": 48,
+    "header_y": 34,
+    "content_top": 116,
+    "content_bottom": 672,
+    "gutter": 20,
+    "card_radius": 12
+  },
+  "image_policy": {
+    "seamless_bg_hex": "#FFFFFF",
+    "canvas_bg_hex": "#FAFBFC",
+    "primary_hex": "#0F4D92",
+    "secondary_hex": "#42949E",
+    "tertiary_hex": "#B64342",
+    "style_directive": "Publication-grade Nature journal scientific schematic illustration on clean pure white (#FFFFFF) background, crisp deep blue (#0F4D92) hero mechanism, muted teal (#42949E) and soft sage (#8BCF8B) supporting elements, muted crimson (#B64342) alert callout, flat clean technical linework, zero fabricated axis numbers",
+    "forbidden_elements": [
+      "dark black background",
+      "glossy 3D stock art",
+      "neon cyberpunk lighting",
+      "fabricated numbers or gibberish text",
+      "watermarks"
+    ],
+    "harmony_max_delta_e": 35.0
+  },
+  "scienceplots_cycle_meta": {
+    "origin": "Nature / OriginPlot publication semantic palette",
+    "colorblind_safe": true,
+    "colors": [
+      "#0F4D92",
+      "#8BCF8B",
+      "#B64342",
+      "#42949E",
+      "#9A4D8E",
+      "#3775BA",
+      "#CFCECE"
+    ]
+  }
+}

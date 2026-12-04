@@ -96,11 +96,28 @@ def parse_float(val: str | None, default: float = 0.0) -> float:
     return float(m.group(1)) if m else default
 
 
-def _extract_visual_lines(elem: ET.Element) -> tuple[list[dict[str, Any]], int]:
-    """Reconstruct visual lines for <text> including nested/sibling inline <tspan> runs.
+def _parse_translate(transform_str: str | None) -> tuple[float, float]:
+    if not transform_str:
+        return 0.0, 0.0
+    m = re.search(r"translate\(\s*([-+]?\d*\.?\d+)(?:[\s,]+([-+]?\d*\.?\d+))?\s*\)", transform_str)
+    if not m:
+        return 0.0, 0.0
+    return float(m.group(1)), float(m.group(2)) if m.group(2) is not None else 0.0
+
+
+def _iter_with_translate(node: ET.Element, ox: float = 0.0, oy: float = 0.0):
+    dx, dy = _parse_translate(node.attrib.get("transform"))
+    cur_x, cur_y = ox + dx, oy + dy
+    yield node, cur_x, cur_y
+    for child in node:
+        yield from _iter_with_translate(child, cur_x, cur_y)
+
+
+def _extract_visual_lines(elem: ET.Element, ox: float = 0.0, oy: float = 0.0) -> tuple[list[dict[str, Any]], int]:
+    """Reconstruct visual lines for <text> including nested/sibling inline <tspan> runs and parent <g> translate.
     Returns (lines, highlight_span_count) where each line has text, x, y, width, max_fs."""
-    base_x = parse_float(elem.attrib.get("x"), 0.0)
-    base_y = parse_float(elem.attrib.get("y"), 0.0)
+    base_x = parse_float(elem.attrib.get("x"), 0.0) + ox
+    base_y = parse_float(elem.attrib.get("y"), 0.0) + oy
     base_fs = parse_float(elem.attrib.get("font-size"), 14.0)
     base_fill = (elem.attrib.get("fill") or "").strip().lower()
 
@@ -136,10 +153,10 @@ def _extract_visual_lines(elem: ET.Element) -> tuple[list[dict[str, Any]], int]:
             nx, nfs, nfill = parent_x, parent_fs, parent_fill
             is_hi = False
         else:
-            nx = parse_float(node.attrib.get("x"), parent_x)
+            nx = (parse_float(node.attrib.get("x"), 0.0) + ox) if "x" in node.attrib else parent_x
             dy = parse_float(node.attrib.get("dy"), 0.0)
             if "y" in node.attrib:
-                cur_y = parse_float(node.attrib.get("y"), cur_y)
+                cur_y = parse_float(node.attrib.get("y"), 0.0) + oy
             elif dy != 0.0:
                 cur_y += dy
             nfs = parse_float(node.attrib.get("font-size"), parent_fs)
@@ -256,7 +273,7 @@ def audit_single_svg(
     total_chars = 0
     body_font_sizes: list[float] = []
     text_blocks = 0
-    for elem in root.iter():
+    for elem, ox, oy in _iter_with_translate(root):
         tag = elem.tag.split("}")[-1]
         if tag != "text":
             continue
@@ -264,7 +281,7 @@ def audit_single_svg(
         role = (elem.attrib.get("data-role") or "").strip().lower()
         is_active = (elem.attrib.get("data-active") or "").strip().lower() == "true"
 
-        lines, highlight_spans = _extract_visual_lines(elem)
+        lines, highlight_spans = _extract_visual_lines(elem, ox=ox, oy=oy)
         full_joined = "".join(ln["text"] for ln in lines).strip()
         if full_joined:
             text_blocks += 1

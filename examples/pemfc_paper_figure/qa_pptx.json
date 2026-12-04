@@ -1,0 +1,78 @@
+{
+  "pptx": "examples\\pemfc_paper_figure\\pemfc_figure1_editable.pptx",
+  "theme": "academic-nature",
+  "backend": "PowerPoint COM",
+  "overall": "PASS",
+  "slides": [
+    {
+      "image": "C:\\Users\\高子明\\.gemini\\antigravity\\scratch\\ppt-agent\\examples\\pemfc_paper_figure\\rendered_pptx\\slide_01.png",
+      "theme": "academic-nature",
+      "mode": "light",
+      "expected_bg": "#FAFBFC",
+      "harmony_score": 97.8,
+      "weighted_delta_e": 2.35,
+      "edge_delta_e": 23.48,
+      "polarity_clash_ratio": 0.0,
+      "status": "PASS",
+      "issues": [],
+      "dominant_colors": [
+        {
+          "hex": "#FFFFFF",
+          "weight": 0.2655,
+          "nearest_token": "token:card_bg",
+          "delta_e": 0.0,
+          "luminance": 255.0
+        },
+        {
+          "hex": "#FAFBFC",
+          "weight": 0.1863,
+          "nearest_token": "token:canvas_bg",
+          "delta_e": 0.0,
+          "luminance": 250.8
+        },
+        {
+          "hex": "#C6D4DD",
+          "weight": 0.155,
+          "nearest_token": "token:border",
+          "delta_e": 5.15,
+          "luminance": 208.8
+        },
+        {
+          "hex": "#F1F3F6",
+          "weight": 0.133,
+          "nearest_token": "token:card_alt_bg",
+          "delta_e": 1.03,
+          "luminance": 242.7
+        },
+        {
+          "hex": "#DEE9ED",
+          "weight": 0.1203,
+          "nearest_token": "tint:accent_secondary@0.15",
+          "delta_e": 2.53,
+          "luminance": 230.2
+        },
+        {
+          "hex": "#6F89A1",
+          "weight": 0.0881,
+          "nearest_token": "tint:accent_primary@0.65",
+          "delta_e": 12.27,
+          "luminance": 132.0
+        },
+        {
+          "hex": "#FFFEFF",
+          "weight": 0.0383,
+          "nearest_token": "token:card_bg",
+          "delta_e": 0.67,
+          "luminance": 254.4
+        },
+        {
+          "hex": "#FFFFFE",
+          "weight": 0.0135,
+          "nearest_token": "token:card_bg",
+          "delta_e": 0.51,
+          "luminance": 254.9
+        }
+      ]
+    }
+  ]
+}

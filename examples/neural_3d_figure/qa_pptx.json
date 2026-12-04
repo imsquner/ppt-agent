@@ -1,0 +1,78 @@
+{
+  "pptx": "examples\\neural_3d_figure\\neural_3d_editable.pptx",
+  "theme": "academic-nature",
+  "backend": "PowerPoint COM",
+  "overall": "PASS",
+  "slides": [
+    {
+      "image": "C:\\Users\\高子明\\.gemini\\antigravity\\scratch\\ppt-agent\\examples\\neural_3d_figure\\rendered_pptx\\slide_01.png",
+      "theme": "academic-nature",
+      "mode": "light",
+      "expected_bg": "#FAFBFC",
+      "harmony_score": 97.8,
+      "weighted_delta_e": 1.52,
+      "edge_delta_e": 23.48,
+      "polarity_clash_ratio": 0.0,
+      "status": "PASS",
+      "issues": [],
+      "dominant_colors": [
+        {
+          "hex": "#FFFFFF",
+          "weight": 0.4298,
+          "nearest_token": "token:card_bg",
+          "delta_e": 0.0,
+          "luminance": 255.0
+        },
+        {
+          "hex": "#FBFCFC",
+          "weight": 0.1499,
+          "nearest_token": "token:canvas_bg",
+          "delta_e": 0.6,
+          "luminance": 251.7
+        },
+        {
+          "hex": "#CED5D5",
+          "weight": 0.1263,
+          "nearest_token": "tint:text_secondary@0.28",
+          "delta_e": 3.43,
+          "luminance": 210.9
+        },
+        {
+          "hex": "#E2EAEF",
+          "weight": 0.0986,
+          "nearest_token": "token:accent_soft",
+          "delta_e": 2.66,
+          "luminance": 232.2
+        },
+        {
+          "hex": "#F6F6F6",
+          "weight": 0.0979,
+          "nearest_token": "token:canvas_bg",
+          "delta_e": 1.79,
+          "luminance": 246.0
+        },
+        {
+          "hex": "#A3A0AE",
+          "weight": 0.0679,
+          "nearest_token": "tint:text_primary@0.45",
+          "delta_e": 7.97,
+          "luminance": 162.5
+        },
+        {
+          "hex": "#FFFEFE",
+          "weight": 0.0207,
+          "nearest_token": "token:card_bg",
+          "delta_e": 0.44,
+          "luminance": 254.3
+        },
+        {
+          "hex": "#FFFFFE",
+          "weight": 0.0089,
+          "nearest_token": "token:card_bg",
+          "delta_e": 0.51,
+          "luminance": 254.9
+        }
+      ]
+    }
+  ]
+}

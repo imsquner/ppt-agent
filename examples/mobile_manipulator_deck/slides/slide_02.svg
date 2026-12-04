@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1280 720" width="1280" height="720">
+  <rect x="0" y="0" width="1280" height="720" fill="#FAFBFC"/>
+  <polygon points="0,0 390,0 456,720 0,720" fill="#E8F0F8"/>
+  <rect x="52" y="206" width="60" height="6" rx="3" fill="#0F4D92"/>
+  <text x="52" y="280" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="60" font-weight="700" fill="#0F4D92">汇报目录</text>
+  <text x="52" y="328" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="16" font-weight="700" fill="#42949E">ARCHITECTURE · CONTROL · VALIDATION</text>
+  <text x="52" y="392" data-flow="paragraph" data-box-w="324" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="20" fill="#4D4D4D"><tspan x="52" dy="0">围绕 </tspan><tspan fill="#0F4D92" font-weight="700">多物块有序搬运</tspan><tspan> 任务，展示</tspan><tspan x="52" dy="32">从运动学可达域推导、动态规划调</tspan><tspan x="52" dy="32">度、近场控制交接到 288 轮仿真评</tspan><tspan x="52" dy="32">测的完整闭环。</tspan></text>
+  <rect x="496" y="116" width="724" height="104" rx="16" fill="#FFFFFF" stroke="#D8DEE9" stroke-width="1.3"/>
+  <rect x="514" y="136" width="64" height="64" rx="14" fill="#0F4D92"/>
+  <text x="546" y="177" text-anchor="middle" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="24" font-weight="700" fill="#FFFFFF">01</text>
+  <text x="602" y="162" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="25" font-weight="700" fill="#272727">研究背景与三重耦合难题</text>
+  <text x="602" y="194" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="19" fill="#4D4D4D">剖析底盘停靠、跨区交接与动态避障约束及 SOTA 对照</text>
+  <rect x="1084" y="151" width="116" height="34" rx="17" fill="#E8F0F8" stroke="#D8DEE9" stroke-width="1.2"/>
+  <text x="1142" y="173" text-anchor="middle" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#0F4D92">第 03 页</text>
+  <rect x="496" y="244" width="724" height="104" rx="16" fill="#FFFFFF" stroke="#D8DEE9" stroke-width="1.3"/>
+  <rect x="514" y="264" width="64" height="64" rx="14" fill="#0F4D92"/>
+  <text x="546" y="305" text-anchor="middle" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="24" font-weight="700" fill="#FFFFFF">02</text>
+  <text x="602" y="290" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="25" font-weight="700" fill="#272727">四层闭环架构与可达域</text>
+  <text x="602" y="322" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="19" fill="#4D4D4D">ROS 2 分层控制架构图与改进 D-H / 雅可比停靠锚定</text>
+  <rect x="1084" y="279" width="116" height="34" rx="17" fill="#E8F0F8" stroke="#D8DEE9" stroke-width="1.2"/>
+  <text x="1142" y="301" text-anchor="middle" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#0F4D92">第 04–05 页</text>
+  <rect x="496" y="372" width="724" height="104" rx="16" fill="#FFFFFF" stroke="#D8DEE9" stroke-width="1.3"/>
+  <rect x="514" y="392" width="64" height="64" rx="14" fill="#0F4D92"/>
+  <text x="546" y="433" text-anchor="middle" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="24" font-weight="700" fill="#FFFFFF">03</text>
+  <text x="602" y="418" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="25" font-weight="700" fill="#272727">调度、避障与视觉抓取</text>
+  <text x="602" y="450" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="19" fill="#4D4D4D">记忆化 DP 选位、MPPI + 50 Hz 对接及三重校验抓取</text>
+  <rect x="1084" y="407" width="116" height="34" rx="17" fill="#E8F0F8" stroke="#D8DEE9" stroke-width="1.2"/>
+  <text x="1142" y="429" text-anchor="middle" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#0F4D92">第 06–08 页</text>
+  <rect x="496" y="500" width="724" height="104" rx="16" fill="#FFFFFF" stroke="#D8DEE9" stroke-width="1.3"/>
+  <rect x="514" y="520" width="64" height="64" rx="14" fill="#0F4D92"/>
+  <text x="546" y="561" text-anchor="middle" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="24" font-weight="700" fill="#FFFFFF">04</text>
+  <text x="602" y="546" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="25" font-weight="700" fill="#272727">仿真基准与实机演进方向</text>
+  <text x="602" y="578" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="19" fill="#4D4D4D">15 批 288 轮量化对比、C3 消融优选与真机迁移路线</text>
+  <rect x="1084" y="535" width="116" height="34" rx="17" fill="#E8F0F8" stroke="#D8DEE9" stroke-width="1.2"/>
+  <text x="1142" y="557" text-anchor="middle" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#0F4D92">第 09–10 页</text>
+</svg>

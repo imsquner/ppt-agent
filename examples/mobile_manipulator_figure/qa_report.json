@@ -1,0 +1,224 @@
+{
+  "theme": "academic-nature",
+  "browser": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "scale_factor": 1.5,
+  "overall": "PASS",
+  "slide_count": 1,
+  "asset_count": 2,
+  "slides": [
+    {
+      "image": "C:\\Users\\高子明\\.gemini\\antigravity\\scratch\\ppt-agent\\examples\\mobile_manipulator_figure\\rendered\\slide_01.png",
+      "theme": "academic-nature",
+      "mode": "light",
+      "expected_bg": "#FAFBFC",
+      "harmony_score": 97.8,
+      "weighted_delta_e": 2.81,
+      "edge_delta_e": 23.48,
+      "polarity_clash_ratio": 0.0,
+      "status": "PASS",
+      "issues": [],
+      "dominant_colors": [
+        {
+          "hex": "#FAFBFC",
+          "weight": 0.151,
+          "nearest_token": "token:canvas_bg",
+          "delta_e": 0.0,
+          "luminance": 250.8
+        },
+        {
+          "hex": "#FFFFFF",
+          "weight": 0.148,
+          "nearest_token": "token:card_bg",
+          "delta_e": 0.0,
+          "luminance": 255.0
+        },
+        {
+          "hex": "#E5EDED",
+          "weight": 0.1424,
+          "nearest_token": "tint:accent_secondary@0.15",
+          "delta_e": 1.52,
+          "luminance": 234.6
+        },
+        {
+          "hex": "#F1F6F8",
+          "weight": 0.1423,
+          "nearest_token": "token:card_alt_bg",
+          "delta_e": 1.11,
+          "luminance": 244.7
+        },
+        {
+          "hex": "#D2E2E4",
+          "weight": 0.1255,
+          "nearest_token": "tint:accent_secondary@0.28",
+          "delta_e": 2.55,
+          "luminance": 221.4
+        },
+        {
+          "hex": "#B9CAD0",
+          "weight": 0.1106,
+          "nearest_token": "neutral@0.25",
+          "delta_e": 6.19,
+          "luminance": 197.6
+        },
+        {
+          "hex": "#717D98",
+          "weight": 0.1042,
+          "nearest_token": "tint:accent_primary@0.65",
+          "delta_e": 13.08,
+          "luminance": 124.5
+        },
+        {
+          "hex": "#FDFDFE",
+          "weight": 0.0761,
+          "nearest_token": "token:card_bg",
+          "delta_e": 0.84,
+          "luminance": 253.1
+        }
+      ],
+      "visual_coverage_pct": 47.5,
+      "blank_canvas_pct": 52.5
+    }
+  ],
+  "assets": [
+    {
+      "image": "C:\\Users\\高子明\\.gemini\\antigravity\\scratch\\ppt-agent\\examples\\mobile_manipulator_figure\\assets\\math_dp.png",
+      "theme": "academic-nature",
+      "mode": "light",
+      "expected_bg": "#FFFFFF",
+      "harmony_score": 100.0,
+      "weighted_delta_e": 0.59,
+      "edge_delta_e": 0.01,
+      "polarity_clash_ratio": 0.0,
+      "status": "PASS",
+      "issues": [],
+      "dominant_colors": [
+        {
+          "hex": "#FFFFFF",
+          "weight": 0.8211,
+          "nearest_token": "token:card_bg",
+          "delta_e": 0.0,
+          "luminance": 255.0
+        },
+        {
+          "hex": "#29609E",
+          "weight": 0.0388,
+          "nearest_token": "token:accent_tertiary",
+          "delta_e": 8.92,
+          "luminance": 86.6
+        },
+        {
+          "hex": "#C4D3E4",
+          "weight": 0.0325,
+          "nearest_token": "tint:accent_tertiary@0.28",
+          "delta_e": 2.38,
+          "luminance": 208.5
+        },
+        {
+          "hex": "#EBF0F6",
+          "weight": 0.0277,
+          "nearest_token": "token:card_highlight_bg",
+          "delta_e": 1.36,
+          "luminance": 239.2
+        },
+        {
+          "hex": "#6990BB",
+          "weight": 0.0277,
+          "nearest_token": "tint:accent_primary@0.65",
+          "delta_e": 2.29,
+          "luminance": 137.2
+        },
+        {
+          "hex": "#8DAACB",
+          "weight": 0.026,
+          "nearest_token": "tint:accent_primary@0.45",
+          "delta_e": 2.21,
+          "luminance": 165.1
+        },
+        {
+          "hex": "#FAFBFD",
+          "weight": 0.0194,
+          "nearest_token": "token:canvas_bg",
+          "delta_e": 0.51,
+          "luminance": 250.9
+        },
+        {
+          "hex": "#FEFFFF",
+          "weight": 0.0067,
+          "nearest_token": "token:card_bg",
+          "delta_e": 0.36,
+          "luminance": 254.7
+        }
+      ]
+    },
+    {
+      "image": "C:\\Users\\高子明\\.gemini\\antigravity\\scratch\\ppt-agent\\examples\\mobile_manipulator_figure\\assets\\math_rgbd.png",
+      "theme": "academic-nature",
+      "mode": "light",
+      "expected_bg": "#FFFFFF",
+      "harmony_score": 100.0,
+      "weighted_delta_e": 0.45,
+      "edge_delta_e": 0.0,
+      "polarity_clash_ratio": 0.0,
+      "status": "PASS",
+      "issues": [],
+      "dominant_colors": [
+        {
+          "hex": "#FFFFFF",
+          "weight": 0.778,
+          "nearest_token": "token:card_bg",
+          "delta_e": 0.0,
+          "luminance": 255.0
+        },
+        {
+          "hex": "#2F70B7",
+          "weight": 0.0449,
+          "nearest_token": "token:accent_tertiary",
+          "delta_e": 2.45,
+          "luminance": 100.7
+        },
+        {
+          "hex": "#A7C2E1",
+          "weight": 0.0433,
+          "nearest_token": "tint:accent_tertiary@0.45",
+          "delta_e": 0.53,
+          "luminance": 189.5
+        },
+        {
+          "hex": "#3D79BC",
+          "weight": 0.0349,
+          "nearest_token": "token:accent_tertiary",
+          "delta_e": 2.08,
+          "luminance": 110.7
+        },
+        {
+          "hex": "#6595CA",
+          "weight": 0.0346,
+          "nearest_token": "tint:accent_primary@0.65",
+          "delta_e": 5.77,
+          "luminance": 140.7
+        },
+        {
+          "hex": "#DFE9F4",
+          "weight": 0.033,
+          "nearest_token": "tint:accent_tertiary@0.15",
+          "delta_e": 0.54,
+          "luminance": 231.3
+        },
+        {
+          "hex": "#F8FAFD",
+          "weight": 0.0214,
+          "nearest_token": "token:canvas_bg",
+          "delta_e": 1.13,
+          "luminance": 249.7
+        },
+        {
+          "hex": "#FEFFFF",
+          "weight": 0.0098,
+          "nearest_token": "token:card_bg",
+          "delta_e": 0.36,
+          "luminance": 254.7
+        }
+      ]
+    }
+  ]
+}

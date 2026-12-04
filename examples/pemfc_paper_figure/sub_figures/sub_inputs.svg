@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 216 540" width="216" height="540">
+  <defs>
+    <marker id="arr-primary" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#0F4D92"/>
+    </marker>
+    <marker id="arr-secondary" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#42949E"/>
+    </marker>
+    <marker id="arr-tertiary" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#3775BA"/>
+    </marker>
+    <marker id="arr-positive" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#2E8B57"/>
+    </marker>
+    <marker id="arr-warning" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#D49B27"/>
+    </marker>
+    <marker id="arr-negative" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#B64342"/>
+    </marker>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#767676"/>
+    </marker>
+    <marker id="arr-text" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#272727"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="216" height="540" fill="#FAFBFC"/>
+  <rect x="0.0" y="0.0" width="216.0" height="540.0" rx="14" fill="#FFFFFF" stroke="#0F4D92" stroke-width="1.8"/>
+  <rect x="16.0" y="12.0" width="5" height="22" rx="2.5" fill="#0F4D92"/>
+  <text x="28.0" y="29.0" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="17" font-weight="700" fill="#0F4D92">多源工况输入</text>
+  <rect x="14" y="54" width="188" height="104" rx="10" fill="#DBE4EF" stroke="#0F4D92" stroke-width="1.4"/>
+  <text x="108.0" y="80" text-anchor="middle" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#272727">输出电压序列</text>
+  <text x="108.0" y="100" text-anchor="middle" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="13" fill="#4D4D4D">U_tot 与 U1..U5</text>
+  <rect x="24" y="112" width="168" height="36" rx="6" fill="#FFFFFF" stroke="#D8DEE9" stroke-width="0.9"/>
+  <polyline points="30,126 56,128 82,127 108,132 134,129 160,135 186,139" fill="none" stroke="#0F4D92" stroke-width="2.0"/>
+  <rect x="14" y="172" width="188" height="104" rx="10" fill="#E3EFF0" stroke="#42949E" stroke-width="1.4"/>
+  <text x="108.0" y="198" text-anchor="middle" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#272727">变载电流与纹波</text>
+  <text x="108.0" y="218" text-anchor="middle" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="13" fill="#4D4D4D">70 A ± 7 A (5 kHz)</text>
+  <rect x="24" y="230" width="168" height="36" rx="6" fill="#FFFFFF" stroke="#D8DEE9" stroke-width="0.9"/>
+  <polyline points="30,248 44,238 58,258 72,238 86,258 100,238 114,258 128,238 142,258 156,238 170,258 186,248" fill="none" stroke="#42949E" stroke-width="2.0"/>
+  <rect x="14.0" y="290.0" width="188.0" height="104.0" rx="10" fill="#E1EAF5" stroke="#3775BA" stroke-width="1.4"/>
+  <text x="108.0" y="338.8" text-anchor="middle" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#272727">热管理与流率</text>
+  <text x="108.0" y="371.0" text-anchor="middle" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="13" fill="#4D4D4D">T_in / P_gas / RH</text>
+  <rect x="14.0" y="408.0" width="188.0" height="104.0" rx="10" fill="#E0EEE6" stroke="#2E8B57" stroke-width="1.4"/>
+  <text x="108.0" y="456.8" text-anchor="middle" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#272727">周期电化学标定</text>
+  <text x="108.0" y="489.0" text-anchor="middle" font-family="'Microsoft YaHei', 'Noto Sans SC', Arial, 'Segoe UI', sans-serif" font-size="13" fill="#4D4D4D">极化曲线 + EIS 谱</text>
+</svg>

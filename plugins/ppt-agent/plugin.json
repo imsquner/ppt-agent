@@ -1,0 +1,12 @@
+{
+  "name": "ppt-agent",
+  "displayName": "PPT Agent & Paper Figure Studio",
+  "description": "Dual-mode academic/defense PPTX pipeline (document-grounded PDF-to-deck or topic-only) with priority local GPT (gpt-6.2-astra / gpt-6.2-sol) research & red-team verification synthesized by the main model, embedded 100% natively editable paper main figures (FigureKit), PDF real-figure extraction, automatic AGY Swarm orchestration (Neon orchestrator + Claude Opus visual critic), STIX math, SciencePlots charts, and Office COM verification.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "基于我的论文 PDF 用 ppt-agent 制作一套 academic-nature 学术答辩 PPT：自动规划 1–2 页 FigureKit 论文主架构图、抽取 PDF 原文仿真真图，并用 Neon + Opus Swarm 分层精修后输出原生 PPTX",
+    "只按我给出的主题用 ppt-agent 制作一套技术汇报 PPT（自动联网检索核验、规划概念级 paper-figure 架构图并走完 Neon + Opus Swarm 闭环）",
+    "用 paper-figure 单独为我的论文画一张 100% 原生可编辑 Figure 1 主架构图（分独立子图预览并自动拉起 Opus 跑完最多 5 轮视觉闭环后转 PPTX）"
+  ],
+  "repository": "https://github.com/imsquner/ppt-agent"
+}

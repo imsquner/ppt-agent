@@ -160,9 +160,22 @@ class DeckKit:
             )
             title_x += int(round(estimate_width(chapter_no, 26) + 12))
 
+        nav_start_x = 1232
+        if ch_list:
+            n = len(ch_list)
+            slot_w = 110 if n <= 4 else 102
+            gap = 10 if n <= 4 else 8
+            total_w = n * slot_w + (n - 1) * gap
+            nav_start_x = 1232 - total_w
+
+        avail_title_w = max(nav_start_x - title_x - 24, 260)
+        title_fs = 26
+        while title_fs > 21 and estimate_width(page_title, title_fs) > avail_title_w:
+            title_fs -= 1
+
         parts.append(
             f'  <text x="{title_x}" y="{title_y}" font-family="{self.font_sans}" '
-            f'font-size="26" font-weight="700" fill="{title_color}">{escape(page_title)}</text>'
+            f'font-size="{title_fs}" font-weight="700" fill="{title_color}">{escape(page_title)}</text>'
         )
 
         # Right horizontal chapter nav
@@ -170,8 +183,7 @@ class DeckKit:
             n = len(ch_list)
             slot_w = 110 if n <= 4 else 102
             gap = 10 if n <= 4 else 8
-            total_w = n * slot_w + (n - 1) * gap
-            start_x = 1232 - total_w
+            start_x = nav_start_x
             for i, ch in enumerate(ch_list):
                 cx = start_x + i * (slot_w + gap)
                 if i == active_chapter_idx:
@@ -326,36 +338,57 @@ class DeckKit:
         pos = 0
         for m in INLINE_TOKEN_RE.finditer(text):
             if m.start() > pos:
-                runs.append({"text": text[pos:m.start()], "fill": default_fill, "bold": default_bold})
+                clean = text[pos:m.start()].replace("`", "")
+                if clean:
+                    runs.append({"text": clean, "fill": default_fill, "bold": default_bold})
             if m.group(1) is not None:
-                runs.append({"text": m.group(1), "fill": highlight_color, "bold": bold_highlight})
+                clean = m.group(1).replace("`", "")
+                if clean:
+                    runs.append({"text": clean, "fill": highlight_color, "bold": bold_highlight})
             else:
-                col_key, inner = m.group(2), m.group(3)
-                runs.append({"text": inner, "fill": self.resolve_color(col_key), "bold": bold_highlight})
+                col_key, inner = m.group(2), m.group(3).replace("`", "")
+                if inner:
+                    runs.append({"text": inner, "fill": self.resolve_color(col_key), "bold": bold_highlight})
             pos = m.end()
         if pos < len(text):
-            runs.append({"text": text[pos:], "fill": default_fill, "bold": default_bold})
+            clean = text[pos:].replace("`", "")
+            if clean:
+                runs.append({"text": clean, "fill": default_fill, "bold": default_bold})
         return [r for r in runs if r["text"]]
 
     def _wrap_runs(self, runs: list[dict[str, Any]], box_w: float, font_size: float) -> list[list[dict[str, Any]]]:
-        """Word/character wrap styled runs cleanly to fit within box_w (with CJK leading-punctuation avoidance)."""
+        """Token-aware wrap preserving number+unit, intervals, and ASCII identifiers (plus CJK 避头点)."""
         no_line_start = set("，。、；：！？）》】%‰")
+        token_re = re.compile(
+            r"\n|\[[^\]\n]+\](?:\s*(?:m/s|rad/s|m|s|rad|Hz|mm|%))?"
+            r"|[A-Za-z]\([^)\n]+\)(?:\s*=\s*0)?"
+            r"|(?:[><=≥≤−]+\s*)?\d+(?:\.\d+)?(?:\s*(?:m/s|rad/s|m|s|rad|Hz|mm|%|×))?"
+            r"|[A-Za-z0-9_./+\-−≤≥∈~()]+|\s+|."
+        )
         lines: list[list[dict[str, Any]]] = [[]]
         cur_w = 0.0
         for run in runs:
             buf = ""
-            for ch in run["text"]:
-                cw = estimate_width(ch, font_size)
-                if cur_w + cw > box_w and (buf or lines[-1]) and ch not in no_line_start:
+            for tok in token_re.findall(run["text"]):
+                if tok == "\n":
                     if buf:
                         lines[-1].append({"text": buf, "fill": run["fill"], "bold": run["bold"]})
                         buf = ""
                     lines.append([])
                     cur_w = 0.0
-                    if ch == " ":
+                    continue
+                tw = estimate_width(tok, font_size) * (1.06 if run["bold"] else 1.0)
+                is_no_start = len(tok) == 1 and tok in no_line_start
+                if cur_w + tw > box_w and (buf or lines[-1]) and not is_no_start:
+                    if buf:
+                        lines[-1].append({"text": buf, "fill": run["fill"], "bold": run["bold"]})
+                        buf = ""
+                    lines.append([])
+                    cur_w = 0.0
+                    if tok.isspace():
                         continue
-                buf += ch
-                cur_w += cw
+                buf += tok
+                cur_w += tw
             if buf:
                 lines[-1].append({"text": buf, "fill": run["fill"], "bold": run["bold"]})
         return [ln for ln in lines if ln]
@@ -478,18 +511,26 @@ class DeckKit:
         ]
         if style == "highlight":
             parts.append(f'  <rect x="{x + 16}" y="{y}" width="{w - 32}" height="4" rx="2" fill="{acc}"/>')
-        if title:
-            parts.append(
-                f'  <text x="{x + 24}" y="{y + 40}" font-family="{self.font_sans}" '
-                f'font-size="23" font-weight="700" fill="{title_c}">{escape(title)}</text>'
-            )
+        badge_bx = x + w - 20
+        badge_svg = ""
         if badge:
             bw = max(92, int(round(estimate_width(badge, 15) + 30)))
-            bx = x + w - bw - 20
+            badge_bx = x + w - bw - 20
             b_bg = self.tok["semantic_negative"] if style == "pain" else self.tok["accent_soft"]
             b_fg = "#FFFFFF" if style == "pain" else acc
             b_bd = self.tok["semantic_negative"] if style == "pain" else acc
-            parts.append(self.pill(bx, y + 16, bw, 32, badge, bg=b_bg, border=b_bd, fg=b_fg, font_size=15))
+            badge_svg = self.pill(badge_bx, y + 16, bw, 32, badge, bg=b_bg, border=b_bd, fg=b_fg, font_size=15)
+        if title:
+            avail_ct_w = max(badge_bx - (x + 24) - (16 if badge else 4), 120)
+            ct_fs = 23
+            while ct_fs > 18 and estimate_width(title, ct_fs) > avail_ct_w:
+                ct_fs -= 1
+            parts.append(
+                f'  <text x="{x + 24}" y="{y + 40}" font-family="{self.font_sans}" '
+                f'font-size="{ct_fs}" font-weight="700" fill="{title_c}">{escape(title)}</text>'
+            )
+        if badge_svg:
+            parts.append(badge_svg)
         return "\n".join(parts)
 
     def upgrade_arrow(
@@ -569,11 +610,14 @@ class DeckKit:
         """Left diagonal-anchor polygon + right numbered horizontal bars (4-5 chapters) with optional right tag."""
         left_bg = self.tok["card_highlight_bg"] if self.is_dark else self.tok["accent_soft"]
         title_c = self.tok["text_primary"] if self.is_dark else self.tok["accent_primary"]
+        sub_fs = 26
+        while sub_fs > 16 and estimate_width(subtitle, sub_fs) > 280:
+            sub_fs -= 1
         parts = [
             f'  <polygon points="0,0 390,0 456,720 0,720" fill="{left_bg}"/>',
             f'  <rect x="52" y="206" width="60" height="6" rx="3" fill="{self.tok["accent_primary"]}"/>',
             f'  <text x="52" y="280" font-family="{self.font_sans}" font-size="60" font-weight="700" fill="{title_c}">{escape(title)}</text>',
-            f'  <text x="52" y="328" font-family="{self.font_sans}" font-size="26" font-weight="700" fill="{self.tok["accent_secondary"]}">{escape(subtitle)}</text>',
+            f'  <text x="52" y="328" font-family="{self.font_sans}" font-size="{sub_fs}" font-weight="700" fill="{self.tok["accent_secondary"]}">{escape(subtitle)}</text>',
         ]
         if project_desc:
             parts.append(self.rich_text(52, 392, project_desc, box_w=324, font_size=20, line_h=32))
@@ -680,11 +724,25 @@ class DeckKit:
                     self.tok["text_primary"] if (is_hi or j == 0) else self.tok["text_secondary"]
                 )
                 wt = "700" if (is_hi or j == 0) else "400"
-                parts.append(
-                    f'  <text x="{tx}" y="{cur_y + row_h // 2 + 6}" text-anchor="{anc}" '
-                    f'font-family="{self.font_sans}" font-size="{font_size}" font-weight="{wt}" '
-                    f'fill="{col}">{escape(cell)}</text>'
-                )
+                sub_lines = cell.split("\n")
+                if len(sub_lines) > 1:
+                    lh = font_size + 4
+                    start_y = cur_y + row_h // 2 - ((len(sub_lines) - 1) * lh) // 2 + 5
+                    spans = "".join(
+                        f'<tspan x="{tx}" dy="{0 if k == 0 else lh}">{escape(sl)}</tspan>'
+                        for k, sl in enumerate(sub_lines)
+                    )
+                    parts.append(
+                        f'  <text x="{tx}" y="{start_y}" text-anchor="{anc}" '
+                        f'font-family="{self.font_sans}" font-size="{font_size}" font-weight="{wt}" '
+                        f'fill="{col}">{spans}</text>'
+                    )
+                else:
+                    parts.append(
+                        f'  <text x="{tx}" y="{cur_y + row_h // 2 + 6}" text-anchor="{anc}" '
+                        f'font-family="{self.font_sans}" font-size="{font_size}" font-weight="{wt}" '
+                        f'fill="{col}">{escape(cell)}</text>'
+                    )
             cur_y += row_h
 
         parts.append(
